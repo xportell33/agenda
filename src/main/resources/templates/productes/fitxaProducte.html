@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+<div>
+  <div id="divNouProducte2">
+      <div id="divFitxa">
+		<form id="fitxaForm" class="form-horizontal h-100" th:action="@{/productes/cerca}" th:object="${productesForm}" >
+			<input type="hidden" id="accio" th:field="*{accio}" />
+			<input type="hidden" id="codiSelectedFitxa" th:field="*{codiSelected}" />
+			<input type="hidden" th:field="*{producte.codi}" />
+			<input type="hidden" id="tipusProdAct" th:field="*{filtre.tipusProdSel.coditipus}" />
+			<input type="hidden" id="subTipusProdAct" th:field="*{filtre.subTipusProdSel.codisubtipus}" />
+			<input type="hidden" id="familiaProdAct" th:field="*{filtre.familiaProdSel.codifamilia}" />
+			<input type="hidden" id="varietatProdActFitxa" th:field="*{filtre.varietatProdSel.codivarietat}" />
+			<input type="hidden" id="envasAct" th:field="*{filtre.envasSel}" />
+			<input type="hidden" id="midaAct" th:field="*{filtre.midaSel}" />
+			<input type="hidden" id="marcaAct" th:field="*{filtre.marcaSel}" />
+			<input type="hidden" id="modelAct" th:field="*{filtre.modelSel}" />
+
+			<div class="card" th:if="*{accio == 'inici'}" >
+			    <div class="card-header fons-default" >
+				    <div class="form-group row d-flex align-items-end">
+						<div class="div-formulari col-md-1"></div>
+				       	<div class="div-formulari col-md-10 p-0" >
+					    	<span class="fitxa-titol d-flex justify-content-center">-</span>
+		                    <input type="text" class="form-control js-campProd" disabled />
+		                </div>
+						<div class="div-formulari col-md-1"></div>
+				    </div>
+			    </div>
+				<div class="card-body row p-0">
+			    	<div class="col-sm-1 col-botons py-2 d-flex flex-column justify-content-between align-items-center"></div>
+			    	<div class="col-sm-11">
+				    	<div class="form-group row m-2">
+						    <div class="col-sm-7">
+								<select id="codivarietat" class="custom-select js-campProd" disabled>
+									<option value="0">-- Varietat --</option>
+								</select>
+						    </div>
+						    <label for="tipuslloc" class="col-sm-2 label-formulari">Envàs:</label>
+						    <div class="col-sm-3">
+								<input id="envas" list="envasos" class="custom-select js-campProd" disabled>
+								<datalist id="envasos">
+									<option value="-">-</option>
+								</datalist>
+						    </div>
+						</div>
+					    <div class="form-group row m-2">
+						    <label for="tipuslloc" class="col-sm-2 label-formulari">Marca:</label>
+						    <div class="col-sm-5">
+								<input id="marca" list="marques" class="custom-select js-campProd" disabled>
+								<datalist id="marques">
+									<option value="-">-</option>
+								</datalist>				    
+						    </div>
+						    <label for="tipuslloc" class="col-sm-2 label-formulari">Mida:</label>
+						    <div class="col-sm-3">
+								<input id="mida" list="mides" class="custom-select js-campProd" disabled>
+								<datalist id="mides">
+									<option value="-">-</option>
+								</datalist>
+						    </div>
+						</div>
+					    <div class="form-group row m-2">
+						    <label for="tipuslloc" class="col-sm-2 label-formulari">Model:</label>
+						    <div class="col-sm-5">
+								<input id="model" list="models" class="custom-select js-campProd" disabled>
+								<datalist id="models">
+									<option value="-">-</option>
+								</datalist>
+						    </div>
+						    <label for="tipuslloc" class="col-sm-2 label-formulari">Quant:</label>
+						    <div class="col-sm-3">
+		                    	<input type="text" class="form-control js-campProd" disabled />
+						    </div>
+						</div>
+					</div>
+				</div>
+  			 </div>
+
+			<div class="card" th:unless="*{accio == 'inici'}" >
+			    <div class="card-header fons-editar" >
+			      <div class="form-group row d-flex align-items-end">
+					<div class="div-formulari col-md-1"></div>
+			       	<div class="div-formulari col-md-10 p-0" >
+				    	<span id="nomComplet" class="fitxa-titol d-flex justify-content-center" th:text="*{producte.nomComplet}" ></span>
+	                    <input type="text" class="form-control js-campProd" th:field="*{producte.nom}" autocomplete="off" />
+                	</div>
+					<div class="div-formulari col-md-1 d-flex justify-content-center">
+						<span class="" th:text="'(' + *{producte.codi + ')'}" th:unless="*{accio == 'inici'}">33</span>		
+                	</div>
+			      </div>
+			    </div>
+			    <div class="card-body p-0 row">
+			      <div class="col-sm-1 col-botons py-2 d-flex flex-column justify-content-between align-items-center">
+			      		<button type="button" id="btnEliminar" th:if="*{accio != 'inici'}"
+			      				class="btn btn-outline-danger boto " th:disabled="*{teOperacions}">
+					    	<i class="icon24 far fa-trash-alt" ></i>
+				    	</button>
+						<button type="button" id="btnDesar" class="btn btn-outline-success boto d-none">
+					    	<i class="icon24 fas fa-check-circle" ></i>
+				    	</button>
+						<button type="button" id="btnCancel" class="btn btn-outline-dark boto d-none">
+					    	<i class="icon24 fas fa-times-circle" ></i>
+				    	</button>
+			      </div>
+			      <div class="col-sm-11">  
+			    	<div class="form-group row m-2">
+					    <div class="col-sm-7">
+							<input type="hidden" id="unitatvarietat" th:field="*{producte.varietatProd.unitat}" />
+							<select id="codivarietat" class="custom-select js-campProd" th:field="*{producte.varietatProd.codivarietat}" th:unless="*{accio == 'inici'}">
+								<option value="0">-- Varietat --</option>
+								<option th:each="item : *{lstVarietats}" 
+						    		th:value="${item.valor}"
+									th:utext="${item.text}">
+								</option>
+							</select>
+					    </div>
+					    <label for="tipuslloc" class="col-sm-2 label-formulari">Envàs:</label>
+					    <div class="col-sm-3">
+							<input id="envas" list="envasos" class="custom-select js-campProd" th:field="*{producte.envas}" th:unless="*{accio == 'inici'}">
+							<datalist id="envasos">
+								<option th:each="item : *{lstEnvasos}" 
+									th:utext="${item}">
+								</option>
+							</datalist>
+					    </div>
+ 					</div>
+				    <div class="form-group row m-2">
+					    <label for="tipuslloc" class="col-sm-2 label-formulari">Marca:</label>
+					    <div class="col-sm-5">
+							<input id="marca" list="marques" class="custom-select js-campProd" th:field="*{producte.marca}" th:unless="*{accio == 'inici'}">
+							<datalist id="marques">
+								<option th:each="marca : *{lstMarques}" 
+						    		th:utext="${marca}">
+								</option>
+							</datalist>				    
+					    </div>
+					    <label for="tipuslloc" class="col-sm-2 label-formulari">Mida:</label>
+					    <div class="col-sm-3">
+							<input id="mida" list="mides" class="custom-select js-campProd" th:field="*{producte.mida}" th:unless="*{accio == 'inici'}">
+							<datalist id="mides">
+								<option th:each="item : *{lstMides}" 
+									th:utext="${item}">
+								</option>
+							</datalist>
+					    </div>
+ 					</div>
+				    <div class="form-group row m-2">
+					    <label for="tipuslloc" class="col-sm-2 label-formulari">Model:</label>
+					    <div class="col-sm-5">
+							<input id="model" list="model" class="custom-select js-campProd" th:field="*{producte.model}" th:unless="*{accio == 'inici'}">
+							<datalist id="models">
+								<option th:each="item : *{lstModels}" 
+									th:utext="${item}">
+								</option>
+							</datalist>
+					    </div>
+					    <label for="tipuslloc" class="col-sm-2 label-formulari">Quant:</label>
+					    <div class="col-sm-3">
+	                    	<input type="text" class="form-control js-campProd" th:field="*{producte.quant}" autocomplete="off" th:unless="*{accio == 'inici'}" />
+					    </div>
+					</div>
+				  </div>
+				</div>
+  			 </div>
+    	</form>
+	  </div>
+  </div>
+</div>
+</body>
+</html>

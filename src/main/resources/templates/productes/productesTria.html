@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+<div class="h-100">
+	<form id="triaForm" class="form-horizontal h-100" th:action="@{/productes/cercar}" th:object="${productesForm}" >
+				<input type="hidden" id="tipusProdAct" th:field="*{filtre.tipusProdSel.coditipus}" />
+				<input type="hidden" id="tipusProdDesc" th:field="*{filtre.tipusProdSel.descrip}" />
+				<input type="hidden" id="subTipusProdAct" th:field="*{filtre.subTipusProdSel.codisubtipus}" />
+				<input type="hidden" id="subTipusProdDesc" th:field="*{filtre.subTipusProdSel.descrip}" />
+				<input type="hidden" id="familiaProdAct" th:field="*{filtre.familiaProdSel.codifamilia}" />
+				<input type="hidden" id="familiaProdDesc" th:field="*{filtre.familiaProdSel.descrip}" />
+				<input type="hidden" id="varietatProdAct" th:field="*{filtre.varietatProdSel.codivarietat}" />
+				<input type="hidden" id="envasAct" th:field="*{filtre.envasSel}" />
+				<input type="hidden" id="midaAct" th:field="*{filtre.midaSel}" />
+				<input type="hidden" id="marcaAct" th:field="*{filtre.marcaSel}" />
+				<input type="hidden" id="modelAct" th:field="*{filtre.modelSel}" />
+				<input type="hidden" id="diesEstadistiques" th:field="*{filtre.diesEstadistiques}" />
+				<input type="hidden" id="codiSelected" th:field="*{codiSelected}" />
+				<input type="hidden" id="mostrarBotoEditar" th:field="*{mostrarBotoEditar}" />
+				<input type="hidden" id="mostrarBotoCopiar" th:field="*{mostrarBotoCopiar}" />
+				<input type="hidden" id="mostrarBotoCopiarTot" th:field="*{mostrarBotoCopiarTot}" />
+				<input type="hidden" id="mostrarBotoAfegir" th:field="*{mostrarBotoAfegir}" />
+				<input type="hidden" id="accioTria" th:field="*{accio}" />
+				<input type="hidden" id="origen" th:field="*{origen}" />
+
+      	<div id="divTriaProductes2" class="p-0 h-100">
+       	  <div id="divTriaUnProducte" class="d-none omple-parentDiv">
+       		<div class="omple-normalDiv">
+       			<div class="row row-producteOp" >
+               		<div class="col-3 pl-0 pr-1" th:if="*{filtre.tipusProdSel != null}" >
+          			   		<div class="eti-triaProd eti-tipusUn eti-activa"
+          			   			 th:text="*{filtre.tipusProdSel.descrip}"
+          			   			 th:data-tipusprod="*{filtre.tipusProdSel.coditipus}" >
+         			   			 </div>
+					</div>
+               		<div class="col-3 pl-0 pr-1" th:if="*{filtre.subTipusProdSel != null}" >
+          			   		<div class="eti-triaProd eti-subtipusUn eti-activa"
+          			   			 th:text="*{filtre.subTipusProdSel.descrip}"
+          			   			 th:data-subtipusprod="*{filtre.subTipusProdSel.codisubtipus}" >
+       			   			 </div>
+					</div>	           			
+               		<div class="col-3 pl-0 pr-1" th:if="*{filtre.familiaProdSel != null}" >
+          			   		<div class="eti-triaProd eti-familiaUn eti-activa"
+          			   			 th:text="*{filtre.familiaProdSel.descrip}"
+          			   			 th:data-subtipusprod="*{filtre.familiaProdSel.codifamilia}" >
+         			   			 </div>
+					</div>	           			
+               		<div class="col-3 pl-0 pr-1 eti-varietatUn eti-triaProd eti-activa" th:if="*{filtre.varietatProdSel != null}" >
+          			   		<div class="js-etiVarietat"
+          			   			 th:data-varietatprod="*{filtre.varietatProdSel.codivarietat}" >
+	           			   		<span class=""
+	          			   			 th:text="*{filtre.varietatProdSel.descrip}"
+	          			   			 th:data-varietatprod="*{filtre.varietatProdSel.codivarietat}" >
+	         			   		</span>
+								<span class="btnsVarietat btn-icon js-btnEditVarietat d-none" title="Edit" style="float: right;" th:if="*{mostrarBotoEditar}">
+									<i class="icon20 far fa-edit"></i>
+								</span>
+	           			   	</div>
+	           			   	<div id="divEditVarietat" class="d-none">
+	      			   			<div class="col-12 p-0 text-center input-group">
+	      			   			  <input type="text" id="descrpVarietat" class="form-control text-center pt-1 pb-0"
+	      			   			  		 th:field="*{filtre.varietatProdSel.descrip}" >
+								  <div class="input-group-append">
+		              		        <span id="btnDesarVarietat" class="px-2 btn btn-success pt-1 pb-0">
+							          <i class="fas fa-check"></i>
+							        </span>
+		              		        <span id="btnCancelEditVarietat" class="px-2 btn btn-dark pt-1 pb-0">
+							          <i class="fas fa-times"></i>
+							        </span>
+						          </div>
+					          	</div>
+	      			   			<div class="col-12 p-0 text-center input-group">
+	      			   			  <input type="text" id="unitatVarietat" class="form-control text-center pt-1 pb-0"
+	      			   			  		 th:field="*{filtre.varietatProdSel.unitat}" >
+								  <div class="input-group-append">
+		              		        <span class="input-group-text p-0">Unitat</span>
+						          </div>
+					          	</div>
+					          </div>
+					</div>	   
+           		</div>
+       			<div id="divFiltresProductes" class="row row-producteOp" >
+               		<div class="col-3 pl-0 pr-1" style="overflow: auto;" >
+               			<span class="row head-lstProdOp justify-content-center">Marca</span>
+               			<div class="row divFiltreEnvasMidaMarca-llista">
+	               			<span class="col-12 eti-marca text-center"
+	               				  th:each="marca : *{filtre.lstMarques}"
+	       			   			  th:classappend="${productesForm.filtre.marcaSel == marca} ? 'eti-activa'"
+	               				  th:text="${marca}" >
+	               			</span>
+               			</div>
+	           		</div>
+               		<div class="col-3 pl-0 pr-1" >
+               			<span class="row head-lstProdOp justify-content-center">Model</span>
+               			<div class="row divFiltreEnvasMidaMarca-llista">
+	               			<span class="col-12 eti-model text-center"
+	               				  th:each="model : *{filtre.lstModels}"
+	       			   			  th:classappend="${productesForm.filtre.modelSel == model} ? 'eti-activa'"
+	               				  th:text="${model}" >
+	               			</span>
+               			</div>
+	           		</div>
+               		<div class="col-3 pl-0 pr-1" >
+               			<span class="row head-lstProdOp justify-content-center">Envàs</span>
+               			<div class="row divFiltreEnvasMidaMarca-llista">
+	               			<span class="col-12 eti-envas text-center"
+	               				  th:each="envas : *{filtre.lstEnvasos}"
+	       			   			  th:classappend="${productesForm.filtre.envasSel == envas} ? 'eti-activa'"
+	               				  th:text="${envas}" >
+	               			</span>
+               			</div>
+	           		</div>
+               		<div class="col-3 px-0" style="overflow: auto;" >
+               			<span class="row head-lstProdOp justify-content-center" th:if="*{filtre.varietatProdSel.unitat} == null">Mida</span>
+               			<span class="row head-lstProdOp justify-content-center" th:if="*{filtre.varietatProdSel.unitat} != null"
+               				  th:text="'Mida (' + *{filtre.varietatProdSel.unitat} + ')' ">Mida</span>
+               			<div class="row divFiltreEnvasMidaMarca-llista">
+	               			<span class="col-12 eti-mida text-center"
+	               				  th:each="mida : *{filtre.lstMides}"
+	       			   			  th:classappend="${productesForm.filtre.midaSel == mida} ? 'eti-activa'"
+	               				  th:text="${mida}" >
+	               			</span>
+               			</div>
+	           		</div>
+           		</div>
+           	  </div>
+      			<div class="row row-producteOp omple-ompleDiv" >
+              		<div class="col-12 p-0 omple-parentDiv" id="divLlistaProductes">
+        			   	<div class="row m-0 omple-normalDiv" >
+	               		<div class="col-12 head-lstProdOp">Productes</div>
+           			</div>
+   			   		<div class="row divLlistaProductesMain omple-scrollDiv" >
+       			   		<div class="col-12 row-producte d-flex justify-content-between align-items-center pr-0" 
+       			   			 th:each="producte : *{lstProductes}"
+       			   			 th:data-codi="${producte.codi}"
+       			   			 th:data-nomcomplet="${producte.nomComplet}"
+       			   			 th:classappend="${(productesForm.codiSelected == producte.codi) and (productesForm.origen != 'compres')} ? 'fila-editar'" >
+		               		<div class="pl-1 pr-0" th:text="${producte.nomComplet}" >Producte</div>
+							<div class="btnsProducte mr-4 d-none" th:if="*{accio != 'editarProducteOp'}"
+																  th:data-codiprod="${producte.codi}">
+								<span class="btn-icon btn-icon16 js-btnEditarProducte" title="Editar" th:if="*{mostrarBotoEditar}">
+									<i class="icon16 mx-1 far fa-edit"></i>
+								</span>
+								<span class="btn-icon btn-icon16 js-btnCopiarProducte" title="Copiar" th:if="*{mostrarBotoCopiar}">
+									<i class="icon16 mx-1 far fa-clone"></i>
+								</span>
+								<span class="btn-icon btn-icon16 js-btnCopiarTotOperacio" title="Copiar Tot" th:if="*{mostrarBotoCopiarTot}">
+									<i class="icon16 mx-1 fas fa-clone"></i>
+								</span>
+								<span class="btn-icon btn-icon16 js-btnAfegirProducteTria" title="Afegir" th:if="*{mostrarBotoAfegir}">
+									<i class="icon20 fas fa-plus-circle"></i>
+								</span>
+								<span class="btn-icon btn-icon16 js-btnSelectProducteTria d-none" title="Select" th:if="*{mostrarBotoAfegir}">
+									<i class="icon20 fas fa-arrow-alt-circle-right"></i>
+								</span>
+							</div>
+							<div class="btnsProducte mr-4 d-none" th:if="*{accio == 'editarProducteOp'}"
+																  th:data-codiprod="${producte.codi}">
+								<span class="btn-icon btn-icon16 js-btnSelectProducteOpTria" title="Select" th:if="*{mostrarBotoAfegir}">
+									<i class="icon20 fas fa-arrow-alt-circle-right"></i>
+								</span>
+							</div>
+	           			</div>
+           			</div>
+       			</div>
+  			</div>
+   		</div>
+       		<div id="divTriaTipusProducte" class="h-100" >
+       			<div class="row row-producteOp h-100" >
+            		<div class="col-3 col-triaProd" id="divLlistaTipusProd" >
+      			   		<div class="eti-triaProd eti-tipus" th:each="tipusProd : *{filtre.lstTipusProd}"
+      			   			 th:text="${tipusProd.descrip}"
+      			   			 th:data-tipusprod="${tipusProd.coditipus}"
+      			   			 th:classappend="${productesForm.filtre.tipusProdSel.coditipus == tipusProd.coditipus} ? 'eti-activa eti-tipus-act'" >
+   			   			</div>
+      			   		<div class="eti-triaProd eti-tipus js-triaTots" data-tipusprod="0" 
+      			   			 th:if="*{(filtre.lstTipusProd != null) and (#lists.size(filtre.lstTipusProd) > 0)}" >-- Tots --</div>
+      			   		<div class="eti-triaProd eti-tipus js-nou"
+      			   			 th:if="*{(filtre.lstTipusProd != null) and (#lists.size(filtre.lstTipusProd) > 0)}" >
+      			   			<i id="afegirTipus" class="icon-afegir pt-1 fas fa-plus-circle"></i>
+      			   			<div id="divNouTipusa" class="col-12 p-0 text-center input-group d-none">
+      			   			  <input type="text" id="nouTipus" class="form-control text-center pt-1 pb-0" >
+							  <div class="input-group-append">
+	              		        <span id="btnDesarTipus" class="px-2 btn btn-success pt-1 pb-0">
+						          <i class="fas fa-check"></i>
+						        </span>
+	              		        <span id="btnCancelTipus" class="px-2 btn btn-dark pt-1 pb-0">
+						          <i class="fas fa-times"></i>
+						        </span>
+					          </div>
+				          	</div>
+						</div>
+					</div>
+            		<div class="col-3 col-triaProd" id="divLlistaSubTipusProd" >
+      			   		<div class="eti-triaProd eti-subtipus" th:each="subTipusProd : *{filtre.lstSubTipusProd}"
+      			   			 th:text="${subTipusProd.descrip}"
+      			   			 th:data-subtipusprod="${subTipusProd.codisubtipus}"
+      			   			 th:classappend="${productesForm.filtre.subTipusProdSel.codisubtipus == subTipusProd.codisubtipus} ? 'eti-activa eti-subtipus-act'" >
+     			  		</div>
+      			   		<div class="eti-triaProd eti-subtipus js-triaTots" data-subtipusprod="0" 
+      			   			 th:if="*{(filtre.lstSubTipusProd != null) and (#lists.size(filtre.lstSubTipusProd) > 0)}" >-- Tots --</div>
+      			   		<div class="eti-triaProd eti-subtipus js-nou"
+      			   			 th:if="*{(filtre.lstSubTipusProd != null) and (#lists.size(filtre.lstSubTipusProd) > 0)}" >
+      			   			<i id="afegirSubTipus" class="icon-afegir pt-1 fas fa-plus-circle"></i>
+      			   			<div id="divNouSubTipusa" class="col-12 p-0 text-center input-group d-none">
+      			   			  <input type="text" id="nouSubTipus" class="form-control text-center pt-1 pb-0" >
+							  <div class="input-group-append">
+	              		        <span id="btnDesarSubTipus" class="px-2 btn btn-success pt-1 pb-0">
+						          <i class="fas fa-check"></i>
+						        </span>
+	              		        <span id="btnCancelSubTipus" class="px-2 btn btn-dark pt-1 pb-0">
+						          <i class="fas fa-times"></i>
+						        </span>
+					          </div>
+				          	</div>
+						</div>
+					</div>
+            		<div class="col-3 col-triaProd" id="divLlistaFamiliesProd" >
+      			   		<div class="eti-triaProd eti-familia" th:each="familiaProd : *{filtre.lstFamiliesProd}"
+      			   			 th:text="${familiaProd.descrip}"
+      			   			 th:data-familiaprod="${familiaProd.codifamilia}"
+      			   			 th:classappend="${productesForm.filtre.familiaProdSel.codifamilia == familiaProd.codifamilia} ? 'eti-activa eti-familia-act'" >
+   			   			 </div>
+      			   		<div class="eti-triaProd eti-familia js-triaTots" data-familiaprod="0"
+      			   			 th:if="*{(filtre.lstFamiliesProd != null) and (#lists.size(filtre.lstFamiliesProd) > 0)}" >-- Tots --</div>
+      			   		<div class="eti-triaProd eti-familia js-nou"
+      			   			 th:if="*{(filtre.lstFamiliesProd != null) and (#lists.size(filtre.lstFamiliesProd) > 0)}" >
+      			   			<i id="afegirFamilia" class="icon-afegir pt-1 fas fa-plus-circle"></i>
+      			   			<div id="divNouFamilia" class="col-12 p-0 text-center input-group d-none">
+      			   			  <input type="text" id="nouFamilia" class="form-control text-center pt-1 pb-0" >
+							  <div class="input-group-append">
+	              		        <span id="btnDesarFamilia" class="px-2 btn btn-success pt-1 pb-0">
+						          <i class="fas fa-check"></i>
+						        </span>
+	              		        <span id="btnCancelFamilia" class="px-2 btn btn-dark pt-1 pb-0">
+						          <i class="fas fa-times"></i>
+						        </span>
+					          </div>
+				          	</div>
+						</div>
+					</div>
+            		<div class="col-3 col-triaProd" id="divLlistaVarietatsProd" >
+      			   		<div class="eti-triaProd eti-varietat" th:each="varietatProd : *{filtre.lstVarietatsProd}"
+      			   			 th:text="${varietatProd.descrip}"
+      			   			 th:data-varietatprod="${varietatProd.codivarietat}"
+      			   			 th:classappend="${productesForm.filtre.varietatProdSel.codivarietat == varietatProd.codivarietat} ? 'eti-activa eti-varietat-act'" >
+   			   			 </div>
+      			   		<div class="eti-triaProd eti-varietat js-triaTots" data-varietatprod="0"
+      			   			 th:if="*{(filtre.lstVarietatsProd != null) and (#lists.size(filtre.lstVarietatsProd) > 0)}" >-- Tots --</div>
+      			   		<div class="eti-triaProd eti-varietat js-nou"
+      			   			 th:if="*{(filtre.lstVarietatsProd != null) and (#lists.size(filtre.lstVarietatsProd) > 0)}" >
+      			   			<i id="afegirVarietat" class="icon-afegir pt-1 fas fa-plus-circle"></i>
+      			   			<div id="divNouVarietat" class="col-12 p-0 text-center input-group d-none">
+      			   			  <input type="text" id="nouVarietat" class="form-control text-center pt-1 pb-0" >
+							  <div class="input-group-append">
+	              		        <span id="btnAfegirVarietat" class="px-2 btn btn-success pt-1 pb-0">
+						          <i class="fas fa-check"></i>
+						        </span>
+	              		        <span id="btnCancelVarietat" class="px-2 btn btn-dark pt-1 pb-0">
+						          <i class="fas fa-times"></i>
+						        </span>
+					          </div>
+				          	</div>
+						</div>
+					</div>	           			
+				</div>	           			
+			</div>	           			
+		</div>
+   		<div id="filaEditarProducte" class="row row-editar" th:if="*{accio == 'editarProducteOp'}" >
+     		<div class="col-8 px-0" >
+				<input type="hidden" id="editarProdOpCodiProd" th:field="*{producteOp.producte.codi}" />
+            	<span class="form-control" id="editarProdOpNomProd" th:if="*{producteOp.producte.codi == 0}">Escull</span>
+             	<span class="form-control" id="editarProdOpNomProd" th:text="*{producteOp.producte.nomComplet}" th:if="*{producteOp.producte.codi > 0}"></span>
+     		</div>
+     		<div class="col-1 px-0 text-center" >
+				<input type="text" class="form-control text-center numPad" th:field="*{producteOp.quant}" />
+     		</div>
+     		<div class="col-3 row m-0 px-0" >
+     			<div class="col-6 px-0 text-center" >
+					<input type="text" class="form-control text-center numPad" id="editarProdOpPreu" th:field="*{producteOp.preu}" />
+				</div>
+      			<div class="col-6 px-2 text-center botonsProducte botonsEditar">
+     		        <span class="btn boto boto-ok" id="btnDesarProducte">
+		        	<i class="fas fa-check"></i>
+					</span>
+     		        <span class="btn boto boto-cancel" id="btnCancelProducte">
+	        		<i class="fas fa-times"></i>
+			    	</span>
+       			</div>
+     		</div>
+ 		</div>
+	</form>
+</div> 		
+</body>
+</html>

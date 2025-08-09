@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+	<form id="mestreForm" class="form-horizontal h-100" th:action="@{/llocs/cerca}" th:object="${llocsForm}" >
+		<div class="card" >
+		    <div class="card-header card-header-tipuslloc" 
+		    	 data-toggle="collapse" th:data-target="*{'#collapse' + tipusSelected}" aria-expanded="false" aria-controls="collapseOne"
+		    	 th:data-tipuslloc="*{tipusSelected}" >
+					<span th:text="*{tipusSelected}"></span>
+		    </div>
+		    <div th:id="*{'collapse' + tipusSelected}" class="collapse collapse-tipuslloc" aria-labelledby="headingOne" data-parent="#accordion">
+		      <div class="card-body p-0">
+				<div th:id="*{'accordionTipus' + tipusSelected}">
+<!-- 				  <div th:each="ciutat, itemInd : *{lstItemsCiutats}" >  -->
+              		<div th:each="llocTip, llocInd : *{lstItems}" th:with=" tipusAct=${llocTip.tipuslloc},
+              																paisAct=${llocTip.ciutat.pais},
+              																provinciaAct=${llocTip.ciutat.provincia},
+              																ciutatAct=${llocTip.ciutat.codiciutat}"
+              			 th:data-tipuslloc="${tipusAct}" th:data-paislloc="${paisAct}" th:data-provincialloc="${provinciaAct}" th:data-ciutatlloc="${ciutatAct}"
+              			 class="js-filaLloc" >
+	               		<div class="row row-cartaProductes" th:if="${llocInd.index} == 0">
+		               		<div class="col-3 text-center familiaProd">
+	               				<span th:text="${llocTip.ciutat.pais}">${pais.descrip}</span>
+               				</div>
+		               		<div class="col-3 text-center subTipusProd">
+	               				<span th:text="${llocTip.ciutat.provincia}">${provincia.descrip}</span>
+               				</div>
+		               		<div class="col-6 text-center tipusProd d-flex justify-content-between"
+	               		 		 th:each='ciutatItem : *{lstItemsCiutats.?[valor == "__${llocTip.ciutat.ciutat}__"]}' >
+		               			<i class="icon-tabCarta fas fa-plus-circle js-grupCiutat" 
+		               			   th:data-ciutatlloc="${ciutatAct}"></i>
+	               				<span th:text="${ciutatItem.valor}"></span><span class="badge badge-lloc" th:text="${ciutatItem.text}">4</span> 
+		               		</div>
+					    </div>
+					    <div class="row row-cartaProductes" th:if="${(llocInd.index > 0) and (ciutatAct != llocsForm.lstItems[llocInd.index - 1].ciutat.codiciutat)}" >
+		               		<div class="col-3 text-center familiaProd">
+	               				<span th:text="${llocTip.ciutat.pais}" th:if="${paisAct != llocsForm.lstItems[llocInd.index - 1].ciutat.pais}">${pais.descrip}</span>
+               				</div>
+		               		<div class="col-3 text-center subTipusProd">
+	               				<span th:text="${llocTip.ciutat.provincia}" th:if="${provinciaAct != llocsForm.lstItems[llocInd.index - 1].ciutat.provincia}">${provincia.descrip}</span>
+               				</div>
+		               		<div class="col-6 text-center tipusProd d-flex justify-content-between"
+	               		 		 th:each='ciutatItem : *{lstItemsCiutats.?[valor == "__${llocTip.ciutat.ciutat}__"]}' >
+		               			<i class="icon-tabCarta fas fa-plus-circle js-grupCiutat" 
+		               			   th:data-ciutatlloc="${ciutatAct}"></i>
+	               				<span th:text="${ciutatItem.valor}"></span><span class="badge badge-lloc" th:text="${ciutatItem.text}">4</span> 
+		               		</div>
+					    </div>
+	               		<div th:class="'row w-100 producteCarta d-none ciutat' + ${ciutatAct}">
+		               		<div class="col-3 familiaProd"></div>
+		               		<div class="col-3 subTipusProd"></div>
+		               		<div class="col-6 item-lloc" th:text="${llocTip.nom}" th:data-codi="${llocTip.codilloc}"></div>
+	               		</div>
+					</div>
+			    </div>
+		      </div>
+		    </div>
+	    </div>
+   	</form>
+
+</body>
+</html>
+
+

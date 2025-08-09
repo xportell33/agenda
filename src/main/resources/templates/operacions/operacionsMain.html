@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  layout:decorate="~{layout}"
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+    <div layout:fragment="custom-navbar" >
+	    <div th:replace="operacions/filtreOperacions"></div>
+	</div>	
+    <div class="main h-100" layout:fragment="content" >
+	    <div id="content-frame" class="container-fluid content-frame h-100" th:replace="operacions/taulaOperacions"></div>
+		<div id="modalEditarOperacio" class="modal"></div>
+	</div>	
+
+    <script src="../static/js/operacions.js" data-th-src="@{js/operacions.js}" layout:fragment="customJavascript"></script>
+
+</body>
+</html>

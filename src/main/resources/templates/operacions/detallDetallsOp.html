@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+	<form id="operacioForm" class="form-horizontal" th:action="@{/operacions/editar}" th:object="${operacioForm}" >
+		<div class="input-group-prepend" id="divDescripDetall">
+   			<div th:class="'input-group-text input-tipusDetall tipus' + ${detallOp.tipusdetall}" th:if="${detallOp.tipusdetall != 'Label'}" 
+   				 th:each="detallOp : *{lstDetallsOp}" >
+     			<span th:text="${detallOp.tipusdetall}" >Fix</span>
+			</div>
+            <div class="input-group-text input-tipusDetall tipusLabel" style="width: inherit" th:if="*{#lists.size(lstLabelsOp) > 0}" >
+            	<span class="badge badge-colorLabel mr-2" th:each="label : *{lstLabelsOp}" 
+            		  th:text="${label.texte}" >XP</span>
+			</div>		
+        </div>
+		<div class="row mt-2" id="divDetallsOp" th:classappend="*{#lists.size(lstDetallsOp)} == 0 ? 'd-none'" >
+			<div class="div-formulari col-md-1"></div>
+			<div class="col-md-2 row head-detallOp">
+	                <div class="col-2">
+	                	<button type="button" class="close" id="btnTancaDetallsOp" style="color: white;">
+				          <span>×</span>
+				        </button>
+	                </div>				
+		            <div class="col-8 text-center">Detall</div>
+	                <div class="col-2">
+	                	<i id="btnAfegirDetall" class="icon-afegir fas fa-plus-circle" ></i>
+	                </div>
+    		</div>
+			<div class="col-md-8 row row-detallOp" id="divDetalls" th:data-size="*{#lists.size(lstDetallsOp)}" >
+				<input type="hidden" id="codiDetallOp" th:field="*{detallOp.codidetallop}" />
+				<input type="hidden" id="tipusDetall" th:field="*{detallOp.tipusdetall}" />
+				<input type="hidden" id="textDetall" th:field="*{detallOp.texte}" />
+              	<div class="row-editar w-100 d-none" id="divAfegirDetalls">
+               		<div id="filaTriaTipusDetallOp" class="row m-0" th:classappend="*{detallOp.tipusdetall} != '0' ? 'd-none'" >
+               			<span th:class="'tipusDetall tipus' + ${tipusDetall.tipus}" th:each="tipusDetall : *{lstTipusDetall}"
+               				  th:text="${tipusDetall.tipus}" 
+               				  th:data-tipusdetall="${tipusDetall.tipus}" >Fix</span>
+	               		<div class="px-0 botonsEditar">
+	              		    <span class="btn boto boto-cancel btnCancelDetall">
+					          <i class="fas fa-times"></i>
+					        </span>
+	               		</div>
+           			</div>
+               		<div id="filaTriaDetallOp" class="row m-0" th:classappend="*{detallOp.tipusdetall} == '0' ? 'd-none'" >
+						<div class="col-8 input-group">
+							<div class="input-group-prepend">
+		                        <div class="input-group-text igt-lg">
+		                        	<span th:class="'tipus' + *{detallOp.tipusdetall}" th:text="*{detallOp.tipusdetall}">Fix</span>
+		                        </div>
+		                    </div>
+							<select id="numeroDetall" class="custom-select" th:field="*{detallOp.numero}"
+									th:if="*{detallOp.tipusdetall == 'Fix' or detallOp.tipusdetall == 'Prestec' or detallOp.tipusdetall == 'Viatge'}">
+								<option value="0">-- Escull --</option>
+								<option th:each="item : *{lstItemsDetallOp}" 
+							    		th:value="${item.valor}"
+										th:utext="${item.text}" >
+								</option>
+							</select>		
+							<input list="listLabels" id="texteDetall" type="text" class="form-control text-right" th:field="*{detallOp.texte}" placeholder="Label"
+								   th:if="*{detallOp.tipusdetall == 'Label'}" />
+							<datalist id="listLabels" th:if="*{detallOp.tipusdetall == 'Label'}">
+								<option th:each="item : *{lstItemsDetallOp}" 
+							    		th:value="${item.valor}" th:utext="${item.text}" >
+								</option>
+							</datalist>
+							<input type="text" id="numeroDetall" class="form-control text-right" th:field="*{detallOp.numero}" placeholder="Import"
+								   th:if="*{detallOp.tipusdetall == 'Saldo'}" />
+							<div class="input-group-append" th:if="*{detallOp.tipusdetall == 'Saldo'}">
+							    <span class="input-group-text">€</span>
+							</div>
+						</div>
+	               		<div class="col-3 px-0 botonsEditar">
+	              		    <span id="btnDesarDetall" class="btn boto boto-ok">
+					          <i class="fas fa-check"></i>
+					        </span>
+	              		    <span class="btn boto boto-cancel btnCancelDetall">
+					          <i class="fas fa-times"></i>
+					        </span>
+	               		</div>
+               		</div>
+       			</div>
+           		<div class="w-100" id="divMostrarDetalls">
+               		<div class="row row-mostrarDetall detallOp" th:each="detallOp : *{lstDetallsOp}" >
+	               		<span th:class="'tipusDetall tipus' + ${detallOp.tipusdetall}" th:text="${detallOp.tipusdetall}" >Xavi</span>
+	               		<span class="col-6" th:text="${detallOp.texte}" >Xavi</span>
+	               		<div class="col-1 px-0 text-center botonsSaldo d-none">
+	               			<i class="fas fa-sort-alpha-up btnDetallDesc" th:data-descprod="${detallOp.numero}"></i>&nbsp;
+	               			<i class="fas fa-edit btnEditarDetall" th:data-codidetallop="${detallOp.codidetallop}"></i>&nbsp;
+	               			<i class="fas fa-trash-alt btnEliminarDetall" th:data-codidetallop="${detallOp.codidetallop}"></i>
+	               		</div>
+	               		<span class="col-1 px-0 btnEliminarDetall d-none" style="float: right;"
+							  th:data-codidetallop="${detallOp.codidetallop}"><i class="fas fa-trash-alt"></i></span>
+	               		<div class="col-1 px-0 text-center"	th:if=" ${detallOp.tipusdetall} == 'Prestec'" >
+							<button id="btnAfegirOperacioPrestec" type="button" class="mx-4 icon16 btn btn-dark">
+								Detall <i class="ml-2 fas fa-plus-circle"></i> 
+							</button>	               		
+		           		</div>	               									  
+	           		</div>
+           		</div>
+			</div>
+		</div>
+	</form>
+</body>
+</html>

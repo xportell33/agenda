@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+    <div id="divFiltre" class="col-12 p-0" >
+		<form id="filtreForm" class="form-horizontal h-100" th:action="@{/operacions/cerca}" th:object="${filtreForm}" >
+			<input type="hidden" id="filtreCompte" th:field="*{filtreOperacions.filtreCompte}" />
+			<input type="hidden" id="idCompte" th:field="*{filtreOperacions.idCompte}" />
+			<input type="hidden" id="dataIni" th:field="*{filtreOperacions.dataIni}" />
+			<input type="hidden" id="dataFi" th:field="*{filtreOperacions.dataFi}" />
+			<input type="hidden" id="filtreCategories" th:field="*{filtreOperacions.filtreCategories}" />
+			<input type="hidden" id="lstCategoriesEscollides" th:field="*{filtreOperacions.lstCategoriesEscollides}" />
+			<input type="hidden" id="filtreMacros" th:field="*{filtreOperacions.filtreMacros}" />
+			<input type="hidden" id="filtreCobrat" th:field="*{filtreOperacions.filtreCobrat}" />
+			<input type="hidden" id="filtreVist" th:field="*{filtreOperacions.filtreVist}" />
+			<input type="hidden" id="filtreLabels" th:field="*{filtreOperacions.filtreLabels}" />
+			<input type="hidden" id="lstLabelsEscollides" th:field="*{filtreOperacions.lstLabelsEscollides}" />
+
+			<div class="row alert alert-success py-0 alert-filtreOperacions d-flex align-items-center">
+				<span class="pt-1 pr-1 text-center" style="display: grid;" >
+					<i class="icon30 fas fa-filter"></i>
+					Filtres
+				</span>
+				<div id="btnSencerPeriode" class="filtre-boto filtre-boto-selected d-flex align-items-center" th:if="*{filtreOperacions.veureFiltreDates}" >
+					<span id="btnPeriode" class="pt-1 text-center" style="display: grid;"><i class="filtre-icon icon24 fas fa-calendar"></i>Dies</span>
+					<div id="daterange" class="mr-3 selectbox">
+						<span id="dataIniTxt" th:text="*{#dates.format(filtreOperacions.dataIni, 'dd MMM YYYY')}" ></span> <b class="caret" style="float: right"></b><br>
+						<span id="dataFiTxt" th:text="*{#dates.format(filtreOperacions.dataFi, 'dd MMM YYYY')}" ></span>
+					</div>
+				</div>
+				<span id="btnSencerMacro" class="filtre-boto js-boto d-flex align-items-center" 
+					  data-filtre="filtreMacros" >
+					<span id="btnMacro" class="pt-1 text-center" style="display: grid;"><i class="filtre-icon icon24 fas fa-minus"></i>Macro</span>
+					<select id="macros" class="selectpicker mr-3 js-data d-none" multiple data-actions-box="true"
+							th:field="*{filtreOperacions.lstMacrosEscollides}" >
+						<option th:each="item : *{filtreOperacions.lstMacros}"
+								th:value="${item.macrotipusop}"
+								th:text="${item.descrip}" >Valor</option>
+					</select>				
+				</span>
+				<div id="btnSencerCategoria" class="filtre-boto js-boto d-flex align-items-center" 
+					  data-filtre="filtreCategories" >
+					<div id="btnCategoria" class="pt-1 text-center" style="display: grid;"><i class="filtre-icon icon24 fas fa-list"></i>Cat.</div>
+					<div class="p-0 js-data col-categoria d-none" >
+						<div class="row-fluid filtre-checkBox input-group"
+							 th:each="item, catInd : *{filtreOperacions.lstCategories}"
+							 th:if="${catInd.index < 3}" >
+						  <div class="input-group-prepend">
+						  	<div class="input-group-text">
+						      <input type="checkbox" name="categoria" class="js-opcio" th:value="${item.tipus}" checked />
+						    </div>
+						  </div>
+						  <input type="text" class="form-control" disabled th:value="${item.descrip}"
+								th:style="'background: ' + ${item.color} + ' !important; color: ' + ${item.lletra}" >
+						</div>
+					</div>
+					<div class="pl-3 py-0 mr-3 js-data col-categoria d-none" >
+						<div class="row-fluid filtre-checkBox input-group"
+							 th:each="item, catInd : *{filtreOperacions.lstCategories}"
+							 th:if="${catInd.index > 2}" >
+						  <div class="input-group-prepend">
+						  	<div class="input-group-text">
+						      <input type="checkbox" name="categoria" class="js-opcio" th:value="${item.tipus}" checked />
+						    </div>
+						  </div>
+						  <input type="text" class="form-control" disabled th:value="${item.descrip}"
+								th:style="'background: ' + ${item.color} + ' !important; color: ' + ${item.lletra}" >
+						</div>
+					</div>
+				</div>
+				<span id="btnSencerCobrat" class="filtre-boto js-boto d-flex align-items-center" 
+					  data-filtre="filtreCobrat" >
+					<span id="btnCobrat" class="pt-1 text-center" style="display: grid;"><i class="filtre-icon icon24 fas fa-hand-holding-usd"></i>Cobrat</span>
+					<select id="cobrat" class="custom-select mr-3 js-data d-none" th:field="*{filtreOperacions.cobrat}">
+						<option value="%" >Tot</option>
+						<option value="S" >Si</option>
+						<option value="N" >No</option>
+					</select>				
+				</span>
+				<span id="btnSencerVist" class="filtre-boto js-boto d-flex align-items-center" th:if="*{filtreOperacions.veureFiltreVist}" 
+					  data-filtre="filtreVist" >
+					<span id="vist" class="pt-1 text-center" style="display: grid;"><i class="filtre-icon icon24 far fa-check-square"></i>Vist</span>
+					<select id="filtreVist" class="custom-select mr-3 js-data d-none" th:field="*{filtreOperacions.vist}">
+						<option value="%" >Tot</option>
+						<option value="S" >Si</option>
+						<option value="N" >No</option>
+					</select>				
+				</span>
+				<span id="btnSencerLabel" class="filtre-boto js-boto d-flex align-items-center" th:if="*{filtreOperacions.veureFiltreLabels}" 
+					  data-filtre="filtreLabels" >
+					<span id="btnLabels" class="pt-1 text-center" style="display: grid;"><i class="filtre-icon icon24 fas fa-tag"></i>Label</span>
+					<select id="labels" class="selectpicker mr-3 js-data d-none" multiple data-actions-box="true"
+							th:field="*{filtreOperacions.lstLabelsEscollides}" >
+						<option th:each="item : *{filtreOperacions.lstLabels}"
+								th:value="${item.valor}"
+								th:text="${item.text}" >Valor</option>
+					</select>		
+				</span>
+			</div>
+		</form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+<div>
+  <div id="divDadesCompra">
+<form id="dadesDespesesForm" class="form-horizontal h-100" th:action="@{/productes/cercar}" th:object="${compresForm}" >
+	<input type="hidden" id="per1Modus" th:field="*{periode1.modus}" />
+	<input type="hidden" id="per1Ini" th:field="*{periode1.dataIni}" />
+	<input type="hidden" id="per1Fi" th:field="*{periode1.dataFi}" />
+	<input type="hidden" id="per2Modus" th:field="*{periode2.modus}" />
+	<input type="hidden" id="per2Ini" th:field="*{periode2.dataIni}" />
+	<input type="hidden" id="per2Fi" th:field="*{periode2.dataFi}" />
+  <div id="divHeaderDespeses" class="d-flex" >
+	<div class="col-3" ></div>
+	<div class="col-2" >
+		<div id="btnSencerPeriode1" class="filtre-boto filtre-boto-selected d-flex align-items-center pr-1 font-weight-bold" >
+			<div id="btnPeriode1" class="col-4 px-0 pt-1 text-center" style="display: grid;">
+				<i class="filtre-icon icon24 fas fa-calendar"></i>
+				<span id="txtBtnPeriode1" th:text="*{periode1.modus}" >Dies</span>
+			</div>
+			<div class="col-8 px-2 selectbox d-flex align-items-center row">
+				<div id="daterange1" class="" th:classappend="*{periode1.modus != 'Dies'} ? 'd-none'">
+					<span id="per1IniTxt" th:text="*{#dates.format(periode1.dataIni, 'dd MMM YYYY')}" ></span> <b class="caret" style="float: right"></b><br>
+					<span id="per1FiTxt" th:text="*{#dates.format(periode1.dataFi, 'dd MMM YYYY')}" ></span>
+				</div>
+				<div id="triaMes1" class="triaPer col-12 p-0" th:classappend="*{periode1.modus != 'Mes'} ? 'd-none'">
+					<select id="per1Mes" class="w-100 border-0 text-center font-weight-bold" th:field="*{periode1.mes}" >
+						<option value="1">Gener</option>
+						<option value="2">Febrer</option>
+						<option value="3">Març</option>
+						<option value="4">Abril</option>
+						<option value="5">Maig</option>
+						<option value="6">Juny</option>
+						<option value="7">Juliol</option>
+						<option value="8">Agost</option>
+						<option value="9">Setembre</option>
+						<option value="10">Octubre</option>
+						<option value="11">Novembre</option>
+						<option value="12">Desembre</option>
+					</select>
+				</div>
+				<div id="triaAny1" class="triaPer col-12 p-0" th:classappend="*{periode1.modus == 'Dies'} ? 'd-none'">
+					<select id="per1Any" class="w-100 border-0 text-center font-weight-bold" th:field="*{periode1.any}">
+						<option th:each="item : *{lstAnys}" 
+				    		th:value="${item}"
+							th:utext="${item}">
+						</option>
+					</select>
+				</div>
+			</div>
+		</div>
+	</div>		
+	<div class="col-2" >
+		<div id="btnSencerPeriode2" class="filtre-boto filtre-boto-selected d-flex align-items-center pr-1 font-weight-bold" >
+			<div id="btnPeriode2" class="col-4 px-0 pt-1 text-center" style="display: grid;">
+				<i class="filtre-icon icon24 fas fa-calendar"></i>
+				<span id="txtBtnPeriode2" th:text="*{periode2.modus}" >Dies</span>
+			</div>
+			<div class="col-8 px-2 selectbox d-flex align-items-center row">
+				<div id="daterange2" class="" th:classappend="*{periode2.modus != 'Dies'} ? 'd-none'">
+					<span id="per2IniTxt" th:text="*{#dates.format(periode2.dataIni, 'dd MMM YYYY')}" ></span> <b class="caret" style="float: right"></b><br>
+					<span id="per2FiTxt" th:text="*{#dates.format(periode2.dataFi, 'dd MMM YYYY')}" ></span>
+				</div>
+				<div id="triaMes2" class="triaPer col-12 p-0" th:classappend="*{periode2.modus != 'Mes'} ? 'd-none'">
+					<select id="per2Mes" class="w-100 border-0 text-center font-weight-bold" th:field="*{periode2.mes}" >
+						<option value="1">Gener</option>
+						<option value="2">Febrer</option>
+						<option value="3">Març</option>
+						<option value="4">Abril</option>
+						<option value="5">Maig</option>
+						<option value="6">Juny</option>
+						<option value="7">Juliol</option>
+						<option value="8">Agost</option>
+						<option value="9">Setembre</option>
+						<option value="10">Octubre</option>
+						<option value="11">Novembre</option>
+						<option value="12">Desembre</option>
+					</select>
+				</div>
+				<div id="triaAny2" class="triaPer col-12 p-0" th:classappend="*{periode2.modus == 'Dies'} ? 'd-none'">
+					<select id="per2Any" class="w-100 border-0 text-center font-weight-bold" th:field="*{periode2.any}">
+						<option th:each="item : *{lstAnys}" 
+				    		th:value="${item}"
+							th:utext="${item}">
+						</option>
+					</select>
+				</div>
+			</div>
+		</div>
+	</div>		
+  </div>
+	<div id="divDadesDespeses">
+		<div class="col-3 col-triaProd d-none" id="divLlistaSubTipusProd" >
+			<div class="eti-triaProd eti-subtipus" th:each="subTipusProd : *{lstSubTipusProd}"
+	   			 th:text="${subTipusProd.descrip}"
+	   			 th:data-subtipusprod="${subTipusProd.codisubtipus}" >
+	  		</div>
+		</div>
+		<div class="" th:each="item : *{taula.lstItems}" >	
+			<div class="row" style="display: -webkit-box;" >	
+				<div th:class="'col-3 estad-' + ${item.grup} + ' titol js-card d-flex justify-content-between obert'"
+					 th:style="'background: ' + ${item.color} + '; color: ' + ${item.lletra}"
+				 	 th:data-grup="${item.grup}" th:data-codi="'-nivell1-' + ${item.codi}">
+					<span class="" th:text="${item.descrip}"></span><i class="fas fa-angle-up" th:if="${item.lstSubItems != null}" ></i>
+				</div>
+				<div th:class="'col-2 estad-' + ${item.grup} + ' valor'" 
+					 th:style="'background: ' + ${item.color} + '; color: ' + ${item.lletra}"
+					 th:each="valor, indVal : ${item.lstValors}"
+					 th:data-codi="${item.codi}"
+					 th:data-nivelly="${item.grup}" 
+					 th:data-codiy="${item.codi}">
+					<span th:classappend="(${valor < 0} and (${item.grup} != 'Categoria') and (${item.grup} != 'Macro')) ? 'valorNegatiu'"
+					  	  th:text="${#numbers.formatDecimal(valor, 0, 'POINT', 0, 'COMMA')}" ></span>
+				</div>
+			</div>		
+		</div>
+		<div class="row estad-total-titol">
+			<div class="col-3">
+				<span>Totals</span>
+			</div>
+			<div class="col-2 valor text-right" th:each="total : *{taula.totals.lstValors}" >
+				<span th:classappend="${total < 0} ? 'text-danger'"
+				  	  th:text="${#numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')}" ></span>
+			</div>
+			<div class="col-5"></div>
+		</div>
+	</div>
+ </form>
+  </div>
+</div>
+</body>
+</html>

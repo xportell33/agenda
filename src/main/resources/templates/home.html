@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  layout:decorate="~{layout}"
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+	<head lang="ca"> 
+	    <title>Xavi</title>
+	    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+	</head>
+	
+<body>
+  <div class="main" layout:fragment="content" >
+    <div id="content-frame" class="container-fluid">
+<!-- 		    <img class="img-fluid w-100" th:src="@{/img/logo.png}" src="img/logo.png" alt="Xavi"/> -->
+			<div class="col-2">
+				<div class="dashItem">
+					<div class="titol">Mes actual</div>
+				</div>
+			</div>
+		 </div>
+		</div>
+
+    <script src="../static/js/home.js" th:src="@{js/home.js}" layout:fragment="customJavascript"></script>
+
+</body>
+</html>

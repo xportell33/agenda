@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+		<form id="mainForm" class="form-horizontal h-100" th:action="@{/prestecs/cerca}" th:object="${prestecsForm}" >
+			<input type="hidden" th:field="*{codiSelected}" />
+			<div class="divTria" >	
+				<div class="card" >	
+				    <div class="card-header row py-1 card-header-tipusOp d-flex justify-content-between" 
+				    	 data-toggle="collapse" data-target="#collapsePendents" 
+				    	 aria-expanded="true" aria-controls="collapseOne" >
+							<span>Pendents</span>
+							<i class="fas fa-angle-up"></i>
+				    </div>
+				    <div id="collapsePendents" class="collapse collapse-tipuslloc show" aria-labelledby="headingOne" data-parent="#accordion">
+				    	<div class="card-body p-0">
+							<div class="row item-main" th:each='main, itemInd : *{lstMains}' 
+						  	   th:data-codi="${main.codiprestec}"
+							   th:if="${main.estat == 'Pendent'}" >
+								<div class="col-2 text-center">
+				           			<span class="inicialsPersona3 text-truncate" 
+	           				  			  th:text="${main.persona.nick}" >XP</span>
+								</div>
+								<div class="col-7" >
+									<span class="text-truncate" th:text="${main.descrip}"></span>
+								</div>
+								<div class="col-3 text-right" >
+									<span class="" th:text="${#numbers.formatDecimal(main.total, 0, 'POINT', 2, 'COMMA')} + ' €'"></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="card" >	
+				    <div class="card-header row py-1 card-header-tipusOp d-flex justify-content-between" 
+				    	 data-toggle="collapse" data-target="#collapseTornats" 
+				    	 aria-expanded="false" aria-controls="collapseOne" >
+							<span>Tancats</span>
+							<i class="fas fa-angle-down"></i>
+				    </div>
+				    <div id="collapseTornats" class="collapse collapse-tipuslloc" aria-labelledby="headingOne" data-parent="#accordion">
+				    	<div class="card-body p-0">
+							<div class="row item-main" th:each='main, itemInd : *{lstMains}' 
+						  	   th:data-codi="${main.codiprestec}"
+							   th:if="${main.estat == 'Tancat'}" >
+								<div class="col-2 text-center">
+				           			<span class="inicialsPersona3 text-truncate" 
+	           				  			  th:text="${main.persona.nick}" >XP</span>
+								</div>
+								<div class="col-8" >
+									<span class="text-truncate" th:text="${main.descrip}"></span>
+								</div>
+								<div class="col-2 text-right" >
+									<span class="" th:text="${#numbers.formatDecimal(main.total, 0, 'POINT', 2, 'COMMA')} + ' €'"></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>					
+			</div>					
+    	</form>
+</body>
+</html>

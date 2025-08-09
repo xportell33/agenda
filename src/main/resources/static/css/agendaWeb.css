@@ -1,0 +1,183 @@
+
+.menu_section {
+    margin-bottom: 35px
+}
+
+.menu_section h3 {
+    padding-left: 15px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-weight: 700;
+    font-size: 11px;
+    margin-bottom: 0;
+    margin-top: 0;
+    text-shadow: 1px 1px #000
+}
+
+.menu_section>ul {
+    margin-top: 10px
+}
+
+.topbar .top-navbar {
+    line-height: 55px;
+    padding-left: 10px;
+}
+
+
+/*
+.nav-md .container.body .col-md-3.left_col.menu_fixed {
+    height: 100%;
+    position: fixed
+}
+.nav-md .container.body .right_col {
+    padding: 10px 20px 0;
+    margin-left: 230px
+}
+*/
+
+body .container.body .right_col {
+    background: #F7F7F7
+}
+
+
+.container {
+    width: 100%;
+    padding: 0
+}
+
+.main_container .top_nav {
+    display: block;
+    margin-left: 230px
+}
+
+.modal-operacio {
+	max-width: 90%;
+	width: 90%;
+	font-size: 1rem;
+}
+.modal-operacio>div.modal-content {
+	background: #e2d5c7;
+}
+.modal-operacio button.btn-primary {
+	background: #806b57;
+	border-color: black;
+}
+.input-icon {
+	width: 50px;
+	justify-content: center !important;
+}
+.ui-keyboard {
+	background: black;
+    width: min-content;
+}
+.ui-keyboard-button {
+    font-weight: 900;
+    width: 35px;
+    height: 45px;
+    border-radius: 35px;
+}
+.ui-keyboard-accept {
+	background: green;
+    border: lightgreen;
+}
+.ui-keyboard-cancel {
+	background: red;
+    border: brown;
+}
+.ui-keyboard-clear {
+	background: black;
+    color: white;
+}
+.card-header-tipuslloc {
+	padding: 0px;
+	width: 100%;
+	text-align: center;
+	background: darkgreen;
+	color: white;
+	font-weight: 700;
+	cursor: pointer;
+}
+.card-header-ciutat {
+	padding: 0px;
+	width: 100%;
+	text-align: center;
+	background: black;
+	color: white;
+	font-weight: 700;
+	cursor: pointer;
+}
+.item-lloc {
+	cursor: pointer;
+    border-bottom: 1px grey solid;
+}
+.periodeAnual {
+	color: white !important;
+	background: indianred !important;
+}
+.periodeTrimestral {
+	color: black !important;
+	background: lightsalmon !important;
+}
+.periodeBi-mensual {
+	color: black !important;
+	background: #f3f34e !important;
+}
+.periodeMensual {
+	color: white !important;
+	background-color: forestgreen !important;
+}
+
+.titolCompres {
+    color: white;
+    background: maroon;
+    font-size: 1.5em;
+    font-weight: 700;
+    text-align: center;
+    border: 1px black solid;
+}
+.card-header-tipusOp {
+    color: black;
+    background: burlywood;
+    font-size: 1.2em;
+    font-weight: 700;
+    text-align: left;
+    border: 1px black solid;
+	cursor: pointer;
+}
+.card-header-inactius {
+    color: black;
+    background: darkgrey;
+    font-size: 1.2em;
+    font-weight: 700;
+    text-align: left;
+    border: 1px black solid;
+	cursor: pointer;
+}
+.iconDiff {
+	font-size: 36px;
+  line-height: 28px;
+  vertical-align: bottom;
+}
+
+#filesPrestecOp {
+    max-height: 250px;
+    overflow-y: scroll;
+}
+#taulaTriaPrestecOp {
+    max-height: 250px;
+    overflow-y: scroll;
+    cursor: pointer;
+}
+.Tornat {
+	color: white;
+	background: green;
+}
+.Mig {
+	color: white;
+	background: orange;
+}
+.Pendent {
+	color: white;
+	background: red;
+}

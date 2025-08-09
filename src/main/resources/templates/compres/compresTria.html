@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+		<form id="mainForm" class="form-horizontal h-100" th:action="@{/compres/cerca}" th:object="${compresForm}" >
+			<input type="hidden" th:field="*{codiSelected}" />
+			<div class="divTriaLlista" >
+				<div class="titolCompres" >	
+					Estadístiques
+				</div>
+			    <div class="card-header row py-1 card-header-tipusOp d-flex justify-content-between js-triaCompres"
+			    	 data-opcio="despesesAlimentacio" >
+						<span>Despeses alimentació</span>
+			    </div>
+				<div class="titolCompres" >	
+					Llistes
+				</div>
+				<div class="card" >	
+				    <div class="card-header row py-1 card-header-tipusOp d-flex justify-content-between" 
+				    	 data-toggle="collapse" data-target="#collapsePendents" 
+				    	 aria-expanded="true" aria-controls="collapseOne" >
+							<span>Pendents</span>
+							<i class="fas fa-angle-up"></i>
+				    </div>
+				    <div id="collapsePendents" class="collapse collapse-tipuslloc show" aria-labelledby="headingOne" data-parent="#accordion">
+				    	<div class="card-body p-0">
+							<div class="row item-main" th:each='main, itemInd : *{lstCompres}' 
+		    				   th:with="diaActual=${#dates.format(main.dia, 'dd-MMM-yyyy')}"
+						  	   th:data-codi="${main.codicompra}"
+							   th:if="${main.estat == 'Pendent'}" >
+								<div class="col-4 text-center">
+									<span class="py-1" th:text="${#dates.format(main.dia, 'dd MMM yy')}" th:if="${(itemInd.index > 0) and (diaActual != #dates.format(compresForm.lstCompres[itemInd.index - 1].dia, 'dd-MMM-yyyy'))}">x</span>
+								</div>
+								<div class="col-8" >
+									<span class="text-truncate" th:text="${main.descripcio}"></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="card" >	
+				    <div class="card-header row py-1 card-header-tipusOp d-flex justify-content-between" 
+				    	 data-toggle="collapse" data-target="#collapseTornats" 
+				    	 aria-expanded="false" aria-controls="collapseOne" >
+							<span>Tancats</span>
+							<i class="fas fa-angle-down"></i>
+				    </div>
+				    <div id="collapseTornats" class="collapse collapse-tipuslloc" aria-labelledby="headingOne" data-parent="#accordion">
+				    	<div class="card-body p-0">
+							<div class="row item-main" th:each='main, itemInd : *{lstCompres}' 
+						  	   th:data-codi="${main.codicompra}"
+							   th:if="${main.estat == 'Tancat'}" >
+								<div class="col-4 text-center">
+									<span class="py-1" th:text="${#dates.format(main.dia, 'dd MMM yy')}" th:if="${(itemInd.index > 0) and (diaActual != #dates.format(compresForm.lstCompres[itemInd.index - 1].dia, 'dd-MMM-yyyy'))}">x</span>
+								</div>
+								<div class="col-8" >
+									<span class="text-truncate" th:text="${main.descripcio}"></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>					
+			</div>					
+    	</form>
+</body>
+</html>

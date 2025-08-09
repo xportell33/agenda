@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+	<body>
+	  <div id="divEspera" th:replace="fragments/espera"></div>
+      <div id="divOperacions" class="h-100">
+		<form id="operacionsForm" class="form-horizontal omple-parentDiv" th:action="@{/productes/cerca}" th:object="${productesForm}" >
+			<input type="hidden" id="teOperacions" th:field="*{teOperacions}" />
+			<input type="hidden" id="codiOpSelected" th:field="*{codiOpSelected}" />
+		   	<div class="row m-0 omple-normalDiv" >
+	       		<div class="col-4 text-center head-lstProdOp actual">x Lloc</div>
+	       		<div class="col-1 text-center head-lstProdOp">Cops</div>
+	       		<div class="col-2 text-center head-lstProdOp">Data</div>
+	       		<div class="col-1 text-center head-lstProdOp">Desti</div>
+	       		<div class="col-3 text-center head-lstProdOp"></div>
+	       		<div class="col-1 text-center head-lstProdOp">Preu</div>
+  			</div>
+			<div id="accordionOperacions" class="omple-scrollDiv">
+				<div class="card" th:each="itemLloc : *{lstItemsLlocs}" >
+				    <div class="card-header card-header-lloc d-flex align-items-center py-1 js-filaOperacio" 
+				    	 data-toggle="collapse" th:data-target="${'#collapse' + itemLloc.valor}" aria-expanded="false" aria-controls="collapseOne"
+				    	 th:data-tipuslloc="${itemLloc.valor}" th:data-codiop="${producteOp.operacio.codiop}"
+				    	 th:each='producteOp, indOp : *{lstOperacionsProd.?[operacio.lloc.nom == "__${itemLloc.valor}__"]}'
+				    	 th:if="${indOp.index == 0}" >
+		         		<div class="col-4 text-left p-0" th:text="${producteOp.operacio.lloc.nom}" >nom</div>
+		         		<div class="col-1 text-center p-0" ><span class="badge badge-carta" th:text="${itemLloc.text}">4</span></div>
+						<div class="col-2 text-right pl-0 pr-2" th:text="${#dates.format(producteOp.operacio.dia, 'EEE dd/MM/yy HH:mm')}">dia</div>
+						<div class="col-1 text-center p-0"  th:style="'background: ' + ${producteOp.operacio.tipusColor} + '; color: ' + ${producteOp.operacio.tipusLletra}"
+														    th:text="${producteOp.operacio.destiDescrip}">desti</div>
+						<div class="col-3 text-left p-0 btnsOperacio d-none" th:data-codiop="${producteOp.operacio.codiop}">
+							<span class="btn-icon btn-icon16 js-btnEditarOperacio" title="Editar"><i class="icon16 mx-1 far fa-edit"></i></span>
+						</div>
+						<div class="col-3 text-right p-0 divDetallsOp" >
+							<span th:each="personaOp, perInd : ${producteOp.operacio.personesOp}"
+		           				  th:class="'inicialsPersona3 text-truncate badge-color' + ${perInd.index}" 
+		           				  th:text="${personaOp.persona.inicials}"
+		           				  th:title="${personaOp.persona.nick}" >XP</span>
+		           		</div>
+		         		<div class="col-1 text-right p-0" th:unless="${producteOp.preu == 0}"
+		         			 	  th:text="${#numbers.formatDecimal(producteOp.preu, 1, 'POINT', 2, 'COMMA') + ' €'}" >preu</div>
+				    </div>
+
+				    <div th:id="${'collapse' + itemLloc.valor}" class="collapse collapse-lloc" 
+				    	 aria-labelledby="headingOne" data-parent="#accordion">
+				    	<div class="card-body py-0">
+							<div th:id="${'accordionOperacions' + itemLloc.valor}">							
+						   		<div class="col-12 row-producte d-flex align-items-center p-0 js-filaOperacio" th:data-codiop="${producteOp.operacio.codiop}"
+						   			 th:each='producteOp, indOp : *{lstOperacionsProd.?[operacio.lloc.nom == "__${itemLloc.valor}__"]}'
+						   			 th:if="${indOp.index > 0}" >
+					         		<div class="col-5" ></div>
+									<div class="col-2 text-right pl-0 pr-2" th:text="${#dates.format(producteOp.operacio.dia, 'EEE dd/MM/yy HH:mm')}">dia</div>
+									<div class="col-1 text-center p-0"  th:style="'background: ' + ${producteOp.operacio.tipusColor} + '; color: ' + ${producteOp.operacio.tipusLletra}"
+																	    th:text="${producteOp.operacio.destiDescrip}">desti</div>
+									<div class="col-3 text-left p-0 btnsOperacio d-none" th:data-codiop="${producteOp.operacio.codiop}">
+										<span class="btn-icon btn-icon16 js-btnEditarOperacio" title="Editar"><i class="icon16 mx-1 far fa-edit"></i></span>
+									</div>
+									<div class="col-3 text-right p-0 divDetallsOp" >								   
+										<span th:each="personaOp, perInd : ${producteOp.operacio.personesOp}"
+					           				  th:class="'inicialsPersona3 text-truncate badge-color' + ${perInd.index}" 
+					           				  th:text="${personaOp.persona.inicials}"
+					           				  th:title="${personaOp.persona.nick}" >XP</span>
+					           		</div>
+					         		<div class="col-1 text-right p-0" th:unless="${producteOp.preu == 0}"
+					         			 th:text="${#numbers.formatDecimal(producteOp.preu, 1, 'POINT', 2, 'COMMA') + ' €'}" >preu</div>
+				    			</div>				
+						    </div>
+				    	</div>
+				    </div>
+					</div>
+				</div>
+    	</form>
+	  </div>
+	</body>
+</html>

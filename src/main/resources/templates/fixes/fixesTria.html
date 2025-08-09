@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+	<form id="fixesForm" class="form-horizontal h-100" th:action="@{/fixes/cerca}" th:object="${fixesForm}" >
+		<input type="hidden" id="codiFixSelected" th:field="*{codiSelected}" />
+		<div class="card" th:each="tipusOp : *{lstTipusOp}" >	
+			<div class="card-header row py-1 card-header-tipusOp d-flex justify-content-between" 
+		    	 data-toggle="collapse" th:data-target="${'#collapse' + tipusOp.tipusop}" aria-expanded="false" aria-controls="collapseOne"
+		    	 th:data-tipusop="${tipusOp.tipusop}" >
+					<span th:text="${tipusOp.descrip}"></span>
+					<i class="fas fa-angle-down"></i>
+		    </div>
+		    <div th:id="${'collapse' + tipusOp.tipusop}" class="collapse collapse-tipuslloc" aria-labelledby="headingOne" data-parent="#accordion">
+				<div class="card-body p-0">
+					<div class="row item-main" th:each='fix, itemInd : *{lstFixes}' 
+			  			 th:data-codi="${fix.codifix}"
+						 th:if="${fix.desti.tipusop.tipusop == tipusOp.tipusop}" >
+						<div class="col-8"
+							 th:data-codi="${fix.codifix}" >
+							<span class="text-truncate" th:text="${fix.descrip}"></span>
+						</div>
+						<div class="col-2 text-right" >
+							<span class="" th:text="${#numbers.formatDecimal(fix.preu, 0, 'POINT', 2, 'COMMA')} + ' €'"></span>
+						</div>
+						<div th:class="'col-2 text-center periode'+${fix.periode}">
+							<span class="" th:text="${fix.periode}"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="card" >	
+			<div class="card-header row py-1 card-header-inactius d-flex justify-content-center" 
+		    	 data-toggle="collapse" data-target="#collapseInactius" aria-expanded="false" aria-controls="collapseOne" >
+				Inactius<i class="fas fa-angle-down pl-2"></i>
+		    </div>
+		    <div id="collapseInactius" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+				<div class="card-body p-0">
+					<div class="row item-main" th:each='fix, itemInd : *{lstFixesInactius}' 
+			  			 th:data-codi="${fix.codifix}" >
+						<div class="col-2 text-center">
+							<span class="" th:text="${fix.desti.tipusop.descrip}"></span>
+						</div>
+						<div class="col-6"
+							 th:data-codi="${fix.codifix}" >
+							<span class="text-truncate" th:text="${fix.descrip}"></span>
+						</div>
+						<div class="col-2 text-right" >
+							<span class="" th:text="${#numbers.formatDecimal(fix.preu, 0, 'POINT', 2, 'COMMA')} + ' €'"></span>
+						</div>
+						<div th:class="'col-2 text-center periode'+${fix.periode}">
+							<span class="" th:text="${fix.periode}"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+   	</form>
+</body>
+</html>

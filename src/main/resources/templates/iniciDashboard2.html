@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  layout:decorate="~{layout}"
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+    <div layout:fragment="custom-navbar" >
+    	<input class="form-control form-control-dark w-100" type="text" placeholder="Search" aria-label="Search">
+    </div>
+
+    <div class="main" layout:fragment="content" >
+      <div id="content-frame" class="container-fluid">
+		<form id="iniciForm" class="form-horizontal" th:action="@{/operacions}" th:object="${iniciForm}" th:method="get" >
+			<input type="hidden" th:field="*{idCompteActual}" />
+
+			<div class="row">
+				<div class="col-lg-3">
+                   <div class="card bg-info tab-tipusCompte" data-idcompte="0">
+	                   <div class="card-header row m-0 px-2">
+                            <div class="col-4 px-3 py-0 align-self-center">
+                                	<img class="img-fluid" src="img/Estel.png">
+                            </div>
+                            <div class="col-8 p-0 align-self-center">
+                                <span class="tab-compte-titol row m-0 justify-content-end">Total</span>
+                                <span class="tab-compte-total row m-0 justify-content-end text-truncate" 
+                                	  th:text="*{#numbers.formatDecimal(#aggregates.sum(lstTipusComptes.![total]), 0, 'POINT', 2, 'COMMA')} + ' €'" >33,333.00 €</span>
+                            </div>
+                       </div>
+                    </div>
+                </div>
+						<div class="col-lg-3" th:each="tipusCompte: *{lstTipusComptes}">
+		                	<div class="card bg-info" th:data-idcompte="${tipusCompte.tipusOp.tipusop}">
+		                    	<div class="card-header row m-0" data-toggle="collapse" th:data-target="${'#collapse' + tipusCompte.tipusOp.tipusop}" >
+		                        	<div class="col-4 text-center align-self-center">
+				                        <i th:class="'icon75 ' + ${tipusCompte.tipusOp.icona}"></i>
+		                            </div>
+		                            <div class="col-8 text-right">
+		                            	<h6 class="tab-compte-titol" th:text="${tipusCompte.tipusOp.descrip}">Compte</h6>
+		                                <h2 class="tab-compte-total" th:text="${#numbers.formatDecimal(tipusCompte.total, 0, 'POINT', 2, 'COMMA')} + ' €'">33,333.00 €</h2>
+		                            </div>
+		                       	</div>
+	           				    <div th:id="${'collapse' + tipusCompte.tipusOp.tipusop}" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">	                        	
+		                        	<div class="card-body p-1">
+										<div class="row m-0" th:each="compte: ${tipusCompte.lstComptes}">
+						                	<div class="card col-12 p-0 bg-info tab-compte" th:data-idcompte="${compte.subTipusOp.subtipusop}">
+						                    	<div class="card-header row m-0 px-2 py-1">
+						                        	<div class="col-4 p-0 align-self-center">
+				 		                            	<img class="img-fluid" th:src="@{'/img/' + ${compte.subTipusOp.icona}}" src="img/logo.png" th:if="${(compte.subTipusOp.icona != '') and (compte.subTipusOp.icona != null)}" >
+						                            </div>
+						                            <div class="col-8 p-0 align-self-center">
+						                            	<span class="row mx-0 my-2 justify-content-end" th:text="${compte.subTipusOp.descrip}">Compte</span>
+						                                <span class="tab-compte-total row m-0 justify-content-end text-truncate d-block" th:text="${#numbers.formatDecimal(compte.total, 0, 'POINT', 2, 'COMMA')} + ' €'">33,333.00 €</span>
+						                            </div>
+						                       	</div>
+							                </div>
+							            </div>
+			                </div>
+			            </div>
+<!-- 
+						<div class="col-lg-4" th:each="compte: *{lstComptes}">
+		                	<div class="card bg-info tab-compte" th:data-idcompte="${compte.subTipusOp.subtipusop}">
+		                    	<div class="d-flex no-block">
+		                        	<div class="">
+ 		                            	<img class="tab-compte-img" th:src="@{'/img/' + ${compte.subTipusOp.icona}}" src="img/logo.png" th:if="${(compte.subTipusOp.icona != '') and (compte.subTipusOp.icona != null)}" >
+		                            </div>
+		                            <div class="w-100">
+		                            	<h6 class="tab-compte-titol" th:text="${compte.subTipusOp.descrip}">Compte</h6>
+		                                <h2 class="tab-compte-total" th:text="${#numbers.formatDecimal(compte.total, 0, 'POINT', 2, 'COMMA')} + ' €'">33,333.00 €</h2>
+		                            </div>
+		                       	</div>
+			                </div>
+			            </div>
+ -->
+ 		            </div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-6 chart-container mt-2" style="position: relative">
+					<div class="row justify-content-center">
+						<select id="triaAnySelect" class="custom-select select-triaAny col-2 pl-4" th:field="*{anyEscollit}">
+							<option th:each="item : *{lstAnys}" 
+					    		th:value="${item}"
+								th:utext="${item}">
+							</option>
+						</select>				
+					</div>
+				    <canvas id="barsPerMes"></canvas>
+				</div>
+				<div class="col-2 chart-container" style="position: relative">
+				    <canvas id="pieAny0" width="100%" height="100%"></canvas>
+				</div>
+				<div class="col-2 chart-container" style="position: relative">
+				    <canvas id="pieAny1" width="100%" height="100%"></canvas>
+				</div>
+				<div class="col-2 chart-container" style="position: relative">
+				    <canvas id="pieAny2" width="100%" height="100%"></canvas>
+				</div>
+			</div>		
+			<div class="row">
+				<div class="col-6 chart-container" style="position: relative">
+				    <canvas id=barsTotsAnys></canvas>
+				</div>
+			</div>		
+    	</form>
+	  </div>
+  </div>
+
+    <script src="../static/js/iniciDashboard.js" th:src="@{js/iniciDashboard.js}" layout:fragment="customJavascript"></script>
+
+</body>
+</html>

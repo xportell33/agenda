@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+	<form id="eventForm" class="form-horizontal" th:action="@{/events/editar}" th:object="${eventForm}" >
+      <div class="modal-header d-none">
+        <h5 class="col-12 modal-title text-center">Modal title</h5>
+      </div>
+      <div class="modal-body" id="bodyEditarOp" >
+			<input type="hidden" id="accio" th:field="*{accio}" />
+			<input type="hidden" id="codiEventOrigen" th:field="*{codiEventOrigen}" />
+			<input type="hidden" id="codiEventActual" th:field="*{event.codievent}" />
+			<input type="hidden" id="id" th:field="*{event.id}" />
+			<input type="hidden" id="llocNom" th:field="*{event.lloc.nom}" />
+			<input type="hidden" id="llocDireccio" th:field="*{event.lloc.direccio}" />
+			<input type="hidden" id="llocCodipostal" th:field="*{event.lloc.codipostal}" />
+			<input type="hidden" id="llocNomCiutat" th:field="*{event.lloc.nomCiutat}" />
+			<input type="hidden" id="llocNomPais" th:field="*{event.lloc.nomPais}" />
+
+		<div class="row row-formulari">
+			<div class="div-formulari col-md-4">
+				<div class="input-group">
+				  <div class="input-group-prepend">
+                  	<div class="input-group-text input-icon"><i class="fas fa-calendar-day"></i></div>
+				  </div>
+  					<select id="codical" class="form-control custom-select col-md-12" data-show-content="true"
+							th:field="*{event.calendari.codical}" >
+						<option th:each="cal : *{lstCalendaris}" 
+				    		th:value="${cal.codical}"
+							th:data-content="'<i class=\'text22 fas fa-circle px-2\' style=\'color: ' + ${cal.background} + '\'></i> ' + ${cal.nom}" >
+						</option>
+					</select>
+				</div>			
+			</div>
+			<div class="div-formulari col-md-8 row">
+				<div class="input-group">
+                    <input type="text" class="title-control" id="descrip" th:field="*{event.descrip}" placeholder="Afegeix un títol" />
+				</div>
+			</div>
+		</div>
+		<div class="row row-formulari">
+			<div class="div-formulari col-md-8">
+                <div id="datesGRoup" class="input-group" >
+                    <div class="input-group-prepend" >
+                        <div class="input-group-text input-icon"><i class="far fa-clock"></i></div>
+                    </div>
+	                <div class="input-group date col-md-4 p-0" id="eventdatetimepicker1" data-target-input="nearest" >
+	                    <input id="horaStart" type="text" class="form-control text-right datetimepicker-input"  data-target="#eventdatetimepicker1" data-toggle="datetimepicker" 
+	                    	   th:field="*{event.start}" autocomplete="off" />
+	                    <div class="input-group-append" >
+	                    </div>
+                    </div>
+                    <div class="input-group-middle" >
+                        <span class="">-</span>
+                    </div>
+					<div class="input-group col-md-4 p-0" id="eventdatetimepicker2" data-target-input="nearest" >
+	                    <input id="horaEnd" type="text" class="form-control datetimepicker-input"  data-target="#eventdatetimepicker2" data-toggle="datetimepicker" 
+	                    	   th:field="*{event.end}" autocomplete="off" />
+		            </div>
+                    <div class="input-group-append" >
+                        <div class="input-group-text input-icon"><i class="far fa-clock"></i></div>
+                    </div>
+	            </div>
+            </div>
+   			<div class="div-formulari col-md-4">
+				<div class="input-group col-md-12 p-0">
+					<input type="text" id="preuTxt" class="form-control text-right numPad"
+					  								   th:field="*{event.importevent}" placeholder="Import" />
+					<div class="input-group-append">
+                        <div class="input-group-text input-icon"><i class="fas fa-euro-sign"></i></div>
+					</div>
+			   </div>
+			</div>
+		</div>
+		<div class="row row-formulari">
+			<div class="div-formulari col-md-12">
+				<div id="llocGroup" class="input-group">
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    </div>
+					<select id="tipusLloc" class="form-control custom-select col-md-3" th:field="*{tipusLlocSel}">
+						<option value="0">-- Tipus --</option>
+						<option th:each="tipusLloc : *{lstTipusLloc}" 
+				    		th:value="${tipusLloc}"
+							th:utext="${tipusLloc}">
+						</option>
+					</select>
+					
+					<select id="codiLloc" class="form-control custom-select col-md-9" th:field="*{event.lloc.codilloc}" >
+						<option value="0">-- Escull el lloc --</option>
+						<option th:each="lloc : *{lstLlocs}" 
+				    		th:value="${lloc.codilloc}" 
+							th:utext="${lloc.nom}">
+						</option>
+					</select>
+				</div>
+<!-- 				<div id="locationGroup" class="input-group offset-md-1 col-md-10">
+					<div class="input-group-prepend">
+                        <div id="btnLloc2Location" class="input-group-text input-icon boto-default"  
+                        	 data-toggle="tooltip" data-placement="bottom" title="Passar el Lloc a Location"
+                        	 th:if="*{event.lloc.codilloc != null and (event.location == null or event.location == '')}" >
+                        	<i class="fas fa-caret-square-down"></i>
+                        </div>
+                        <div id="btnLloc2LocationDES" class="input-group-text input-icon boto-default"  
+                        	 data-toggle="tooltip" data-placement="bottom" title="Passar el Lloc a Location"
+                        	 th:if="*{event.lloc.codilloc == null or (event.location != null)}" >
+                        	<i class="far fa-caret-square-down"></i>
+                        </div>
+                    </div>
+                    <input id="location" type="text" class="form-control col-md-12" th:field="*{event.location}" />
+                    <div class="input-group-append" >
+                        <div id="btnLocation2Lloc" class="input-group-text input-icon boto-default"><i class="fas fa-caret-square-up"></i></div>
+                    </div>
+				</div> -->
+			</div>
+		</div>
+		<div class="row row-formulari">
+			<div class="div-formulari col-md-12">
+				<div class="input-group" >
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="icon-afegir fas fa-users"></i></div>
+                    </div>
+	           		<div class="row form-control mx-0 p-0 d-flex" id="divContactes" style="background: #e9ecef;">
+		           		<div class="col-4 contacte" th:each="contacte, perInd : *{event.persones}" >
+		           			<span th:class="'col-2 inicialsPersona2 badge-color' + ${perInd.index}" 
+ 		           				  th:text="${contacte.persona.inicials}" >XP</span>
+<!--		           				  th:text="${#strings.substring(contacte.nom,0,1)+#strings.substring(contacte.cognoms,0,1)}" >XP</span> -->
+		               		<span class="col-7" th:text="${contacte.persona.nick}" >Xavi</span>
+		               		<span class="col-1 px-0 btnEliminarContacte d-none" style="float: right;"
+								  th:data-codipersoevent="${contacte.codipersoevent}"><i class="fas fa-trash-alt"></i></span>
+		           		</div>
+		           		<div class="col-6 p-0 d-none" id="filaAfegirContacte" >
+		               		<div class="col-8 pt-0 pr-0 text-center">
+								<select id="personaSel" class="form-control custom-select" th:field="*{personaSel}">
+									<option value="0">-- Escull --</option>
+									<option th:each="contacte : *{lstPersones}" 
+							    		th:value="${contacte.codiperso}"
+										th:utext="${contacte.nomCognom}" >
+									</option>
+								</select>					
+							</div>
+		               		<div class="col-3 px-0 d-flex">
+		              		        <span id="btnDesarContacte" class="btn boto boto-ok">
+						          <i class="fas fa-check"></i>
+						        </span>
+		              		        <span id="btnCancelContacte" class="btn boto boto-cancel">
+						          <i class="fas fa-times"></i>
+						        </span>
+		               		</div>
+		           		</div>
+	           		</div>
+					<div class="input-group-append">
+				   		<div class="input-group-text input-icon boto-default" id="btnAfegirContacte">
+				   			<i class="icon-afegir fas fa-plus-circle"></i>
+				   		</div>
+				  	</div>				
+				</div>			
+			</div>
+		</div>
+  	</div>
+    <div class="modal-footer">
+		<div id="divBotonsDesar" class="fila-botons justify-content-center">
+	        <button id="btnDesarEvent" type="button" class="mx-4 icon24 btn boto boto-ok"><i class="mr-2 far fa-check-circle"></i> Desar</button>
+	        <button id="btnTancarModal" type="button" class="mx-4 icon24 btn boto boto-cancel" data-dismiss="modal"><i class="mr-2 far fa-times-circle"></i>Cancel·lar</button>
+	    </div>      
+		<div id="divBotonsEliminar" class="w-100 icon24 justify-content-center d-none" th:data-codievent="*{event.codievent}" >
+			<span class="pt-2 icon24">Vols eliminar també les operacions?</span>
+	        <button id="btnEliminarTot" type="button" class="mx-4 icon24 btn boto boto-ok"><i class="mr-2 far fa-check-circle"></i><span>Si</span></button>
+	        <button id="btnEliminarEvent" type="button" class="mx-4 icon24 btn boto boto-cancel" data-dismiss="modal"><i class="mr-2 icon24 far fa-times-circle"></i><span>No</span></button>
+	    </div>      
+	</div>
+			  </form>
+  	</div>
+</div>
+</body>
+</html>

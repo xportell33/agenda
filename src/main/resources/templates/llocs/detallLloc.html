@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+	  
+<body>
+	<div id="divDetall" class="omple-parentDiv">
+		<div class="omple-normalDiv" th:replace="llocs/fitxaLloc"></div>
+		<div class="omple-ompleDiv divPreEspera">
+			<nav class="nav nav-pills nav-fill">
+			    <a class="nav-item nav-link active" id="nav-home-tab" data-toggle="tab" href="#nav-estades" role="tab" aria-controls="nav-home" aria-selected="true">Estades</a>
+			    <a class="nav-item nav-link" id="nav-contact-tab" data-toggle="tab" href="#nav-carta" role="tab" aria-controls="nav-contact" aria-selected="false">Carta</a>
+			</nav>
+			<div class="tab-content h-100" id="nav-tabContent">
+			  <div class="tab-pane fade show active h-100" id="nav-estades" role="tabpanel" aria-labelledby="nav-tipus-tab">
+					<div class="omple-ompleDiv divPreEspera" th:replace="llocs/operacionsLloc" th:if="*{accio == 'editar'}"></div>
+			  </div>
+			  <div class="tab-pane fade" id="nav-carta" role="tabpanel" aria-labelledby="nav-nom-tab">
+					<div class="omple-ompleDiv divPreEspera" th:replace="productes/cartaProductes" th:if="*{accio == 'editar'}"></div>
+			  </div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

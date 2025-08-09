@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+	<div id="divFiltresYGrafic" class="d-none row mx-1 px-2 h-100 alert alert-success alert-filtreOperacions flex-column">
+		<form id="filtreGraficsForm" class="form-horizontal h-100" th:action="@{/operacions/cerca}" th:object="${filtreForm}" >
+			<div class="m-1 pt-2 filtre-boto js-botoMacro d-flex flex-wrap" data-macro="Tots" data-color="gold" >
+				<div class="row w-100 justify-content-center">
+					<i class="col-4 d-flex justify-content-center icon30 fas fa-minus"></i>
+				</div>
+				<div class="row w-100 d-flex flex-wrap">
+					<span class="col-12 text-center" >Tots</span>
+				</div>
+			</div>
+			<div class="m-1 pt-2 filtre-boto js-botoMacro d-flex flex-wrap" th:each="item : *{filtreOperacions.lstMacros}"
+				 th:data-macro="${item.macrotipusop}" th:data-color="${item.color}" >
+				<div class="row w-100 justify-content-center">
+					<i th:class="'col-4 d-flex justify-content-center icon30 ' + ${item.icona}"></i>
+				</div>
+				<div class="row w-100 d-flex flex-wrap">
+					<span class="col-12 text-center" th:text="${item.descrip}">Macro</span>
+				</div>
+			</div>
+		</form>
+	</div>
+	<div id="divFiltresYCuadre" class="row mx-1 px-2 h-100 alert alert-success alert-filtreOperacions flex-column">
+		<span class="text-center" style="font-size: 42px; font-weight: 700;">Y</span>
+		<div id="btnAnyY" class="m-1 pt-2 filtre-boto js-botoY d-flex flex-wrap" >
+			<div class="row w-100 justify-content-end">
+				<i class="col-4 d-flex justify-content-center icon30 far fa-calendar"></i>
+				<i class="col-4 px-2 text-right" ></i>
+			</div>
+			<div class="row w-100 d-flex flex-wrap">
+				<span class="col-12 text-center">Any</span>
+			</div>
+		</div>
+		<div id="btnIngDespY" class="m-1 pt-2 filtre-boto js-botoY d-flex flex-wrap" >
+			<div class="row w-100 justify-content-end">
+				<i class="col-4 d-flex justify-content-center icon30 fas fa-balance-scale"></i>
+				<i class="col-4 px-2 text-right js-iconDesplega icon20 fas"
+				   th:data-grup="IngDesp" ></i>
+			</div>
+			<div class="row w-100 d-flex flex-wrap">
+				<span class="col-12 text-center">Ingr./Desp.</span>
+			</div>
+		</div>
+		<div id="btnCategoriaY" class="m-1 pt-2 filtre-boto js-botoY d-flex flex-wrap" >
+			<div class="row w-100 justify-content-end">
+				<i class="col-4 d-flex justify-content-center icon30 fas fa-list"></i>
+				<i class="col-4 px-2 text-right js-iconDesplega icon20 fas fa-angle-up"
+				   th:data-grup="Categoria" ></i>
+			</div>
+			<div class="row w-100 d-flex flex-wrap">
+				<span class="col-12 text-center">Categoria</span>
+				<div class="row-fluid px-3 filtre-checkBox input-group">
+				  <div class="input-group-prepend">
+				  	<div class="input-group-text">
+				      <input type="checkbox" id="btnFixY" class="js-opcio" >
+				    </div>
+				  </div>
+				  <input type="text" class="form-control text-center" disabled="" value="Fixes" style="background: transparent !important;color: black;">
+				</div>
+			</div>
+		</div>
+		<div id="btnMacroY" class="m-1 pt-2 filtre-boto js-botoY filtre-boto-selected d-flex flex-wrap" >
+			<div class="row w-100 justify-content-end">
+				<i class="col-4 d-flex justify-content-center icon30 fas fa-minus"></i>
+				<i class="col-4 px-2 text-right js-iconDesplega icon20 fas"
+				   th:data-grup="Macro" ></i>
+			</div>
+			<div class="row w-100 d-flex flex-wrap">
+				<span class="col-12 text-center">Macro</span>
+			</div>
+		</div>
+		<div id="btnTipusY" class="m-1 pt-2 filtre-boto js-botoY filtre-boto-selected d-flex flex-wrap" >
+			<div class="row w-100 justify-content-end">
+				<i class="col-4 d-flex justify-content-center icon30 fas  fa-equals"></i>
+				<i class="col-4 px-2 text-right js-iconDesplega icon20 fas"
+				   th:data-grup="Tipus" ></i>
+			</div>
+			<div class="row w-100 d-flex flex-wrap">
+				<span class="col-12 text-center">Tipus</span>
+			</div>
+		</div>
+		<div id="btnSubtipusY" class="m-1 pt-2 filtre-boto js-botoY d-flex flex-wrap" >
+			<div class="row w-100 justify-content-end">
+				<i class="col-4 d-flex justify-content-center icon30 fas fa-bars"></i>
+				<i class="col-4 px-2 text-right icon20 fas"
+				   th:data-grup="Subtipus" ></i>
+			</div>
+			<div class="row w-100 d-flex flex-wrap">
+				<span class="col-12 text-center">Subtipus</span>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

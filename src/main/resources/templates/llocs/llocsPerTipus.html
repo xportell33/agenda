@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+      <div id="content-frame" class="container-fluid content-frame p-0 h-100">
+		<form id="mestreForm" class="form-horizontal h-100" th:action="@{/llocs/cerca}" th:object="${llocsForm}" >
+			<div id="accordionTipus">
+				<div class="card" th:each="tipusList : *{lstItemsTipusLloc}" >
+				    <div class="card-header card-header-tipuslloc d-flex justify-content-between px-3" 
+				    	 data-toggle="collapse" th:data-target="${'#collapse' + tipusList.valor}" aria-expanded="false" aria-controls="collapseOne"
+				    	 th:data-tipuslloc="${tipusList.valor}" >
+							<i class="icon-tabCarta fas fa-plus-circle js-grupTipusProd"></i>
+							<span th:text="${tipusList.valor}"></span>
+							<span class="badge badge-lloc" th:text="${tipusList.text}">4</span>
+				    </div>
+				    <div th:id="${'collapse' + tipusList.valor}" class="collapse collapse-tipuslloc" aria-labelledby="headingOne" data-parent="#accordion">
+				      <div class="card-body p-0">
+						<div th:id="${'accordionTipus' + tipusList.valor}">
+					    </div>
+				      </div>
+				    </div>
+				</div>
+			</div>
+    	</form>
+	  </div>
+
+</body>
+</html>
+
+

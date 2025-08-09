@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+<div id="content-frame" class="container-fluid content-frame h-100">
+	<form id="eventsForm" class="form-horizontal h-100" th:action="@{/events/cerca}" th:object="${eventsForm}" >
+		<input type="hidden" th:field="*{accio}" />
+		<input type="hidden" th:field="*{codiEventSelected}" />
+		<input type="hidden" id="codiOpEventSelected" th:field="*{codiOpSelected}" />
+		<input type="hidden" th:field="*{dataIni}" />
+		<input type="hidden" th:field="*{dataFi}" />
+		<input type="hidden" th:field="*{dataIniLink}" />
+		<input type="hidden" th:field="*{dataFiLink}" />
+
+		<div class="row h-100">
+			<div id="divTaulaEvents" class="col-lg-12 p-0 omple-parentDiv" >
+				<div id="bodyTaulaEvents" class="omple-scrollDiv">
+					<div class="row fila-events" >
+						<div class="col-1"></div>
+						<div id="btnCercarMenysEvents" class="col-11 event cerca py-2" style="border-color: darkgrey"
+							     data-lletra="white" data-fons="#000000" >
+							<div class="row js-header d-flex justify-content-center p-0" >
+								<i class="icon30 fas fa-chevron-up"></i>
+							</div>
+						</div>
+					</div>
+					<div id="divEvents">
+						<div id="divMenysEvents" th:if="*{accio != 'cercaMesEvents'}">
+						</div>					
+						<div class="row fila-events" th:each="operacioevent, ind : *{lstOperacionsEvents}" 
+		    					th:with="event=${operacioevent.event},diaActual=${#dates.format(operacioevent.dia, 'dd-MMM-yyyy')}"
+		    					th:data-codiop="${operacioevent.codiop}" >
+			    			<div class="col-12 fila" th:if="${event!=null}"
+			    					th:data-codi="${event.codievent}" >
+								<div class="col-1 d-flex align-items-start flex-column h-100">
+										<span class="text18 d-block text-truncate" th:text="${#dates.format(event.start, 'EEE dd MMM')}" th:if="${(ind.index == 0) or (ind.index > 0) and (diaActual != #dates.format(eventsForm.lstOperacionsEvents[ind.index - 1].dia, 'dd-MMM-yyyy'))}">x</span>
+										<span class="text18 d-block mt-auto text-truncate" th:text="${#dates.format(event.end, 'EEE dd MMM')}" th:if="${(#dates.format(event.start, 'EEE dd MMM') != #dates.format(event.end, 'EEE dd MMM'))}">x</span>
+								</div>
+								<div class="col-11 event card" th:style="'background: ' + ${event.calendari.background} + '80; color: ' + ${event.calendari.foreground} + ';'"
+									     th:data-lletra="${event.calendari.foreground}" th:data-fons="${event.calendari.background} + '80'" th:data-fonssel="${event.calendari.background}"
+									     th:data-codievent="${event.codievent}" >
+									<div class="js-header row d-flex align-items-center p-0"
+										 data-toggle="collapse" th:data-target="${'#collapse'+ event.codievent}" aria-expanded="false" >
+										<div class="col-1 pl-0 d-flex justify-content-between align-items-center">
+											<i class="text18 fas fa-circle px-2" th:style="'color: ' + ${event.calendari.background}"></i>
+											<span class="text-left" th:if="${event.end == null}" >Tot el dia</span>
+											<span class="text-center" th:if="${event.end != null and (#dates.format(event.start, 'EEE dd MMM') == #dates.format(event.end, 'EEE dd MMM'))}" 
+																		   th:text="${#dates.format(event.start, 'HH:mm')} + '-' + ${#dates.format(event.end, 'HH:mm')}">x</span>
+											<span class="text-center" th:if="${event.end != null and (#dates.format(event.start, 'EEE dd MMM') != #dates.format(event.end, 'EEE dd MMM'))}" 
+																		   th:text="${#dates.format(event.start, 'HH:mm')}">x</span>
+										</div>
+										<div class="col-4 p-0">
+											<span class="text22 font-weight-light d-block text-truncate" th:text="${event.descrip}">x</span>
+										</div>
+										<div class="col-4 p-1 lloc d-flex align-items-center">
+											<i class="icon20 pl-1 fas fa-map-marker-alt" th:if="${event.lloc != null}"></i>
+											<span class="ml-2 text-truncate" th:text="${event.lloc.nom}">x</span>
+										</div>
+										<div class="col-2 persones d-flex align-items-center p-0 js-replaceBotonsEvent">
+											<i class="icon20 pr-2 fas fa-users" th:if="${#lists.size(event.persones) > 0}"></i>
+						           			<span th:if="${#lists.size(event.persones) > 5}"
+						           				  class="inicialsPersona3 text-truncate badge-color0" 
+						           				  th:text="${#lists.size(event.persones) + ' persones'}" >XP</span>
+						           			<span th:each="personaOp, perInd : ${event.persones}" th:if="${#lists.size(event.persones) < 6}"
+						           				  th:class="'inicialsPersona3 text-truncate badge-color' + ${perInd.index}" 
+						           				  th:text="${personaOp.persona.nick}" 
+						           				  th:title="${personaOp.persona.nomCognom}" >XP</span>
+										</div>
+									<div class="col-2 btnsEvent p-0 d-none" th:data-codievent="${event.codievent}" th:data-dataIni="${#dates.format(event.start, 'dd/MM/yyyy')}" th:data-dataFi="${#dates.format(event.end, 'dd/MM/yyyy')}" >
+										<span class="btn-icon btn-icon16 js-btnEditarEvent" title="Editar"><i class="icon20 mx-1 far fa-edit"></i></span>
+										<span class="btn-icon btn-icon16 js-btnCopiarEvent" title="Copiar"><i class="icon20 mx-1 far fa-clone"></i></span>
+										<span class="btn-icon btn-icon16 js-btnCopiarTotEvent" title="Copiar Tot"><i class="icon20 mx-1 fas fa-clone"></i></span>
+										<span class="btn-icon btn-icon16 js-btnEliminarEvent mr-3" title="Eliminar"><i class="icon20 mx-1 far fa-trash-alt"></i></span>									
+										<span class="btn-icon btn-icon16 js-btnAfegirOperacioEvent ml-3" title="Afegir Operació"><i class="icon20 mx-1 fas fa-plus-circle"></i></span>
+										<span class="btn-icon btn-icon16 js-btnLinkOperacions" title="Link Operació"><i class="icon20 mx-1 fas fa-link"></i></span>									
+									</div>																				
+										<div class="col-1 import">
+											<span th:id="${'txtImportEvent'+ event.codievent}" class="text22 text-truncate" th:text="${(event.importevent == null) ? '' : #numbers.formatDecimal(event.importevent, 1, 'POINT', 2, 'COMMA') + '€'}"></span>
+										</div>
+									</div>
+								    <div class="card-body row p-0 collapse" th:id="${'collapse'+ event.codievent}" data-parent="#accordion" >
+										<div class="col-12 divOperacionsEvent row p-0 d-flex justify-content-center align-items-center" th:id="${'divOperacionsEvent' + event.codievent}" >
+											Sense operacions
+										</div>
+								    	<div class="col-12 row pt-2 pb-3" th:id="${'divLinkOperacionsEvent' + event.codievent}" 
+											 th:style="'display: none; color: ' + ${event.calendari.foreground} + '; background: ' + ${event.calendari.background}" >
+											<div class="col-12 row p-0" >
+										    	<div class="col-1 p-0 d-flex justify-content-start align-items-center">
+													<span class="btn-icon btn-icon16 pt-2 js-btnTancarLinkOperacions" th:data-codievent="${event.codievent}" >
+														<i class="icon20 mx-1 fas fa-times"></i>
+													</span>
+												</div>
+										    	<div class="col-10 d-flex justify-content-center align-items-center">
+													<span class="btn-icon btn-icon16 d-flex js-btnMenysLinkOperacions" th:data-dataIni="${#dates.format(event.start, 'dd/MM/yyyy')}" ><i class="icon20 mx-1 fas fa-chevron-circle-up"></i></span>
+													<span class="icon20 px-3">Operacions per afegir</span>
+													<span class="btn-icon btn-icon16 d-flex js-btnMesLinkOperacions" th:data-dataFi="${#dates.format(event.start, 'dd/MM/yyyy')}" ><i class="icon20 mx-1 fas fa-chevron-circle-down"></i></span>												 
+												</div>
+										    	<div class="col-1"></div>
+											</div>
+											<div class="col-12 row p-0 d-flex justify-content-center align-items-center divOperacionsPerLink" th:id="${'operacionsPerLinkEvent' + event.codievent}" >
+												Sense operacions
+											</div>
+									    </div>
+								    </div>
+									<div class="js-header row d-flex align-items-center p-0" th:if="${event.end != null and (#dates.format(event.start, 'EEE dd MMM') != #dates.format(event.end, 'EEE dd MMM'))}"
+										 data-toggle="collapse" th:data-target="${'#collapse'+ event.codievent}" aria-expanded="false" >
+										<div class="col-1 pl-0 d-flex justify-content-between align-items-center">
+											<i class="text22 fas fa-circle px-2" style="color: transparent"></i>
+											<span class="text-center" th:text="${#dates.format(event.end, 'HH:mm')}">x</span>
+										</div>
+										<div class="col-11">
+										</div>
+									</div>
+								</div>
+							</div>							
+			    			<div class="col-12 fila" th:if="${event==null}" >
+								<div class="col-1 d-flex align-items-start flex-column">
+									<span class="text18 d-block text-truncate" th:text="${#dates.format(operacioevent.dia, 'EEE dd MMM')}" th:if="${ind.index == 0 or ((ind.index > 0) and (diaActual != #dates.format(eventsForm.lstOperacionsEvents[ind.index - 1].dia, 'dd-MMM-yyyy')))}">x</span>
+								</div>
+								<div class="col-11 fila-operacio" 
+			    					 th:classappend="${operacioevent.destiDescrip == 'Saldo'}? 'fila-saldo'" >
+									<div class="col-1 d-flex justify-content-end align-items-center pl-0">
+										<span class="text-center" th:text="${#dates.format(operacioevent.dia, 'HH:mm')}" >x</span>
+									</div>								
+									<div class="col-4 d-flex align-items-center p-0">
+										<div class="col-4 d-flex justify-content-between align-items-center" th:style="'background: ' + ${operacioevent.tipusColor} + '; color: ' + ${operacioevent.tipusLletra}" 
+													 th:classappend="${operacioevent.vist == 'N'} ? 'operacioNvist'">
+													<i th:class="'p-1 icon20 ' + ${operacioevent.destiIcona}"
+														th:classappend="${operacioevent.prestecSN == 'S'} ? ${operacioevent.estatPrestec}" ></i>
+													<span th:text="${operacioevent.destiDescrip}"></span>
+													<span></span>
+										</div>
+										<span class="col-8 text-truncate" th:text="${operacioevent.descrip}"></span>
+									</div>
+									<div class="col-4 p-1 lloc d-flex align-items-center" th:classappend="${operacioevent.vist == 'N'} ? 'operacioNvist'" >
+										<i class="icon20 pl-1 fas fa-map-marker-alt" th:if="${operacioevent.lloc != null}"></i>
+										<span class="ml-2 text-truncate" th:text="${operacioevent.llocDescrip}">x</span>
+									</div>
+									<div class="col-4 d-none justify-content-between align-items-center" th:classappend="${operacioevent.vist == 'N'} ? 'operacioNvist'" >
+									</div>
+									<div class="col-2 persones d-flex align-items-center p-0 js-replaceBotons">
+										<i class="icon20 pr-2 fas fa-users" th:if="${#lists.size(operacioevent.personesOp) > 0}"></i>
+					           			<span th:if="${#lists.size(operacioevent.personesOp) > 5}"
+					           				  class="inicialsPersona3 text-truncate badge-color0" 
+					           				  th:text="${#lists.size(operacioevent.personesOp) + ' persones'}" >XP</span>
+					           			<span th:each="personaOp, perInd : ${operacioevent.personesOp}" th:if="${#lists.size(operacioevent.personesOp) < 6}"
+					           				  th:class="'inicialsPersona3 text-truncate badge-color' + ${perInd.index}" 
+					           				  th:text="${personaOp.persona.nick}" 
+					           				  th:title="${personaOp.persona.nomCognom}" >XP</span>
+					           			<span th:each="detallOp, detInd : ${operacioevent.detallsOp}"
+					           				  th:class="'badge-detall tipus' + ${detallOp.tipusdetall}" 
+					           				  th:text="${#strings.substring(detallOp.texte,0,1)}"
+					           				  th:title="${detallOp.texte}" ></span>
+					           			<span th:if="${(operacioevent.productesOp != null) and (#lists.size(operacioevent.productesOp) > 0)}" ><i class="mx-1 fas fa-align-justify"></i></span>
+			       				  	</div>
+									<div class="col-2 btnsOperacio p-0 d-none" th:data-codiop="${operacioevent.codiop}">
+										<span class="btn-icon btn-icon16 js-btnEditarOperacio" title="Editar"><i class="icon16 mx-1 far fa-edit"></i></span>
+										<span class="btn-icon btn-icon16 js-btnCopiarOperacio" title="Copiar"><i class="icon16 mx-1 far fa-clone"></i></span>
+										<span class="btn-icon btn-icon16 js-btnCopiarTotOperacio" title="Copiar Tot"><i class="icon16 mx-1 fas fa-clone"></i></span>
+										<span class="btn-icon btn-icon16 js-btnEliminarOperacio" title="Eliminar"><i class="icon16 mx-1 far fa-trash-alt"></i></span>
+										<span class="btn-icon btn-icon20 js-btnVistOperacio" title="Vist" th:if="${operacioevent.vist == 'N'}" >
+											<i class="icon20 text-success ml-1 fas fa-check-circle"></i>
+										</span>
+										<span class="btn-icon btn-icon20 js-btnVistOperacio" title="Vist" th:if="${operacioevent.vist == 'S'}" >
+											<i class="icon20 text-danger ml-1 fas fa-times-circle"></i>
+										</span>
+										<span class="btn-icon btn-icon20 js-btnCobrarOperacio" title="Cobrat" th:if="${operacioevent.cobrat == 'N'}" >
+											<i class="icon20 text-success ml-1 fas fa-check-circle"></i>
+										</span>
+										<span class="btn-icon btn-icon20 js-btnCobrarOperacio" title="Cobrat" th:if="${operacioevent.cobrat == 'S'}" >
+											<i class="icon20 text-danger ml-1 fas fa-times-circle"></i>
+										</span>
+									</div>										
+									<div class="col-1 pr-0 d-flex justify-content-end align-items-center" th:classappend="${operacioevent.preuMostrar > 0} ? 'ingres' + ${operacioevent.cobrat} : 'despesa' + ${operacioevent.cobrat}" >
+										<span class="mr-1" th:text="${#numbers.formatDecimal(operacioevent.preuMostrar, 1, 'POINT', 2, 'COMMA') + '€'}"></span>
+										<img class="taulaOperacions-img" th:src="@{'/img/' + ${operacioevent.origen.icona}}" src="img/logo.png" th:if="${(operacioevent.origen.icona != '') and (operacioevent.origen.icona != null)}" >										
+									</div>
+								</div>							
+							</div>	
+						</div>
+						<div id="divMesEvents" th:if="*{accio != 'cercaMenysEvents'}">
+						</div>																			
+					</div>
+					<div class="row fila-events" >
+						<div class="col-1"></div>
+						<div id="btnCercarMesEvents" class="col-11 event cerca py-2 d-flex justify-content-center" style="border-color: darkgrey"
+							     data-lletra="white" data-fons="#000000" >
+								<i class="icon30 fas fa-chevron-down"></i>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+   	</form>
+</div>
+</body>
+</html>

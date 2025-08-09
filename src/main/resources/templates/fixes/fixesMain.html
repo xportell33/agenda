@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  layout:decorate="~{layout}"
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+    <div layout:fragment="custom-navbar" >
+		<div class="alert alert-success w-100 alert-filtreOperacions d-flex justify-content-between align-items-center py-0">
+			<span class="col-10 header-titol" >Domiciliacions</span>
+			<button type="button" id="btnAfegir" class="btn boto d-flex justify-content-between align-items-center">
+		    	<i class="icon24 fas fa-plus-circle" ></i>
+		    	<span class="">Nou Fix</span>
+	    	</button>				
+		</div>
+	</div>
+
+    <div class="main h-100" layout:fragment="content" >
+      <div id="content-frame" class="container-fluid content-frame h-100">
+
+			<div class="row h-100">
+				<div class="col-lg-5 p-1 h-100" style="overflow: auto;"
+						   th:insert="fixes/fixesTria">
+				</div>
+				<div class="col-lg-7 p-1 h-100">
+					<div id="divDetall" class="omple-parentDiv">
+						<div class="omple-normalDiv" th:insert="fixes/fitxaFix"></div>
+						<div class="omple-ompleDiv divPreEspera" th:replace="fixes/operacionsFix"></div>
+					</div>
+				</div>
+			</div>
+
+	  </div>
+		<div id="modalEditarOperacio" class="modal">	  
+		</div>
+	</div>	
+
+    <script src="../static/js/fixes.js" data-th-src="@{js/fixes.js}" layout:fragment="customJavascript"></script>
+</body>
+</html>

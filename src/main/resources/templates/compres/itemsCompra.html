@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+	<div class="col-md-12 row row-mostrarProductes" id="divProductes" >
+		<div class="w-50 d-none" id="divTriarItems" >
+				<div id="FitxaItem" class="col-12 p-0 d-flex justify-content-between align-items-center" >
+					<form id="fitxaItemForm" class="w-100 row" th:action="@{/compres/editarItem}" th:object="${compresForm}" >
+						<input type="hidden" id="accioItem" th:field="*{accio}" />
+						<input type="hidden" id="codiSelectedItem" th:field="*{codiSelected}" />
+						<input type="hidden" id="codiitemcompra" th:field="*{itemCompra.codiitemcompra}" />
+						<input type="hidden" id="codicompraItem" th:field="*{itemCompra.compra.codicompra}" />
+						<input type="hidden" id="marcaItem" th:field="*{itemCompra.marca}" />
+						<input type="hidden" id="modelItem" th:field="*{itemCompra.model}" />
+						<input type="hidden" id="envasItem" th:field="*{itemCompra.envas}" />
+						<input type="hidden" id="midaItem" th:field="*{itemCompra.mida}" />
+						<input type="hidden" id="codivarietatItem" th:field="*{itemCompra.varietat.codivarietat}" />
+						<input type="hidden" id="codiProdItem" th:field="*{itemCompra.codiprod}" />
+					
+				  	<div class="col-md-2 fila-botons p-0 d-flex justify-content-around align-items-center">
+				    	<button type="button" id="btnEliminarItem" th:if="*{accio != 'inici'}"
+				      				class="btn btn-outline-danger boto d-none">
+						  	<i class="icon24 far fa-trash-alt" ></i>
+					    </button>
+							<button type="button" id="btnCancelItem" class="btn btn-outline-dark boto d-none">
+						  	<i class="icon24 fas fa-times" ></i>
+					    </button>
+							<button type="button" id="btnDesarItem" class="btn btn-outline-success boto d-none">
+						  	<i class="icon24 fas fa-check" ></i>
+					    </button>
+					  </div>
+						<div class="div-formulari col-md-1 d-flex justify-content-center">
+			      	<div class="input-group" id="" data-target-input="nearest" >
+			        	<input id="quantitatItem" type="text" class="form-control text-center" th:field="*{itemCompra.quantitat}" />
+				      </div>
+			      </div>
+			      <div id="txtItemTriat" class="col-9 text20 text-left d-flex align-items-center" ></div>
+			  	</form>
+				</div>
+			<div class="" th:insert="productes/productesTria" th:if="${compresForm.accio != 'desarItem'}">
+			</div>
+		</div>
+		<div class="w-100" id="divMostrarItems" th:insert="compres/llistaItemsCompra">
+    </div>
+	</div>
+</body>
+</html>

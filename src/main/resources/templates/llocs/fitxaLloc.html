@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+<div class="omple-normalDiv" >
+      <div id="divFitxa">
+		<form id="fitxaForm" class="form-horizontal h-100" th:action="@{/llocs/cerca}" th:object="${llocsForm}" >
+			<input type="hidden" id="accio" th:field="*{accio}" />
+			<input type="hidden" th:field="*{lloc.codilloc}" />
+			<input type="hidden" id="estat" th:field="*{lloc.estat}" />
+
+			<div class="card" >
+			    <div class="card-header px-0" th:classappend="*{accio == 'inici'} ? 'fons-default' : 'fons-actual'" >
+			      <div class="form-group row d-flex align-items-center">
+					<div class="div-formulari col-md-1 d-flex justify-content-center align-items-center">
+						<i class="icon30 fas fa-circle" th:if="*{accio == 'inici'}"></i>
+						<i id="btnTancar" class="icon30 fas fa-check-circle text-success" th:classappend="*{lloc.estat != 'A'} ? 'd-none'" th:if="*{accio != 'inici'}" ></i>
+						<i id="btnActivar" class="icon30 fas fa-times-circle text-danger" th:classappend="*{lloc.estat != 'T'} ? 'd-none'" th:if="*{accio != 'inici'}" ></i>
+                	</div>
+			       	<div class="div-formulari col-md-10" >
+	                    <input type="text" class="form-control js-campLloc" disabled th:if="*{accio == 'inici'}" />
+	                    <input type="text" class="form-control js-campLloc" th:field="*{lloc.nom}" autocomplete="off" th:if="*{accio != 'inici'}" />                    
+                	</div>
+					<div class="div-formulari col-md-1 d-flex justify-content-center align-items-center">
+						<span class="" th:text="'(' + *{lloc.codilloc + ')'}" th:if="*{accio != 'inici'}">33</span>		
+                	</div>
+			      </div>
+			 	</div>
+			    <div class="card-body p-0 row">
+			      <div class="col-sm-1 col-botons py-3 d-flex flex-column justify-content-between align-items-center">
+			      		<button type="button" id="btnEliminarLloc" th:if="*{accio != 'inici'}"
+			      				class="btn btn-outline-danger boto d-flex justify-content-between align-items-center" th:disabled="*{teOperacions}">
+					    	<i class="icon24 far fa-trash-alt" ></i>
+				    	</button>
+						<button type="button" id="btnDesarLloc" class="btn btn-outline-success boto justify-content-between align-items-center d-none">
+					    	<i class="icon24 fas fa-check-circle" ></i>
+				    	</button>
+						<button type="button" id="btnCancelLloc" class="btn btn-outline-dark boto justify-content-between align-items-center d-none">
+					    	<i class="icon24 fas fa-times-circle" ></i>
+				    	</button>
+			      </div>
+			      <div class="col-sm-11">
+				      <div class="form-group row m-2">
+					    <div class="col-sm-1"></div>
+						<div class="div-formulari col-md-5">
+			                <div class="input-group">
+			                    <div class="input-group-prepend" title="Tipus">
+			                        <div class="input-group-text input-icon"><i class="fas fa-list-ul"></i></div>
+			                    </div>
+								<select id="tipusLloc" class="custom-select js-campLloc" disabled th:if="*{accio == 'inici'}" >
+									<option value="0">-- Tipus --</option>
+								</select>
+								<select id="tipusLloc" class="custom-select js-campLloc" th:field="*{lloc.tipuslloc}" th:if="*{accio != 'inici'}" >
+									<option value="0">-- Tipus --</option>
+									<option th:each="tipusLloc : *{lstTipusLloc}" 
+							    		th:value="${tipusLloc}"
+										th:utext="${tipusLloc}">
+									</option>
+								</select>
+				            </div>
+			            </div>
+					    <div class="col-sm-2"></div>
+						<div class="div-formulari col-md-3">
+			                <div class="input-group">
+			                    <div class="input-group-prepend" title="Telèfon">
+			                        <div class="input-group-text input-icon"><i class="fas fa-phone"></i></div>
+			                    </div>
+			                	<input type="text" class="form-control js-campLloc" value="-- Telèfon --" disabled th:if="*{accio == 'inici'}" />
+						      	<input type="text" class="form-control js-campLloc" id="telefon" th:field="*{lloc.telefon}" th:if="*{accio != 'inici'}" >
+				            </div>
+			            </div>
+		              </div>
+				      <div class="form-group row m-2">
+					    <div class="col-sm-1"></div>
+						<div class="div-formulari col-md-10">
+			                <div class="input-group">
+			                    <div class="input-group-prepend" title="Direcció">
+			                        <div class="input-group-text input-icon"><i class="fas fa-map-marker-alt"></i></div>
+			                    </div>
+			                	<input type="text" class="form-control js-campLloc" value="-- Direcció --" disabled th:if="*{accio == 'inici'}" />
+								<input type="text" class="form-control js-campLloc" id="direccio" th:field="*{lloc.direccio}" th:if="*{accio != 'inici'}" >
+				            </div>
+			            </div>
+		              </div>
+				      <div class="form-group row m-2">
+					    <div class="col-sm-1"></div>
+						<div class="div-formulari col-md-2">
+			                <div class="input-group">
+			                    <div class="input-group-prepend" title="Codi Postal">
+			                        <div class="input-group-text input-icon"><i class="far fa-envelope"></i></div>
+			                    </div>
+			                	<input type="text" class="form-control js-campLloc" value="-- Codi Postal --" disabled th:if="*{accio == 'inici'}" />
+						    	<input type="text" class="form-control js-campLloc" id="codiPostal" th:field="*{lloc.codipostal}" th:if="*{accio != 'inici'}" >
+				            </div>
+			            </div>
+					    <div class="col-sm-1"></div>
+						<div class="div-formulari col-md-7">
+			                <div class="input-group">
+			                    <div class="input-group-prepend" title="Ciutat">
+			                        <div class="input-group-text input-icon"><i class="fas fa-city"></i></div>
+			                    </div>
+								<select id="ciutat" class="custom-select js-campLloc" disabled th:if="*{accio == 'inici'}" >
+									<option value="0">-- Ciutat --</option>
+								</select>
+								<select id="ciutat" class="custom-select js-campLloc" th:field="*{lloc.ciutat.codiciutat}" th:if="*{accio != 'inici'}">
+									<option value="0">-- Escull --</option>
+									<option th:each="ciutat : *{lstCiutats}" 
+							    		th:value="${ciutat.codiciutat}"
+										th:utext="${ciutat.ciutat}">
+									</option>
+								</select>
+				            </div>
+			            </div>
+		              </div>
+	              </div>
+  				</div>
+			</div>
+    	</form>
+	  </div>
+</div>
+</body>
+</html>

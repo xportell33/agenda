@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+
+<form class="form-horizontal" th:action="@{/operacions/editar}" th:object="${operacioForm}" >
+		<div class="d-none">
+	   		<div class="row form-control mx-0 p-1 d-flex" id="divDescripPersones" style="background: #e9ecef;" >
+	   			<span th:each="personaOp, perInd : *{lstPersonesOp}"
+	   				  th:class="'inicialsPersona badge-color' + ${perInd.index}" 
+	    			  th:text="${#strings.substring(personaOp.persona.nom,0,1)+#strings.substring(personaOp.persona.cognom1,0,1)}"
+	   				  th:title="${personaOp.persona.nick}" >XP</span>&nbsp;
+	   		</div>
+   		</div>
+        <div class="row mt-2 d-none" id="divPersonesOp" th:classappend="*{#lists.size(lstPersonesOp)} == 0 ? 'd-none'">
+			<div class="div-formulari col-md-1"></div>
+			<div class="col-md-2 row head-detallOp">
+                <div class="col-2">
+                	<button type="button" class="close" id="btnTancaPersonesOp" style="color: white;">
+			          <span>×</span>
+			        </button>
+                </div>				
+	            <div class="col-8 text-center">Persones</div>
+                <div class="col-2">
+                	<i id="btnAfegirPersona" class="icon-afegir fas fa-plus-circle" ></i>
+                </div>
+    		</div>
+			<div class="col-md-8 row row-detallOp p-1" id="divPersones" th:data-size="*{#lists.size(lstPersonesOp)}" >
+           		<div class="col-3 personaOp-add d-none" id="filaAfegirPersona" >
+               		<div class="col-12 pt-0 pr-0 text-center input-group">
+						<select id="personaSel" class="form-control custom-select" th:field="*{personaSel}">
+							<option value="0">-- Escull --</option>
+							<option th:each="persona : *{lstPersones}" 
+					    		th:value="${persona.codiperso}"
+								th:utext="${persona.nomCognom}" >
+							</option>
+						</select>
+						<div class="input-group-append">
+              		        <span id="btnDesarPersona" class="btn boto boto-ok">
+				          <i class="fas fa-check"></i>
+				        </span>
+              		        <span id="btnCancelPersona" class="btn boto boto-cancel">
+				          <i class="fas fa-times"></i>
+				        </span>
+				        </div>
+					</div>
+           		</div>
+           		<div class="col-3 personaOp" th:each="personaOp, perInd : *{lstPersonesOp}" >
+           			<span th:class="'col-2 inicialsPersona2 badge-color' + ${perInd.index}" 
+           				  th:text="${#strings.substring(personaOp.persona.nom,0,1)+#strings.substring(personaOp.persona.cognom1,0,1)}" >XP</span>
+               		<span class="col-8" th:text="${personaOp.persona.nick}" >Xavi</span>
+               		<span class="col-1 px-0 btnEliminarPersona d-none" style="float: right;"
+						  th:data-codipersoop="${personaOp.codipersoop}"><i class="fas fa-trash-alt"></i></span>
+           		</div>
+			</div>
+		</div>
+</form>
+</body>
+</html>

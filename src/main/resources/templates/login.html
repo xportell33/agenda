@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" >
+	<head lang="ca"> 
+	    <title>Xavi</title>
+	    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type"/>
+
+<!-- Per poder treballar amb Xarxa -->
+		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.0/css/all.css" />
+		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+<!-- Per poder treballar sense Xarxa
+		<link rel="stylesheet" href="resources/static/vendor/bootstrap-4.3.1/css/bootstrap.min.css" data-th-href="@{vendor/bootstrap-4.3.1/css/bootstrap.min.css}" />
+		<link rel="stylesheet" href="resources/static/vendor/fontawesome-5.10.0/css/all.css" data-th-href="@{vendor/fontawesome-5.10.0/css/all.css}" />
+ -->
+	    <link rel="stylesheet" href="../static/css/xavi.css" data-th-href="@{css/xavi.css}" />
+	</head>
+	
+	<body>
+		<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top p-0 shadow" role="navigation" style="height: 75px;">
+			<div class="container-fluid px-0">
+				<a class="col-1 navbar-brand text-center mx-0" href="/">
+					<img class="logo" th:src="@{/img/Estel.png}" src="img/Estel.png" alt="Xavi"/>
+				</a>
+				<div class="col-1">
+					<ul class="navbar-nav mx-2">
+				    	<li class="nav-item text-nowrap" id="menu_toggle">
+					    	<i class="fa fa-bars icon-header"></i>
+				    	</li>
+			    	</ul>
+			    </div>
+				<div class="col-9" ></div>
+				<div id="navbar" class="col-1 d-flex justify-content-right">
+					<ul class="nav navbar-nav flex-row justify-content-between ml-auto">				
+						<li class="dropdown show">
+							<a class="fa-stack header-boto-icon dropdown-toggle active mr-3"
+							   data-toggle="dropdown" aria-expanded="true" >
+								<i class="fa fa-user fa-stack-1x fa-inverse"></i>
+							</a>	
+							<ul class="dropdown-menu dropdown-menu-right mt-4 show" >
+							   <li class="px-3 py-2">
+								   <form class="form" role="form" th:action="@{/login}" method="post" >
+										<div class="form-group">
+											<input name="username" placeholder="Usuari" class="form-control form-control-sm" type="text" >
+										</div>
+										<div class="form-group">
+											<input type="password" name="password" autocomplete="password" placeholder="Password" class="form-control form-control-sm" >
+										</div>
+										<div class="form-group mb-0">
+											<button type="submit" class="btn btn-primary btn-block">Login</button>
+										</div>
+									</form>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</body>
+
+<!-- Per poder treballar amb Xarxa -->
+	<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>	
+<!-- Per poder treballar sense Xarxa 
+    <script src="resources/static/vendor/jquery-3.4.1.min.js" data-th-src="@{vendor/jquery-3.4.1.min.js}"></script>
+    <script src="resources/static/vendor/bootstrap-4.3.1/js/bootstrap.min.js" data-th-src="@{vendor/bootstrap-4.3.1/js/bootstrap.min.js}"></script>
+-->
+</html>

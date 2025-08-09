@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+	<form id="operacioForm" class="form-horizontal" th:action="@{/operacions/editar}" th:object="${operacioForm}" >
+	           		<div class="row row-producteOp row-editar detallOp-act d-none" id="filaAfegirProducte">
+ 			<div class="col-1 px-0 text-center" >
+					<input type="text" id="preuUniProdSel" th:field="*{producteOp.preuunitat}" />
+ 			</div>
+ 			<div class="col-7 px-0" >
+						<input type="hidden" id="codiProdSel" th:field="*{producteOp.producte.codi}" />
+		                 	<span class="form-control" id="nomProdSel" th:if="*{producteOp.producte.codi == 0}">Escull</span>
+		                 	<span class="form-control" id="nomProdSel" th:text="*{producteOp.producte.nomComplet}" th:if="*{producteOp.producte.codi > 0}"></span>
+		         		</div>
+		         		<div class="col-1 px-0 text-center" >
+							<input type="text" class="form-control text-center numPad" th:field="*{producteOp.quant}" />
+		         		</div>
+		         		<div class="col-3 row m-0 px-0" >
+		         			<div class="col-6 px-0 text-center" >
+								<input type="text" class="form-control text-center numPad" id="preuProdSel" th:field="*{producteOp.preu}" />
+							</div>
+		          			<div class="col-6 px-2 text-center botonsProducte botonsEditar">
+		         		        <span class="btn boto boto-ok" id="btnDesarProducte">
+						        	<i class="fas fa-check"></i>
+								</span>
+		         		        <span class="btn boto boto-cancel" id="btnCancelProducte">
+							        <i class="fas fa-times"></i>
+						    	</span>
+			          		</div>
+		         		</div>
+               		</div>
+	</form>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+	<div id="divCompara" class="col px-0 h-100 d-none" >
+		<div id="comparaDiv" class="col px-0 h-100" >
+		<form id="comparaForm" class="form-horizontal h-100" th:action="@{/estadistiques}" th:object="${estadisticaForm}" >
+			<input type="hidden" th:field="*{vista}" />
+			<input type="hidden" th:field="*{opcio}" />
+			<input type="hidden" th:field="*{nivellY}" />
+			<input type="hidden" th:field="*{codiX}" />
+			<input type="hidden" th:field="*{codiY}" />
+			<input type="hidden" id="anyEscollitFiltre" th:field="*{anyEscollit}" />
+			<input type="hidden" th:field="*{codiOpSelected}" />
+	
+			<div class="row m-0 w-100 h-100">
+				<div class="col-12 px-3">
+					<div class="" th:each="item : *{taula.lstItems}" >	
+						<div class="row" style="display: -webkit-box;" >	
+							<div th:class="'col-3 estad-' + ${item.grup} + ' titol js-card d-flex justify-content-between obert'"
+								 th:style="'background: ' + ${item.color} + '; color: ' + ${item.lletra}"
+							 	 th:data-grup="${item.grup}" th:data-codi="'-nivell1-' + ${item.codi}">
+								<span class="" th:text="${item.descrip}"></span><i class="fas fa-angle-up" th:if="${item.lstSubItems != null}" ></i>
+							</div>
+							<div th:class="'col-3 p-0 estad-' + ${item.grup} + ' titol js-card d-flex justify-content-center obert'"
+								 th:style="'background: ' + ${item.color} + '; color: ' + ${item.lletra}"
+							 	 th:data-grup="${item.grup}" th:data-codi="'-nivell1-' + ${item.codi}">
+								<span class="" th:classappend="(${item.total < 0} and (${item.grup} != 'Categoria') and (${item.grup} != 'Macro')) ? 'valorNegatiu'"
+											   th:text="${#numbers.formatDecimal(item.valor, 0, 'POINT', 0, 'COMMA')}" ></span>
+							</div>							
+							<div th:class="'col-3 p-0 estad-' + ${item.grup} + ' titol js-card d-flex justify-content-center obert'"
+								 th:style="'background: ' + ${item.color} + '; color: ' + ${item.lletra}"
+							 	 th:data-grup="${item.grup}" th:data-codi="'-nivell1-' + ${item.codi}">
+								<span class="" th:classappend="(${item.total < 0} and (${item.grup} != 'Categoria') and (${item.grup} != 'Macro')) ? 'valorNegatiu'"
+											   th:text="${#numbers.formatDecimal(item.valor2, 0, 'POINT', 0, 'COMMA')}" ></span>
+							</div>							
+						</div>
+					  <div th:class="${'collapse-grup' + item.grup + ' collapse-nivell1-' + item.codi}" >
+							<div class="" th:each="item2 : ${item.lstSubItems}" >	
+								<div class="row" style="display: -webkit-box;" >	
+									<div th:class="'col-3 estad-' + ${item2.grup} + ' titol js-card d-flex justify-content-between obert'"
+										 th:style="'background: ' + ${item2.color} + '; color: ' + ${item2.lletra}"
+										 th:id="'nivell2'+${item2.codi}"
+										 th:data-grup="${item2.grup}" th:data-codi="${'-nivell2-'+item2.codi}">
+										<span class="ee" th:text="${item2.descrip}"></span><i class="fas fa-angle-up" th:if="${item2.lstSubItems != null}" ></i>
+									</div>
+									<div th:class="'col-3 p-0 estad-' + ${item2.grup} + ' titol js-card d-flex justify-content-center obert'"
+										 th:style="'background: ' + (${item2.color != null} ? ${item2.color} : '#c6a477') + '; color: ' + ${item2.lletra}"
+									 	 th:data-grup="${item2.grup}" th:data-codi="'-nivell1-' + ${item2.codi}">
+										<span class="" th:classappend="(${item2.total < 0} and (${item2.grup} != 'Categoria') and (${item2.grup} != 'Macro')) ? 'valorNegatiu'"
+													   th:text="${#numbers.formatDecimal(item2.valor, 0, 'POINT', 0, 'COMMA')}" ></span>
+									</div>
+									<div th:class="'col-3 p-0 estad-' + ${item2.grup} + ' titol js-card d-flex justify-content-center obert'"
+										 th:style="'background: ' + (${item2.color != null} ? ${item2.color} : '#c6a477') + '; color: ' + ${item2.lletra}"
+									 	 th:data-grup="${item2.grup}" th:data-codi="'-nivell1-' + ${item2.codi}">
+										<span class="" th:classappend="(${item2.total < 0} and (${item2.grup} != 'Categoria') and (${item2.grup} != 'Macro')) ? 'valorNegatiu'"
+													   th:text="${#numbers.formatDecimal(item2.valor2, 0, 'POINT', 0, 'COMMA')}" ></span>
+									</div>
+								</div>
+							    <div th:class="${'collapse-grup' + item2.grup + ' xx collapse-nivell2-' + item2.codi}" >
+									<div class="" th:each="item3 : ${item2.lstSubItems}" >	
+										<div class="row" style="display: -webkit-box;" >
+											<div th:class="'col-3 estad-' + ${item3.grup} + ' titol js-card d-flex justify-content-between obert'"
+												 th:style="'background: ' + ${item3.color} + '; color: ' + ${item3.lletra}"
+												 th:id="'nivell3'+${item3.codi}"
+												 th:data-grup="${item3.grup}" th:data-codi="${'-nivell3-'+item3.codi}">
+												<span class="" th:text="${item3.descrip}"></span><i class="fas fa-angle-up" th:if="${item3.lstSubItems != null}" ></i>
+											</div>
+											<div th:class="'col-3 p-0 estad-' + ${item3.grup} + ' titol js-card d-flex justify-content-center obert'"
+												 th:style="'background: ' + (${item3.color != null} ? ${item3.color} : '#deb887') + '; color: ' + ${item3.lletra}"
+											 	 th:data-grup="${item3.grup}" th:data-codi="'-nivell1-' + ${item3.codi}">
+												<span class="" th:classappend="(${item3.total < 0} and (${item3.grup} != 'Categoria') and (${item3.grup} != 'Macro')) ? 'valorNegatiu'"
+															   th:text="${#numbers.formatDecimal(item3.valor, 0, 'POINT', 0, 'COMMA')}" ></span>
+											</div>							
+										</div>
+									    <div th:class="${'collapse-grup' + item3.grup + ' collapse-nivell3-' + item3.codi}" >
+											<div class="" th:each="item4 : ${item3.lstSubItems}" >	
+												<div class="row" style="display: -webkit-box;" >
+													<div th:class="'col-9 estad-' + ${item4.grup} + ' titol js-card d-flex justify-content-between obert'"
+														 th:style="'background: ' + ${item4.color} + '; color: ' + ${item4.lletra}"
+														 th:id="'nivell4'+${item4.codi}"
+														 th:data-grup="${item4.grup}" th:data-codi="${'-nivell4-'+item4.codi}" th:data-codiy="${item4.codi}">
+														<span class="" th:text="${item4.descrip}"></span><i class="fas fa-angle-up" th:if="${item4.lstSubItems != null}" ></i>
+													</div>
+													<div th:class="'col-3 p-0 estad-' + ${item4.grup} + ' titol js-card d-flex justify-content-center obert'"
+														 th:style="'background: ' + ${item4.color} + '; color: ' + ${item4.lletra}"
+													 	 th:data-grup="${item4.grup}" th:data-codi="'-nivell1-' + ${item4.codi}">
+														<span class="" th:classappend="(${item4.total < 0} and (${item4.grup} != 'Categoria') and (${item4.grup} != 'Macro')) ? 'valorNegatiu'"
+																	   th:text="${#numbers.formatDecimal(item4.total / 12, 0, 'POINT', 0, 'COMMA')}" ></span>
+													</div>							
+												</div>
+											    <div th:class="${'collapse-grup' + item4.grup + ' collapse-nivell4-' + item4.codi}" >
+													<div class="" th:each="item5 : ${item4.lstSubItems}" >	
+														<div class="row" style="display: -webkit-box;" >
+															<div th:class="'col-12 estad-' + ${item5.grup} + ' titol'"
+																 th:style="'background: ' + ${item5.color} + '; color: ' + ${item5.lletra}"
+																 th:id="'nivell5'+${item5.codi}"
+																 th:data-grup="${item5.grup}" th:data-codiy="${item5.codi}">
+																<span class="" th:text="${item5.descrip}"></span>
+															</div>
+														</div>
+													</div>
+												</div>										
+											</div>										
+										</div>										
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row estad-total-titol">
+						<div class="col-3">
+							<span>Totals</span>
+						</div>
+						<div class="col-3">
+							<span th:classappend="*{taula.totals.total < 0} ? 'text-danger'"
+							  	  th:text="*{#numbers.formatDecimal(taula.totals.total, 0, 'POINT', 0, 'COMMA')}" ></span>
+						</div>
+					</div>
+				</div>
+			</div>
+	
+	   	</form>
+	</div>
+	</div>
+</body>
+</html>

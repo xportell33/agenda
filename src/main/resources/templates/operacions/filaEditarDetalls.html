@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+	<form id="operacioForm" class="form-horizontal" th:action="@{/operacions/editar}" th:object="${operacioForm}" >
+		<input type="hidden" id="codiOpEditar" th:field="*{operacio.codiop}" />
+		<div id="divEditarDetalls" class="row row-formulari justify-content-center"  th:if="*{operacio.codiop == null}">
+			<div class="div-formulari col-md-1 mt-2 text-center">		
+		        <button id="btnDesarNovaOperacio" type="button" class="btn btn-primary"><i class="fas fa-align-justify"></i> Afegir Detalls</button>
+			</div>
+		</div>
+		<div id="divEditarDetalls" class="row row-formulari"  th:if="*{operacio.codiop > 0}">
+			<div class="div-formulari col-md-1">
+   			</div>
+			<div class="div-formulari col-md-2">
+				<div class="input-group" >
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="fas fa-align-justify"></i></div>
+                    </div>
+	           		<div class="form-control input-group-text" >
+	           			<span>Productes</span>
+	           		</div>
+					<div class="input-group-append">
+				   		<div class="input-group-text input-icon" id="btnEditarProductes">
+				   			<i class="icon-afegir fas fa-plus-circle" th:if="*{(#lists.size(lstProductesOp) == 0)}"></i>
+				   			<i class="fas fa-edit" th:if="*{(#lists.size(lstProductesOp) > 0)}"></i>
+				   		</div>
+				  	</div>				
+				</div>			
+   			</div>
+			<div class="div-formulari col-md-6">
+				<div class="input-group">
+					<div class="input-group-prepend" id="divDescripDetall">
+               			<div th:class="'input-group-text input-tipusDetall tipus' + ${detallOp.tipusdetall}" th:if="${detallOp.tipusdetall != 'Label'}" 
+               				 th:each="detallOp : *{lstDetallsOp}" >
+                 			<span th:text="${detallOp.tipusdetall}" >Fix</span>
+						</div>
+               			<div class="input-group-text input-tipusDetall tipusLabel" style="width: inherit" th:if="*{#lists.size(lstLabelsOp) > 0}" >
+                 			<span class="badge badge-colorLabel mr-2" th:each="label : *{lstLabelsOp}" 
+                 				  th:text="${label.texte}" >XP</span>
+						</div>
+                    </div>
+                    <input type="text" class="form-control" id="descripOp" th:field="*{operacio.descrip}" />
+					<div class="input-group-append">
+				   		<div class="input-group-text input-icon" id="btnEditarDetalls">
+				   			<i class="icon-afegir fas fa-plus-circle" th:if="*{(#lists.size(lstDetallsOp) == 0)}"></i>
+				   			<i class="fas fa-edit" th:if="*{(#lists.size(lstDetallsOp) > 0)}"></i>
+				   		</div>
+				  	</div>
+				</div>
+			</div>
+			<div class="div-formulari col-md-2">
+				<div class="input-group" >
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="icon-afegir fas fa-users"></i></div>
+                    </div>
+	           		<div class="row form-control mx-0 p-1 d-flex" id="divDescripPersones" style="background: #e9ecef;">
+	           			<span th:each="personaOp, perInd : *{lstPersonesOp}"
+	           				  th:class="'inicialsPersona badge-color' + ${perInd.index}" 
+    			  			  th:text="${#strings.substring(personaOp.persona.nom,0,1)+#strings.substring(personaOp.persona.cognom1,0,1)}"
+	           				  th:title="${personaOp.persona.nick}" >XP</span>&nbsp;
+	           		</div>
+					<div class="input-group-append">
+				   		<div class="input-group-text input-icon" id="btnAfegirPersones" th:if="*{(#lists.size(lstPersonesOp) == 0)}">
+				   			<i class="icon-afegir fas fa-plus-circle"></i>
+				   		</div>
+				   		<div class="input-group-text input-icon" id="btnEditarPersones" th:if="*{(#lists.size(lstPersonesOp) > 0)}">
+				   			<i class="fas fa-edit"></i>
+				   		</div>
+				  	</div>				
+				</div>			
+			</div>
+			<div class="div-formulari col-md-1">
+   			</div>
+		</div>
+	</form>
+</body>
+</html>

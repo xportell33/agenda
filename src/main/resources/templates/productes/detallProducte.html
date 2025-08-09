@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" >
+
+<body>
+		<div id="divDetall" class="omple-parentDiv">
+			<div class="omple-normalDiv" th:insert="productes/fitxaProducte"></div>
+			<div class="omple-ompleDiv divPreEspera" th:insert="productes/operacionsProductePerLloc"></div>
+		</div>
+		<div id="divEstadistiques" class="omple-parentDiv d-none">
+		</div>		
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+
+  <div class="modal-dialog modal-operacio">
+    <div class="modal-content">
+      <div class="modal-header d-none">
+      </div>
+<!--       <div class="modal-body" id="bodyEditarOp" th:classappend="*{operacio.vist == 'N'} ? 'fonsVistN'"> -->
+      <div class="modal-body" id="bodyEditarOp" >
+		<form id="operacioForm" class="form-horizontal" th:action="@{/operacions/editar}" th:object="${operacioForm}" >
+			<input type="hidden" id="codiOpActual" th:field="*{operacio.codiop}" />
+			<input type="hidden" id="preu" th:field="*{operacio.preu}" />
+			<input type="hidden" id="factor" th:field="*{operacio.factor}" />
+			<input type="hidden" id="opCobrat" th:field="*{operacio.cobrat}" />
+			<input type="hidden" id="opVist" th:field="*{operacio.vist}" />
+        	<input type="hidden" id="personaOpSel" th:field="*{personaOpSel}" />
+        
+
+		<div class="row row-formulari py-3">
+			<div class="div-formulari col-md-1">
+			</div>
+			<div class="div-formulari col-md-10">
+				<div class="input-group">
+				  <div class="input-group-prepend">
+	                 	<div class="input-group-text input-icon"><i class="fas fa-calendar-day"></i></div>
+				  </div>
+					<select id="codievent" class="form-control custom-select col-md-12" data-show-content="true"
+						th:field="*{operacio.codievent}" >
+						<option value="" data-content="Sense event assignat" ></option>
+						<option th:each="event : *{lstEvents}" 
+				    		th:value="${event.codievent}"
+							th:data-content="'<i class=\'text22 fas fa-circle px-2\' style=\'color: ' + ${event.calendari.background} + '\'></i> ' + ${event.descrip}" >
+						</option>
+					</select>
+				</div>	
+			</div>	
+		</div>	
+
+
+		<div class="row row-formulari">
+			<div class="div-formulari col-md-1">
+			</div>
+			<div class="div-formulari col-md-2">
+                <div class="input-group date" id="datetimepicker1" data-target-input="nearest" >
+                    <div class="input-group-prepend" data-target="#datetimepicker1" data-toggle="datetimepicker">
+                        <div class="input-group-text input-icon"><i class="fa fa-calendar-alt"></i></div>
+                    </div>
+                    <input type="text" class="form-control datetimepicker-input"  data-target="#datetimepicker1" data-toggle="datetimepicker" 
+                    	   th:field="*{operacio.dia}" autocomplete="off" />
+	            </div>
+<!--
+                <div class="input-group date" >
+                    <div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="fa fa-calendar-alt"></i></div>
+                    </div>
+                    <input id="datetimepicker1" type="text" class="form-control datetimepicker-input" 
+                    	   th:field="*{operacio.dia}" autocomplete="off" />
+	            </div>
+ -->
+            </div>
+			<div class="div-formulari col-md-6">
+				<div id="llocGroup" class="input-group">
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    </div>
+					<select id="ciutatLloc" class="form-control custom-select col-md-3" th:field="*{ciutatLlocSel}">
+						<option value="0">-- Ciutats --</option>
+						<option th:each="ciutatLloc : *{lstCiutatsLloc}" 
+				    		th:value="${ciutatLloc.codiciutat}"
+							th:utext="${ciutatLloc.ciutat}">
+						</option>
+					</select>
+					<select id="tipusLloc" class="form-control custom-select col-md-3" th:field="*{tipusLlocSel}">
+						<option value="0">-- Tipus --</option>
+						<option th:each="tipusLloc : *{lstTipusLloc}" 
+				    		th:value="${tipusLloc}"
+							th:utext="${tipusLloc}">
+						</option>
+					</select>
+					<select id="codiLloc" class="form-control custom-select col-md-6" th:field="*{operacio.lloc.codilloc}" >
+						<option value="0">-- Escull el lloc --</option>
+						<option th:each="lloc : ${operacioForm.lstLlocs}" 
+				    		th:value="${lloc.codilloc}" 
+							th:utext="${lloc.nom}">
+						</option>
+					</select>
+				</div>
+			</div>
+			<div class="div-formulari col-md-2">
+				<div class="input-group">
+				  <div class="input-group-prepend">
+                  	<div class="input-group-text input-icon">
+                    	<i class="fas fa-chart-pie"></i>
+                    </div>
+				  </div>
+					<select id="tipus" class="form-control custom-select " 
+							th:style="'background: ' + *{operacio.tipusColor} + '; color: ' + *{operacio.tipusLletra}" 
+							th:field="*{operacio.tipus.tipus}" >
+						<option th:each="tipusObj : *{lstTipus}" 
+				    		th:value="${tipusObj.tipus}"
+							th:utext="${tipusObj.descrip}"
+							th:data-color="${tipusObj.color}" th:data-lletra="${tipusObj.lletra}"
+							th:style="'background: ' + ${tipusObj.color} + '; color: ' + ${tipusObj.lletra}" >
+						</option>
+					</select>
+				</div>			
+			</div>
+			<div class="div-formulari col-md-1">
+			</div>
+		</div>
+		<div class="row row-formulari">
+			<div class="div-formulari col-md-3">
+
+			</div>
+			<div class="div-formulari col-md-2">
+				<div class="input-group">
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="icon24 fas fa-money-check-alt"></i></div>
+                    </div>
+					<select id="origen" class="form-control custom-select " th:field="*{operacio.origen.subtipusop}">
+							<option th:each="origen : *{lstOrigens}" 
+					    		th:value="${origen.subtipusop}"
+								th:utext="${origen.descrip}" >
+							</option>
+					</select>					
+				</div>
+			</div>
+			<div class="div-formulari col-md-4">
+				<div id="destiGroup" class="input-group">
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i th:class="'icon24 ' + *{tipusDestiSel.icona}"></i></div>
+                    </div>
+					<select id="tipusDestiSel" class="form-control custom-select col-md-6" th:field="*{tipusDestiSel.tipusop}">
+							<option value="0">-- Destí --</option>
+							<option th:each="tipDesti : *{lstTipusDestins}" 
+					    		th:value="${tipDesti.tipusop}"
+								th:utext="${tipDesti.descrip}" >
+							</option>
+					</select>
+					<select id="desti" class="form-control custom-select col-md-6" th:field="*{operacio.desti.subtipusop}">
+							<option th:each="desti : *{lstDestins}" 
+					    		th:value="${desti.subtipusop}"
+								th:utext="${desti.descrip}" >
+							</option>
+					</select>					
+				</div>
+			</div>
+			<div class="div-formulari col-md-2">
+				<div class="input-group">
+				  <div class="input-group-prepend">
+                  	<div id="iconFactor" class="input-group-text input-icon">
+                    	<i class="icon24 far fa-plus-square" th:if="*{operacio.factor > 0}"></i>
+                    	<i class="icon24 far fa-minus-square" th:if="*{operacio.factor < 0}"></i>
+                    </div>
+				  </div>
+				  <input type="text" id="preuTxt" class="form-control text-right numPad"
+				  								   th:classappend="*{operacio.preu * operacio.factor > 0} ? 'ingres' + *{operacio.cobrat} : 'despesa' + *{operacio.cobrat}" 
+				  								   th:field="*{preuTxt}" placeholder="Import" />
+				  <div class="input-group-append">
+				    <span class="input-group-text">€</span>
+                  	<div id="iconCobrat" class="input-group-text" th:classappend="*{operacio.cobrat == 'S'} ? 'boto-ok'">
+					    <i class="icon24 fas fa-check" th:if="*{operacio.cobrat == 'S'}"></i>
+					    <i class="icon24 fas fa-times" th:if="*{operacio.cobrat == 'N'}"></i>
+				  	</div>
+				  </div>			
+				</div>
+			</div>
+			<div class="div-formulari col-md-1">
+				<div class="input-group" >
+	           		<div class="form-control mx-0" style="background: #e9ecef;">
+	           			Vist
+	           		</div>
+					<div class="input-group-append">
+	                  	<div id="iconVist" class="input-group-text" th:classappend="*{operacio.vist == 'S'} ? 'boto-ok'">
+						    <i class="icon24 fas fa-check" th:if="*{operacio.vist == 'S'}"></i>
+						    <i class="icon24 fas fa-times" th:if="*{operacio.vist == 'N'}"></i>
+					  	</div>
+				  	</div>				
+				</div>				
+			</div>				
+		</div>
+		<div id="divEditarDetalls" class="row row-formulari justify-content-center"  th:if="*{operacio.codiop == null}">
+			<div class="div-formulari col-md-1 mt-2 text-center">		
+		        <button id="btnDesarNovaOperacio" type="button" class="btn btn-primary"><i class="fas fa-align-justify"></i> Afegir Detalls</button>
+			</div>
+		</div>
+		<div id="divEditarDetalls" class="row row-formulari"  th:if="*{operacio.codiop > 0}">
+			<div class="div-formulari col-md-1">
+   			</div>
+			<div class="div-formulari col-md-2">
+				<div class="input-group" >
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="fas fa-align-justify"></i></div>
+                    </div>
+	           		<div class="form-control input-group-text" >
+	           			<span>Productes</span>
+	           		</div>
+					<div class="input-group-append">
+				   		<div class="input-group-text input-icon" id="btnEditarProductes">
+				   			<i class="icon-afegir fas fa-plus-circle" th:if="*{(#lists.size(lstProductesOp) == 0)}"></i>
+				   			<i class="fas fa-edit" th:if="*{(#lists.size(lstProductesOp) > 0)}"></i>
+				   		</div>
+				  	</div>				
+				</div>			
+   			</div>
+			<div class="div-formulari col-md-6">
+				<div class="input-group">
+					<div class="input-group-prepend" id="divDescripDetall">
+               			<div th:class="'input-group-text input-tipusDetall tipus' + ${detallOp.tipusdetall}" th:if="${detallOp.tipusdetall != 'Label'}" 
+               				 th:each="detallOp : *{lstDetallsOp}" >
+                 			<span th:text="${detallOp.tipusdetall}" >Fix</span>
+						</div>
+               			<div class="input-group-text input-tipusDetall tipusLabel" style="width: inherit" th:if="*{#lists.size(lstLabelsOp) > 0}" >
+                 			<span class="badge badge-colorLabel mr-2" th:each="label : *{lstLabelsOp}" 
+                 				  th:text="${label.texte}" >XP</span>
+						</div>
+                    </div>
+                    <input type="text" class="form-control" id="descripOp" th:field="*{operacio.descrip}" />
+					<div class="input-group-append">
+				   		<div class="input-group-text input-icon" id="btnEditarDetalls">
+				   			<i class="icon-afegir fas fa-plus-circle" th:if="*{(#lists.size(lstDetallsOp) == 0)}"></i>
+				   			<i class="fas fa-edit" th:if="*{(#lists.size(lstDetallsOp) > 0)}"></i>
+				   		</div>
+				  	</div>
+				</div>
+			</div>
+			<div class="div-formulari col-md-2">
+				<div class="input-group" >
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="icon-afegir fas fa-users"></i></div>
+                    </div>
+	           		<div class="row form-control mx-0 p-1 d-flex" id="divDescripPersones" style="background: #e9ecef;">
+	           			<span th:each="personaOp, perInd : *{lstPersonesOp}"
+	           				  th:class="'inicialsPersona badge-color' + ${perInd.index}" 
+    			  			  th:text="${#strings.substring(personaOp.persona.nom,0,1)+#strings.substring(personaOp.persona.cognom1,0,1)}"
+	           				  th:title="${personaOp.persona.nick}" >XP</span>&nbsp;
+	           		</div>
+					<div class="input-group-append">
+				   		<div class="input-group-text input-icon" id="btnAfegirPersones" th:if="*{(#lists.size(lstPersonesOp) == 0)}">
+				   			<i class="icon-afegir fas fa-plus-circle"></i>
+				   		</div>
+				   		<div class="input-group-text input-icon" id="btnEditarPersones" th:if="*{(#lists.size(lstPersonesOp) > 0)}">
+				   			<i class="fas fa-edit"></i>
+				   		</div>
+				  	</div>				
+				</div>			
+			</div>
+			<div class="div-formulari col-md-1">
+   			</div>
+		</div>
+		
+		<div class="row mt-2 d-none" id="divDetallsOp" >
+			<div class="div-formulari col-md-1"></div>
+			<div class="col-md-2 row head-detallOp">
+	                <div class="col-2">
+	                	<button type="button" class="close" id="btnTancaDetallsOp" style="color: white;">
+				          <span>×</span>
+				        </button>
+	                </div>				
+		            <div class="col-8 text-center">Detall</div>
+	                <div class="col-2">
+	                	<i id="btnAfegirDetall" class="icon-afegir fas fa-plus-circle" ></i>
+	                </div>
+    		</div>
+			<div class="col-md-8 row row-detallOp" id="divDetalls" th:data-size="*{#lists.size(lstDetallsOp)}" >
+				<input type="hidden" id="codiDetallOp" th:field="*{detallOp.codidetallop}" />
+				<input type="hidden" id="tipusDetall" th:field="*{detallOp.tipusdetall}" />
+				<input type="hidden" id="textDetall" th:field="*{detallOp.texte}" />
+              	<div class="row-editar w-100 d-none" id="divAfegirDetalls">
+               		<div id="filaTriaTipusDetallOp" class="row m-0" th:classappend="*{detallOp.tipusdetall} != '0' ? 'd-none'" >
+               			<span th:class="'tipusDetall tipus' + ${tipusDetall.tipus}" th:each="tipusDetall : *{lstTipusDetall}"
+               				  th:text="${tipusDetall.tipus}" 
+               				  th:data-tipusdetall="${tipusDetall.tipus}" >Fix</span>
+	               		<div class="px-0 botonsEditar">
+	              		    <span class="btn boto boto-cancel btnCancelDetall">
+					          <i class="fas fa-times"></i>
+					        </span>
+	               		</div>
+           			</div>
+               		<div id="filaTriaDetallOp" class="row m-0" th:classappend="*{detallOp.tipusdetall} == '0' ? 'd-none'" >
+						<div class="col-8 input-group">
+							<div class="input-group-prepend">
+		                        <div class="input-group-text igt-lg">
+		                        	<span th:class="'tipus' + *{detallOp.tipusdetall}" th:text="*{detallOp.tipusdetall}">Fix</span>
+		                        </div>
+		                    </div>
+							<select id="numeroDetall" class="custom-select" th:field="*{detallOp.numero}"
+									th:if="*{detallOp.tipusdetall == 'Fix' or detallOp.tipusdetall == 'Prestec' or detallOp.tipusdetall == 'Viatge'}">
+									<option value="0">-- Escull --</option>
+									<option th:each="item : *{lstItemsDetallOp}" 
+							    		th:value="${item.valor}"
+										th:utext="${item.text}" >
+									</option>
+							</select>		
+							<input type="text" id="numeroDetall" class="form-control text-right" th:field="*{detallOp.numero}" placeholder="Import"
+								   th:if="*{detallOp.tipusdetall == 'Saldo'}" />
+							<div class="input-group-append">
+							    <span class="input-group-text input-icon">€</span>
+							</div>
+						</div>
+	               		<div class="col-3 px-0 botonsEditar">
+	              		    <span id="btnDesarDetall" class="btn boto boto-ok">
+					          <i class="fas fa-check"></i>
+					        </span>
+	              		    <span class="btn boto boto-cancel btnCancelDetall">
+					          <i class="fas fa-times"></i>
+					        </span>
+	               		</div>
+               		</div>
+       			</div>
+           		<div class="w-100" id="divMostrarDetalls">
+               		<div class="row row-mostrarDetall detallOp" th:each="detallOp : *{lstDetallsOp}" >
+	               		<div class="col-2 px-0 d-flex">
+		               		<span th:class="'tipusDetall tipus' + ${detallOp.tipusdetall}" th:text="${detallOp.tipusdetall}" >Xavi</span>
+	               		</div>
+	               		<span class="col-5" th:text="${detallOp.texte}" >Xavi</span>
+	               		<div class="col-1 px-0">
+		               		<div class="px-0 text-center botonsSaldo d-none">
+		               			<i class="fas fa-trash-alt btnEliminarDetall" th:data-codidetallop="${detallOp.codidetallop}"></i>
+		               		</div>
+	               		</div>
+	               		<div class="col-2 p-0 font-weight-bold d-flex justify-content-around" th:if=" ${detallOp.tipusdetall} == 'Prestec'" >
+	               			<span class="">Lligat</span>
+							<span id="totalPrestecOp" class="text-right" th:text="*{#numbers.formatDecimal((totalPrestecOp), 1, 'POINT', 2, 'COMMA') + ' €'}"></span>
+		           		</div>
+	               		<div class="col-2 px-0 text-center"	th:if=" ${detallOp.tipusdetall} == 'Prestec'" >
+							<button id="btnAfegirOperacioPrestec" type="button" class="m-0 icon16 btn btn-dark">
+								<i class="fas fa-plus-circle"></i> 
+							</button>	               		
+							<button id="btnLligarOperacioPrestec" type="button" class="m-0 icon16 btn btn-dark d-none">
+								Lligar
+							</button>	               									
+	               		</div>
+	               		<div id="divDadesPrestec" class="col-12 p-0"	th:if=" ${detallOp.tipusdetall} == 'Prestec'" >
+		               		<div id="taulaTriaPrestecOp" class="row col-12 p-0 m-0 d-none" >
+								<input type="hidden" id="codiPrestec" th:field="*{codiPrestec}" />
+								<input type="hidden" id="lstOpsPrestec" th:field="*{lstOpsPrestec}" />
+								<table class="table taulaOperacions h-100">
+									<thead class="thead-dark">
+										<tr class="d-flex row-fluid align-items-center" >
+											<th class="text-center" style="width: 15%;">Data</th>
+											<th class="text-center" style="width: 13%;">Tipus</th>
+											<th style="width: 15%;">Lloc</th>
+											<th style="width: 45%;">Descrip</th>
+											<th class="text-center" style="width: 12%;">Import</th>
+										</tr>
+									</thead>
+									<tbody class="bodyTaulaOperacions">
+										<tr class="d-flex row-fluid align-items-center js-filaOperacio" th:each="opList, opInd : *{lstOperacionsPrestec}" 
+						    					th:with="diaActual=${#dates.format(opList.dia, 'dd-MMM-yyyy')}"
+						    					th:data-codiop="${opList.codiop}" >
+											<td class="justify-content-end" style="width: 15%;">
+												<span class="" th:text="${#dates.format(opList.dia, 'dd/MM/yy HH:mm')}" >Descrip operació</span>
+											</td>
+											<td class="justify-content-between" th:style="'width: 13%; background: ' + ${opList.tipusColor} + '; color: ' + ${opList.tipusLletra}" 
+														 th:classappend="${opList.vist == 'N'} ? 'operacioNvist'">
+														<i th:class="'p-1 icon20 ' + ${opList.destiIcona}"></i>
+														<span th:text="${opList.destiDescrip}"></span>
+														<span></span>
+											</td>
+											<td class="text-left text-truncate" style="width: 15%;" th:classappend="${opList.vist == 'N'} ? 'operacioNvist'" th:text="${opList.llocDescrip}"></td>
+											<td class="d-flex justify-content-between" th:classappend="${opList.vist == 'N'} ? 'operacioNvist'" style="width: 45%;">
+												<span class="col text-truncate js-replaceBotons" th:text="${opList.descrip}"></span>
+						<div class="col text-truncate divDetallsOp px-0 d-flex justify-content-end align-items-center">
+		           			<span th:if="${#lists.size(opList.personesOp) > 5}"
+		           				  class="inicialsPersona3 text-truncate badge-color0" 
+		           				  th:text="${#lists.size(opList.personesOp) + ' persones'}" >XP</span>
+		           			<span th:each="personaOp, perInd : ${opList.personesOp}" th:if="${#lists.size(opList.personesOp) < 6}"
+		           				  th:class="'inicialsPersona3 text-truncate badge-color' + ${perInd.index}" 
+		           				  th:text="${personaOp.persona.nick}" 
+		           				  th:title="${personaOp.persona.nomCognom}" >XP</span>
+		           			<span th:each="detallOp, detInd : ${opList.detallsOp}"
+		           				  th:class="'badge-detall tipus' + ${detallOp.tipusdetall}" 
+		           				  th:text="${#strings.substring(detallOp.texte,0,1)}"
+		           				  th:title="${detallOp.texte}" ></span>
+		           			<span th:if="${(opList.productesOp != null) and (#lists.size(opList.productesOp) > 0)}" ><i class="mx-1 fas fa-align-justify"></i></span>
+       				  	</div>												
+											</td>
+											<td class="justify-content-end" th:classappend="${opList.factor > 0} ? 'ingres' + ${opList.cobrat} : 'despesa' + ${opList.cobrat}" style="width: 12%;">
+												<span class="mr-1" th:text="${#numbers.formatDecimal(opList.preu, 1, 'POINT', 2, 'COMMA') + ' €'}"></span>
+												<img class="taulaOperacions-img" th:src="@{'/img/' + ${opList.origen.icona}}" src="img/logo.png" th:if="${(opList.origen.icona != '') and (opList.origen.icona != null)}" >
+										    	<input type="checkbox" th:name="'tria'+${opList.codiop}" class="checkTria" th:value="${opList.codiop}" th:data-preu="${opList.preu / opList.factor}" />
+											</td>
+										</tr>
+									</tbody>
+								</table>               		
+		               		</div>
+	               			<div id="filesPrestecOp" >	               		
+		               			<div class="row row-mostrarDetall" th:each="prestecOp : *{lstPrestecsOp}" >
+									<div class="col-2 p-0">
+										<span th:text="${#dates.format(prestecOp.operaciomaster.dia, 'dd/MM/yy H:mm')}" th:if="${prestecOp.operaciodetall.codiop}==*{operacio.codiop}">x</span>									
+										<span th:text="${#dates.format(prestecOp.operaciodetall.dia, 'dd/MM/yy H:mm')}" th:if="${prestecOp.operaciomaster.codiop}==*{operacio.codiop}">x</span>									
+					           		</div>	           
+									<div class="col-3 p-0">								
+										<span th:text="${prestecOp.operaciomaster.llocDescrip}" th:if="${prestecOp.operaciodetall.codiop}==*{operacio.codiop}">x</span>									
+										<span th:text="${prestecOp.operaciodetall.llocDescrip}" th:if="${prestecOp.operaciomaster.codiop}==*{operacio.codiop}">x</span>									
+					           		</div>	    
+									<div class="col-5 p-0">								
+										<span th:text="${prestecOp.operaciomaster.descrip}" th:if="${prestecOp.operaciodetall.codiop}==*{operacio.codiop}">x</span>									
+										<span th:text="${prestecOp.operaciodetall.descrip}" th:if="${prestecOp.operaciomaster.codiop}==*{operacio.codiop}">x</span>									
+					           		</div>	    
+									<div class="col-1 p-0 text-right">
+										<span th:text="${#numbers.formatDecimal(prestecOp.operaciomaster.preu / prestecOp.operaciomaster.factor, 1, 'POINT', 2, 'COMMA') + ' €'}" th:if="${prestecOp.operaciodetall.codiop}==*{operacio.codiop}">x</span>									
+										<span th:text="${#numbers.formatDecimal(prestecOp.operaciodetall.preu / prestecOp.operaciodetall.factor, 1, 'POINT', 2, 'COMMA') + ' €'}" th:if="${prestecOp.operaciomaster.codiop}==*{operacio.codiop}">x</span>									
+					           		</div>	    
+									<div class="col-1 p-0 text-center">
+					               		<div class="px-0 text-center botonsSaldo" th:if="${prestecOp.operaciomaster.codiop}==*{operacio.codiop}">
+					               			<i class="fas fa-trash-alt btnEliminarPrestecOp"
+		               						   th:data-codiprestecop="${prestecOp.codiprestecop}"></i>
+					               		</div>
+					           		</div>	               			               			
+				           		</div>	               				           		
+			           		</div>	               				           		
+	               			
+		           		</div>	               				           		
+	           		</div>
+           		</div>
+			</div>
+		</div>
+		<div th:replace="operacions/detallPersonesOp"></div>
+<!-- 		
+		<div class="row mt-2 d-none" id="divPersonesOp">
+			<div class="div-formulari col-md-1"></div>
+			<div class="col-md-2 row head-detallOp">
+                <div class="col-2">
+                	<button type="button" class="close" id="btnTancaPersonesOp" style="color: white;">
+			          <span>×</span>
+			        </button>
+                </div>				
+	            <div class="col-8 text-center">Persones</div>
+                <div class="col-2">
+                	<i id="btnAfegirPersona" class="icon-afegir fas fa-plus-circle" ></i>
+                </div>
+    		</div>
+			<div class="col-md-8 row row-detallOp p-1" id="divPersones" th:data-size="*{#lists.size(lstPersonesOp)}" >
+           		<div class="col-3 personaOp-add d-none" id="filaAfegirPersona" >
+               		<div class="col-8 pt-0 pr-0 text-center">
+						<select id="personaSel" class="custom-select" th:field="*{personaSel}">
+							<option value="0">-- Escull --</option>
+							<option th:each="persona : *{lstPersones}" 
+					    		th:value="${persona.codiperso}"
+								th:utext="${persona.nick}" >
+							</option>
+						</select>					
+					</div>
+               		<div class="col-3 px-0 d-flex">
+              		    <span id="btnDesarPersona" class="btn boto boto-ok">
+				          <i class="fas fa-check"></i>
+				        </span>
+              		    <span id="btnCancelPersona" class="btn boto boto-cancel">
+				          <i class="fas fa-times"></i>
+				        </span>
+               		</div>
+           		</div>
+           		<div class="col-3 personaOp" th:each="personaOp, perInd : *{lstPersonesOp}" >
+           			<span th:class="'col-2 inicialsPersona2 badge-color' + ${perInd.index}" 
+           				  th:text="${#strings.substring(personaOp.persona.nom,0,1)+#strings.substring(personaOp.persona.cognom1,0,1)}" >XP</span>
+               		<span class="col-8" th:text="${personaOp.persona.nick}" >Xavi</span>
+               		<span class="col-1 px-0 btnEliminarPersona d-none" style="float: right;"
+						  th:data-codipersoop="${personaOp.codipersoop}"><i class="fas fa-trash-alt"></i></span>
+           		</div>
+			</div>
+		</div>
+-->		
+	</form>
+		<div class="row mt-2 d-none" id="divProductesOp">
+			<div class="div-formulari col-md-1"></div>
+			<div class="col-md-5 row">
+           		<div class="w-100" style="border: 2px solid; border-right:  0px; border-radius: 15px 0 0 0">
+         			<div class="row m-0">
+		                <div class="col-5 d-flex w-100  head-detallOp" style="border-radius: 10px 0 0 0">
+			                <div class="col-2">
+			                	<button type="button" class="close" id="btnTancaProductesOp" style="color: white;">
+						          <span>×</span>
+						        </button>
+			                </div>		
+					        <div class="col-8 text-center">Productes</div>
+			                <div class="col-2">
+			                </div>
+			    		</div>
+						<div class="col-3 tab-carta" id="tabCartaProductes">
+				            Carta
+			    		</div>
+						<div class="col-3 tab-tria" id="tabTriaProductes">
+				            Tria
+			    		</div>
+			    		<div class="col-1 tab-nou d-flex justify-content-center" id="tabNouProducte">
+				            <i id="btnNouProducte" class="icon-afegir fas fa-plus-circle" ></i>
+			    		</div>
+		    		</div>
+	              	<div class="p-0 w-100 d-none" id="divTriaProductes" style="height: 500px; overflow: auto;">
+						<div th:insert="productes/productesTria"></div>
+		    		</div>
+	              	<div class="p-0 w-100" id="divCartaProductes" style="height: 480px; overflow: auto;">
+	       			</div>
+	              	<div class="p-0 w-100 d-none" id="divNouProducte" style="height: 480px; overflow: auto;">
+	       			</div>
+	    		</div>
+    		</div>
+			<div class="col-md-6 row row-mostrarProductes" id="divProductes" style="height: 555px; overflow: auto;" >
+			  <form id="mostrarProductesForm" class="w-100" th:action="@{/operacions/editar}" th:object="${operacioForm}" >
+					<input type="hidden" id="codiProdOp" th:field="*{producteOp.codiprodop}" />
+					<input type="hidden" id="codiOpProductes" th:field="*{operacio.codiop}" />
+					<input type="hidden" id="codiLlocProductes" th:field="*{operacio.lloc.codilloc}" />
+           		<div class="w-100" id="divMostrarProductes">
+               		<div th:each="producteOp, prodOpInd : *{lstProductesOp}" th:with="tipusAct=${producteOp.producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus},
+	               																	  subtipusAct=${producteOp.producte.varietatProd.familiaProd.subTipusProd.codisubtipus},
+	               																	  familiaAct=${producteOp.producte.varietatProd.familiaProd.codifamilia}">
+	               		<div th:if="${prodOpInd.index} == 0" >
+		               		<div class="row row-producteOp producteOp" >
+			               		<div class="col-4 text-center familiaProd">
+			               			<span class="pl-3" th:text="${producteOp.producte.varietatProd.familiaProd.descrip}">${familia.descrip}</span>
+			               		</div>
+			               		<div class="col-4 text-center subTipusProd">
+			               			<span class="pl-3" th:text="${producteOp.producte.varietatProd.familiaProd.subTipusProd.descrip}">${subTipus.descrip}</span>
+			               		</div>
+			               		<div class="col-4 text-center tipusProd">
+			               			<span class="pl-3" th:text="${producteOp.producte.varietatProd.familiaProd.subTipusProd.tipusProd.descrip}">${tipus.descrip}</span>
+			               		</div>
+	                        </div>
+                        </div>
+	               		<div th:if="${prodOpInd.index > 0}" >
+		               		<div class="row row-producteOp producteOp" th:if="${familiaAct != operacioForm.lstProductesOp[prodOpInd.index - 1].producte.varietatProd.familiaProd.codifamilia}" >
+			               		<div class="col-4 text-center familiaProd">
+			               			<span class="pl-3" th:text="${producteOp.producte.varietatProd.familiaProd.descrip}">${familia.descrip}</span>
+			               		</div>
+			               		<div class="col-4 text-center subTipusProd">
+			               			<span class="pl-3"
+			               				  th:if="${subtipusAct != operacioForm.lstProductesOp[prodOpInd.index - 1].producte.varietatProd.familiaProd.subTipusProd.codisubtipus}"
+			               			 	  th:text="${producteOp.producte.varietatProd.familiaProd.subTipusProd.descrip}">${subTipus.descrip}</span>
+			               		</div>
+			               		<div class="col-4 text-center tipusProd">
+			               			<span class="pl-3"
+			               				  th:if="${tipusAct != operacioForm.lstProductesOp[prodOpInd.index - 1].producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus}"
+			               			 	  th:text="${producteOp.producte.varietatProd.familiaProd.subTipusProd.tipusProd.descrip}">${tipus.descrip}</span>
+			               		</div>	                        </div>
+                        </div>
+		               		<div class="row row-producteOp py-1 producteOp" >
+			               		<div class="col-1 text10 d-flex align-items-center" th:text="${#numbers.formatDecimal(producteOp.preuunitat, 1, 'POINT', 2, 'COMMA') + ' €'}" ></div>
+			               		<div class="col-7 pr-0 botonsProducteNeg text-truncate" th:text="${producteOp.producte.nomComplet}" >Producte</div>
+			               		<div class="col-6 pr-0 botonsProducte text-truncate d-none" th:text="${producteOp.producte.nomComplet}" >Producte</div>
+			               		<div class="col-1 px-0 text-center botonsProducte d-none">
+			               			<i class="fas fa-sort-alpha-up btnProducteDesc" th:data-descprod="${producteOp.producte.nomComplet}"></i>&nbsp;
+			               			<i class="fas fa-edit btnEditarProducteOp" th:data-codiprodop="${producteOp.codiprodop}"></i>&nbsp;
+			               			<i class="fas fa-trash-alt btnEliminarProducte" th:data-codiprodop="${producteOp.codiprodop}"></i>
+			               		</div>
+			               		<div class="col-1 px-0 text-center js-quantProd" th:text="${producteOp.quant}" >1</div>
+			               		<div class="col-3 row m-0 px-0" >
+			               			<span class="col-6 text-center" th:text="${#numbers.formatDecimal(producteOp.preu, 1, 'POINT', 2, 'COMMA') + ' €'}"></span>
+			               			<span class="col-6 text-right" th:text="${#numbers.formatDecimal((producteOp.quant * producteOp.preu), 1, 'POINT', 2, 'COMMA') + ' €'}"></span>
+			               		</div>
+	                        </div>
+                    </div>
+               			 
+ 		<div class="row row-producteOp row-editar detallOp-act d-none" id="filaAfegirProducte">
+ 			<div class="col-1 px-0 text-center" >
+					<input type="text" id="preuUniProdSel" th:field="*{producteOp.preuunitat}" />
+ 			</div>
+ 			<div class="col-7 px-0" >
+						<input type="hidden" id="codiProdSel" th:field="*{producteOp.producte.codi}" />
+		                 	<span class="form-control" id="nomProdSel" th:if="*{producteOp.producte.codi == 0}">Escull</span>
+		                 	<span class="form-control" id="nomProdSel" th:text="*{producteOp.producte.nomComplet}" th:if="*{producteOp.producte.codi > 0}"></span>
+		         		</div>
+		         		<div class="col-1 px-0 text-center" >
+							<input type="text" class="form-control text-center numPad" th:field="*{producteOp.quant}" />
+		         		</div>
+		         		<div class="col-3 row m-0 px-0" >
+		         			<div class="col-6 px-0 text-center" >
+								<input type="text" class="form-control text-center numPad" id="preuProdSel" th:field="*{producteOp.preu}" />
+							</div>
+		          			<div class="col-6 px-2 text-center botonsProducte botonsEditar">
+		         		        <span class="btn boto boto-ok" id="btnDesarProducte">
+						        	<i class="fas fa-check"></i>
+								</span>
+		         		        <span class="btn boto boto-cancel" id="btnCancelProducte">
+							        <i class="fas fa-times"></i>
+						    	</span>
+			          		</div>
+		         		</div>
+               		</div>
+	           		<div class="row m-0 table-dark font-weight-bold" >
+						<input type="hidden" th:field="*{totalProducteOp}" />
+               			<span class="col-12 text-right" th:text="*{#numbers.formatDecimal((totalProducteOp), 1, 'POINT', 2, 'COMMA') + ' €'}"></span>
+	           		</div>
+	            </div>
+			  </form>
+    		</div>
+		</div>
+  	</div>
+    <div class="modal-footer">
+		<div id="divBotonsDesar">
+	        <button id="btnDesarOperacio" type="button" class="mx-4 icon24 btn btn-success"><i class="mr-2 far fa-check-circle"></i> Desar</button>
+	        <button id="btnTancarModal" type="button" class="mx-4 icon24 btn btn-danger" data-dismiss="modal"><i class="mr-2 far fa-times-circle"></i>Cancel·lar</button>
+	    </div>      
+		<div id="divBotonsEliminar" class="w-100 icon24 justify-content-center d-none">
+			<span class="pt-2 icon24">Vols eliminar aquesta operació?</span>
+	        <button id="btnEliminarOperacio" type="button" class="mx-4 icon24 btn btn-success"><i class="mr-2 far fa-check-circle"></i><span>Si</span></button>
+	        <button id="btnTancarModal" type="button" class="mx-4 icon24 btn btn-danger" data-dismiss="modal"><i class="mr-2 icon24 far fa-times-circle"></i><span>No</span></button>
+	    </div>      
+	</div>
+</div>
+</div>
+<form id="nouProducteForm" class="form-horizontal" th:action="@{/productes/afegir}" th:object="${productesForm}" >
+	<input type="hidden" id="varietatProdNou" th:field="*{filtre.varietatProdSel.codivarietat}" />
+</form>
+</body>
+</html>

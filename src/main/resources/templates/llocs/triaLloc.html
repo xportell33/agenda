@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+	<form id="mestreForm" class="form-horizontal h-100" th:action="@{/llocs/cerca}" th:object="${llocsForm}" >
+		<input type="hidden" th:field="*{codiSelected}" />
+		<input type="hidden" th:field="*{tipusSelected}" />
+
+				<nav class="nav nav-pills nav-fill">
+				    <a class="nav-item nav-link tipuslloc active" id="nav-home-tab" data-toggle="tab" href="#nav-tipus" role="tab" aria-controls="nav-home" aria-selected="true">Tipus</a>
+				    <a class="nav-item nav-link ciutatlloc" id="nav-contact-tab" data-toggle="tab" href="#nav-ciutat" role="tab" aria-controls="nav-contact" aria-selected="false">Ciutat</a>
+				    <a class="nav-item nav-link nomlloc" id="nav-profile-tab" data-toggle="tab" href="#nav-nom" role="tab" aria-controls="nav-profile" aria-selected="false">Nom</a>
+				</nav>
+				<div class="tab-content" id="nav-tabContent">
+				  <div class="tab-pane fade show active" id="nav-tipus" role="tabpanel" aria-labelledby="nav-tipus-tab">
+					<div th:insert="llocs/llocsPerTipus"></div>
+				  </div>
+				  <div class="tab-pane fade" id="nav-ciutat" role="tabpanel" aria-labelledby="nav-nom-tab">
+					<div th:insert="llocs/llocsPerCiutat"></div>
+				  </div>
+				  <div class="tab-pane fade" id="nav-nom" role="tabpanel" aria-labelledby="nav-ciutat-tab">...</div>
+				</div>
+
+   	</form>
+</body>
+</html>

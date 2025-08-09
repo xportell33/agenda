@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  layout:decorate="~{layout}"
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+    <div layout:fragment="custom-navbar" >
+    	<input class="form-control form-control-dark w-100" type="text" placeholder="Search" aria-label="Search">
+    </div>
+
+    <div class="main" layout:fragment="content" >
+      <div id="content-frame" class="container-fluid">
+				<form id="iniciForm" class="form-horizontal" th:action="@{/operacions}" th:object="${iniciForm}" th:method="get" >
+					<input type="hidden" th:field="*{idCompteActual}" />
+		
+					<div class="row d-flex justify-content-center align-items-center">
+						<div class="col-lg-5">
+		        	<div class="card card-compara tab-tipusCompte" data-idcompte="0">
+		        		<div class="card-header text-center" th:text="*{taulaComparaMes.titol}" ></div>
+		          	<div class="card-body pt-0">
+		           		<div class="row" style="font-size: 75%;">
+		           			<div class="col-3 pl-2 pr-0" ></div>
+		           			<div class="col-9 p-0 row">
+			           			<div class="col-3 pl-0 pr-2 text-right" th:each="item : *{taulaComparaMes.lstCapcaleres}" 
+			           						th:text="${item.text}" >
+			           			</div>
+		           			</div>
+		           		</div>
+		           		<div th:each="item : *{taulaComparaMes.lstItems}" >
+			           		<div class="row" >
+			           			<div class="col-3 pl-2 pr-0" th:text="${item.descrip}"
+											 			th:style="'background: ' + ${item.color}"></div>
+			           			<div class="col-9 p-0 row">
+				           			<div class="col-3 pl-0 px-2 d-flex justify-content-end" th:each="valor, indVal : ${item.lstValors}" 
+				           						th:style="'background: ' + ${item.color}">
+									 				<div th:text="${#numbers.formatDecimal(valor, 1, 'POINT', 0, 'COMMA')}"></div>
+													<div class="pl-2">
+														<i class="iconDiff fas fa-caret-up" th:style="${(item.descrip == 'Ingressos') ? 'color:white' : 'color:red'}" th:if="${(valor > 0) and (indVal.index == 2)}"></i>
+														<i class="iconDiff fas fa-caret-down" th:style="${(item.descrip == 'Ingressos') ? 'color:red' : 'color:green'}" th:if="${(valor < 0) and (indVal.index == 2)}"></i>
+													</div>
+				           			</div>
+				           			<div class="col-3 p-0 text-center">
+				           				<span class="col-6 badge" th:style="'background: ' + ${item.color}" 
+				           							th:text="${new java.text.DecimalFormat('#,##0''%''; #,##0''%'' ').format(item.total)}">
+				           				</span>
+													<i class="iconDiff fas fa-caret-up" th:style="${(item.descrip == 'Ingressos') ? 'color:white' : 'color:red'}" th:if="${item.total > 0}"></i>
+													<i class="iconDiff fas fa-caret-down" th:style="${(item.descrip == 'Ingressos') ? 'color:red' : 'color:green'}" th:if="${item.total < 0}"></i>				           			
+				           			</div>
+			           			</div>
+			           		</div>
+								    <div th:class="${'collapse-grup' + item.grup + ' collapse-nivell1-' + item.codi}" >
+											<div class="" th:each="item2 : ${item.lstSubItems}" >	
+												<div class="row" style="display: -webkit-box; font-size: 80%;" >	
+					           			<div class="col-3 pl-4 pr-0" th:text="${item2.descrip}"
+													 			th:style="'background: ' + ${item2.color}"></div>
+					           			<div class="col-9 p-0 row">
+						           			<div class="col-3 pl-0 px-2 d-flex justify-content-end" th:each="valor, indVal : ${item2.lstValors}" 
+						           						th:style="'background: ' + ${item2.color}">
+											 				<div th:text="${#numbers.formatDecimal(valor, 1, 'POINT', 0, 'COMMA')}"></div>
+															<div class="pl-2">
+																<i class="iconDiff fas fa-caret-up" th:style="${(item.descrip == 'Ingressos') ? 'color:white' : 'color:red'}" th:if="${(valor > 0) and (indVal.index == 2)}"></i>
+																<i class="iconDiff fas fa-caret-down" th:style="${(item.descrip == 'Ingressos') ? 'color:red' : 'color:green'}" th:if="${(valor < 0) and (indVal.index == 2)}"></i>
+															</div>
+						           			</div>
+						           			<div class="col-3 p-0 text-center">
+						           				<span class="col-6 badge" th:style="'background: ' + ${item2.color}" 
+						           							th:text="${new java.text.DecimalFormat('#,##0''%''; #,##0''%'' ').format(item2.total)}">
+						           				</span>
+															<i class="iconDiff fas fa-caret-up" th:style="${(item.descrip == 'Ingressos') ? 'color:white' : 'color:red'}" th:if="${item2.total > 0}"></i>
+															<i class="iconDiff fas fa-caret-down" th:style="${(item.descrip == 'Ingressos') ? 'color:red' : 'color:green'}" th:if="${item2.total < 0}"></i>
+						           			</div>
+					           			</div>
+				           			</div>
+			           			</div>
+			           		</div>
+			           		<div class="row" style="min-height: 1rem;"></div>
+		           		</div>
+										           		
+		           		<div class="row" >
+		           			<div class="col-3 p-0 text-right" >Total</div>
+		           			<div class="col-9 p-0 row">
+			           			<div class="col-3 pl-0 pr-2 text-right" th:each="valor, indVal : *{taulaComparaMes.totals.lstValors}" >
+			           				<span th:text="${#numbers.formatDecimal(valor, 1, 'POINT', 0, 'COMMA')}" th:if="${indVal.index < 3}"></span>
+			           			</div>
+		           			</div>
+		           		</div>
+		           	</div>
+		         	</div>
+		     		</div>
+						<div class="col-lg-5">
+		        	<div class="card card-compara tab-tipusCompte" data-idcompte="0">
+		        		<div class="card-header text-center" th:text="*{taulaComparaAny.titol}" ></div>
+		          	<div class="card-body pt-0">
+		           		<div class="row" style="font-size: 75%;">
+		           			<div class="col-3 pl-2 pr-0" ></div>
+		           			<div class="col-9 p-0 row">
+			           			<div class="col-3 pl-0 pr-2 text-right" th:each="item : *{taulaComparaMes.lstCapcaleres}" 
+			           						th:text="${item.text}" >
+			           			</div>
+		           			</div>
+		           		</div>
+		           		<div th:each="item : *{taulaComparaAny.lstItems}" >
+			           		<div class="row" >
+			           			<div class="col-3 pl-2 pr-0" th:text="${item.descrip}"
+											 			th:style="'background: ' + ${item.color}"></div>
+			           			<div class="col-9 p-0 row">
+				           			<div class="col-3 pl-0 px-2 d-flex justify-content-end" th:each="valor, indVal : ${item.lstValors}" 
+				           						th:style="'background: ' + ${item.color}">
+									 				<div th:text="${#numbers.formatDecimal(valor, 1, 'POINT', 0, 'COMMA')}"></div>
+													<div class="pl-2">
+														<i class="iconDiff fas fa-caret-up" th:style="${(item.descrip == 'Ingressos') ? 'color:white' : 'color:red'}" th:if="${(valor > 0) and (indVal.index == 2)}"></i>
+														<i class="iconDiff fas fa-caret-down" th:style="${(item.descrip == 'Ingressos') ? 'color:red' : 'color:green'}" th:if="${(valor < 0) and (indVal.index == 2)}"></i>
+													</div>
+				           			</div>
+				           			<div class="col-3 p-0 text-center">
+				           				<span class="col-6 badge" th:style="'background: ' + ${item.color}" 
+				           							th:text="${new java.text.DecimalFormat('#,##0''%''; #,##0''%'' ').format(item.total)}">
+				           				</span>
+													<i class="iconDiff fas fa-caret-up" th:style="${(item.descrip == 'Ingressos') ? 'color:white' : 'color:red'}" th:if="${item.total > 0}"></i>
+													<i class="iconDiff fas fa-caret-down" th:style="${(item.descrip == 'Ingressos') ? 'color:red' : 'color:green'}" th:if="${item.total < 0}"></i>				           			
+				           			</div>
+			           			</div>
+			           		</div>
+								    <div th:class="${'collapse-grup' + item.grup + ' collapse-nivell1-' + item.codi}" >
+											<div class="" th:each="item2 : ${item.lstSubItems}" >	
+												<div class="row" style="display: -webkit-box; font-size: 80%;" >	
+					           			<div class="col-3 pl-4 pr-0" th:text="${item2.descrip}"
+													 			th:style="'background: ' + ${item2.color}"></div>
+					           			<div class="col-9 p-0 row">
+						           			<div class="col-3 pl-0 px-2 d-flex justify-content-end" th:each="valor, indVal : ${item2.lstValors}" 
+						           						th:style="'background: ' + ${item2.color}">
+											 				<div th:text="${#numbers.formatDecimal(valor, 1, 'POINT', 0, 'COMMA')}"></div>
+															<div class="pl-2">
+																<i class="iconDiff fas fa-caret-up" th:style="${(item.descrip == 'Ingressos') ? 'color:white' : 'color:red'}" th:if="${(valor > 0) and (indVal.index == 2)}"></i>
+																<i class="iconDiff fas fa-caret-down" th:style="${(item.descrip == 'Ingressos') ? 'color:red' : 'color:green'}" th:if="${(valor < 0) and (indVal.index == 2)}"></i>
+															</div>
+						           			</div>
+						           			<div class="col-3 p-0 text-center">
+						           				<span class="col-6 badge" th:style="'background: ' + ${item2.color}" 
+						           							th:text="${new java.text.DecimalFormat('#,##0''%''; #,##0''%'' ').format(item2.total)}">
+						           				</span>
+															<i class="iconDiff fas fa-caret-up" th:style="${(item.descrip == 'Ingressos') ? 'color:white' : 'color:red'}" th:if="${item2.total > 0}"></i>
+															<i class="iconDiff fas fa-caret-down" th:style="${(item.descrip == 'Ingressos') ? 'color:red' : 'color:green'}" th:if="${item2.total < 0}"></i>
+						           			</div>
+					           			</div>
+				           			</div>
+			           			</div>
+			           		</div>
+			           		<div class="row" style="min-height: 1rem;"></div>
+		           		</div>
+		           		<div class="row" >
+		           			<div class="col-3 p-0 text-right" >Total</div>
+		           			<div class="col-9 p-0 row">
+			           			<div class="col-3 pl-0 pr-2 text-right" th:each="valor, indVal : *{taulaComparaAny.totals.lstValors}" >
+			           				<span th:text="${#numbers.formatDecimal(valor, 1, 'POINT', 0, 'COMMA')}" th:if="${indVal.index < 3}"></span>
+			           			</div>
+		           			</div>
+		           		</div>		           		
+		           	</div>
+		         	</div>
+		     		</div>
+					</div>
+		    </form>
+	  </div>
+  </div>
+
+    <script src="../static/js/iniciDashboard.js" th:src="@{js/iniciDashboard.js}" layout:fragment="customJavascript"></script>
+
+</body>
+</html>

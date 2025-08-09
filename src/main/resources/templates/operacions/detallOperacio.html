@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+	<form id="operacioForm" class="form-horizontal" th:action="@{/operacions/editar}" th:object="${operacioForm}" >
+		<div class="row row-formulari">
+			<div class="div-formulari col-md-1">
+			</div>
+			<div class="div-formulari col-md-2">
+                <div class="input-group date" id="datetimepicker1" data-target-input="nearest">
+                    <div class="input-group-prepend" data-target="#datetimepicker1" data-toggle="datetimepicker">
+                        <div class="input-group-text input-icon"><i class="fa fa-calendar-alt"></i></div>
+                    </div>
+                    <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker1" data-toggle="datetimepicker"
+                    	   th:field="*{operacio.dia}" />
+	            </div>
+            </div>
+			<div class="div-formulari col-md-6">
+				<div id="llocGroup" class="input-group">
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    </div>
+					<select id="ciutatLloc" class="custom-select col-md-3" th:field="*{ciutatLlocSel}">
+						<option value="0">-- Ciutats --</option>
+						<option th:each="ciutatLloc : *{lstCiutatsLloc}" 
+				    		th:value="${ciutatLloc.codiciutat}"
+							th:utext="${ciutatLloc.ciutat}">
+						</option>
+					</select>
+					<select id="tipusLloc" class="custom-select col-md-3" th:field="*{tipusLlocSel}">
+						<option value="0">-- Tipus --</option>
+						<option th:each="tipusLloc : *{lstTipusLloc}" 
+				    		th:value="${tipusLloc}"
+							th:utext="${tipusLloc}">
+						</option>
+					</select>
+					<select id="codiLloc" class="custom-select js-camp col-md-6" th:field="*{operacio.lloc.codilloc}" >
+						<option value="0">-- Escull el lloc --</option>
+						<option th:each="lloc : ${operacioForm.lstLlocs}" 
+				    		th:value="${lloc.codilloc}" 
+							th:utext="${lloc.nom}">
+						</option>
+					</select>
+				</div>
+			</div>
+			<div class="div-formulari col-md-2">
+				<div class="input-group">
+				  <div class="input-group-prepend">
+                  	<div class="input-group-text input-icon">
+                    	<i class="fas fa-chart-pie"></i>
+                    </div>
+				  </div>
+					<select id="tipus" class="custom-select" 
+							th:style="'background: ' + *{operacio.tipusColor} + '; color: ' + *{operacio.tipusLletra}" 
+							th:field="*{operacio.tipus.tipus}" >
+						<option th:each="tipusObj : *{lstTipus}" 
+				    		th:value="${tipusObj.tipus}"
+							th:utext="${tipusObj.descrip}"
+							th:data-color="${tipusObj.color}" th:data-lletra="${tipusObj.lletra}"
+							th:style="'background: ' + ${tipusObj.color} + '; color: ' + ${tipusObj.lletra}" >
+						</option>
+					</select>
+				</div>			
+			</div>
+			<div class="div-formulari col-md-1">
+		        <button type="button" class="close" style="margin-top: -33px;"
+		        		data-dismiss="modal" aria-label="Close">
+		          <span aria-hidden="true">&times;</span>
+		        </button>
+			</div>
+		</div>
+		<div class="row row-formulari">
+			<div class="div-formulari col-md-3">
+			</div>
+			<div class="div-formulari col-md-2">
+				<div class="input-group">
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i class="icon24 fas fa-money-check-alt"></i></div>
+                    </div>
+					<select id="origen" class="custom-select" th:field="*{operacio.origen.subtipusop}">
+							<option th:each="origen : *{lstOrigens}" 
+					    		th:value="${origen.subtipusop}"
+								th:utext="${origen.descrip}" >
+							</option>
+					</select>					
+				</div>
+			</div>
+			<div class="div-formulari col-md-4">
+				<div id="destiGroup" class="input-group">
+					<div class="input-group-prepend">
+                        <div class="input-group-text input-icon"><i th:class="'icon24 ' + *{tipusDestiSel.icona}"></i></div>
+                    </div>
+					<select id="tipusDestiSel" class="custom-select col-md-6" th:field="*{tipusDestiSel.tipusop}">
+							<option value="0">-- Destí --</option>
+							<option th:each="tipDesti : *{lstTipusDestins}" 
+					    		th:value="${tipDesti.tipusop}"
+								th:utext="${tipDesti.descrip}" >
+							</option>
+					</select>
+					<select id="desti" class="custom-select js-camp col-md-6" th:field="*{operacio.desti.subtipusop}">
+							<option th:each="desti : *{lstDestins}" 
+					    		th:value="${desti.subtipusop}"
+								th:utext="${desti.descrip}" >
+							</option>
+					</select>					
+				</div>
+			</div>
+			<div class="div-formulari col-md-2">
+				<div class="input-group">
+				  <div class="input-group-prepend">
+                  	<div id="iconFactor" class="input-group-text input-icon">
+                    	<i class="icon24 far fa-plus-square" th:if="*{operacio.factor > 0}"></i>
+                    	<i class="icon24 far fa-minus-square" th:if="*{operacio.factor < 0}"></i>
+                    </div>
+				  </div>
+				  <input type="text" id="preuTxt" class="form-control text-right numPad" th:field="*{preuTxt}" placeholder="Import" />
+				  <div class="input-group-append">
+				    <span class="input-group-text">€</span>
+				  </div>
+				</div>			
+			</div>
+		</div>
+	</form>
+</body>
+</html>

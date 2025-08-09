@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+<div class="omple-ompleDiv divPreEspera">
+   	<div class="p-0 w-100" id="divCartaProductes" style="height: 480px; overflow: auto;">
+
+		<form id="cartaForm" class="form-horizontal h-100" th:action="@{/}" th:object="${cartaForm}" >
+
+	               		<div th:each="producte, prodInd : *{lstProductesCarta}" th:with="tipusAct=${producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus},
+	               																		 subtipusAct=${producte.varietatProd.familiaProd.subTipusProd.codisubtipus},
+	               																		 familiaAct=${producte.varietatProd.familiaProd.codifamilia}" 
+	               			 th:data-tipusprod="${tipusAct}" th:data-subtipusprod="${subtipusAct}" th:data-familiaprod="${familiaAct}"
+	               			 class="js-filaProducteCarta" >
+		               		<div class="row row-cartaProductes" th:if="${prodInd.index} == 0">
+			               		<div class="col-4 text-center familiaProd">
+			               			<i th:class="'icon-tabCarta fas fa-plus-circle js-grupFamiliaProd iconTipusProd' + ${producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus} + ' iconSubTipusProd' + ${producte.varietatProd.familiaProd.subTipusProd.codisubtipus}" 
+			               			   th:data-familiaprod="${producte.varietatProd.familiaProd.codifamilia}"></i>
+		               				<span th:text="${producte.varietatProd.familiaProd.descrip}">${familia.descrip}</span>
+		               				<i class="icon-tabCartaSel fas fa-angle-right js-triaFamiliaProd"></i>
+	               				</div>
+			               		<div class="col-4 text-center subTipusProd">
+			               			<i th:class="'icon-tabCarta fas fa-plus-circle js-grupSubTipusProd iconTipusProd' + ${producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus}" 
+			               			   th:data-subtipusprod="${producte.varietatProd.familiaProd.subTipusProd.codisubtipus}"></i>
+		               				<span th:text="${producte.varietatProd.familiaProd.subTipusProd.descrip}">${subtipus.descrip}</span>
+			               		</div>
+			               		<div class="col-4 text-center tipusProd">
+			               			<i class="icon-tabCarta fas fa-plus-circle js-grupTipusProd" 
+			               			   th:data-tipusprod="${producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus}"></i>
+			               			<span class="pl-3" th:text="${producte.varietatProd.familiaProd.subTipusProd.tipusProd.descrip}">${tipus.descrip}</span>
+			               		</div>
+			               		<div th:class="'row w-100 producteCarta d-none tipusProd' + ${producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus} + ' subTipusProd' + ${producte.varietatProd.familiaProd.subTipusProd.codisubtipus} + ' familiaProd' + ${producte.varietatProd.familiaProd.codifamilia}">
+				               		<div class="col-1 justify-content-end d-flex" >
+					               		<i th:class="'icon-tabCarta fas fa-angle-down js-grupProducte iconProducte' + ${producte.codi}" 
+				               			   th:data-codiprod="${producte.codi}"></i>
+			               			</div>
+				               		<div class="col-10 pl-1 pr-0" th:text="${producte.nomComplet}" >Producte</div>
+				               		<div class="col-1 px-0 text-center botonsProducte">
+								          <i class="fas fa-plus-circle btnSelectProducteCarta" style="font-size:24px;"
+								          	 th:data-codi="${producte.codi}"
+								          	 th:data-nomcomplet="${producte.nomComplet}"></i>
+				               		</div>
+			               		</div>
+		               		</div>
+		               		<div class="row row-cartaProductes" th:if="${(prodInd.index > 0) and (familiaAct != cartaForm.lstProductesCarta[prodInd.index - 1].varietatProd.familiaProd.codifamilia)}">
+			               		<div class="col-4 text-center familiaProd">
+			               			<i 	th:class="'icon-tabCarta fas fa-plus-circle js-grupFamiliaProd iconTipusProd' + ${producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus} + ' iconSubTipusProd' + ${producte.varietatProd.familiaProd.subTipusProd.codisubtipus}"
+			               				th:data-familiaprod="${producte.varietatProd.familiaProd.codifamilia}"></i>
+		               				<span th:text="${producte.varietatProd.familiaProd.descrip}">${familia.descrip}</span>
+		               				<i class="icon-tabCartaSel fas fa-angle-right js-triaFamiliaProd"></i>		               				
+	               				</div>
+			               		<div class="col-4 text-center subTipusProd">
+			               			<i  th:class="'icon-tabCarta fas fa-plus-circle js-grupSubTipusProd iconTipusProd' + ${producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus}"
+			               				th:if="${subtipusAct != cartaForm.lstProductesCarta[prodInd.index - 1].varietatProd.familiaProd.subTipusProd.codisubtipus}"
+			               			    th:data-subtipusprod="${producte.varietatProd.familiaProd.subTipusProd.codisubtipus}"></i>
+		               				<span th:text="${producte.varietatProd.familiaProd.subTipusProd.descrip}" th:if="${subtipusAct != cartaForm.lstProductesCarta[prodInd.index - 1].varietatProd.familiaProd.subTipusProd.codisubtipus}">${subtipus.descrip}</span>
+			               		</div>
+			               		<div class="col-4 text-center tipusProd">
+			               			<i 	class="icon-tabCarta fas fa-plus-circle js-grupTipusProd"
+			               				th:if="${tipusAct != cartaForm.lstProductesCarta[prodInd.index - 1].varietatProd.familiaProd.subTipusProd.tipusProd.coditipus}"
+			               			    th:data-tipusprod="${producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus}"></i>
+			               			<span class="pl-3" th:text="${producte.varietatProd.familiaProd.subTipusProd.tipusProd.descrip}" th:if="${tipusAct != cartaForm.lstProductesCarta[prodInd.index - 1].varietatProd.familiaProd.subTipusProd.tipusProd.coditipus}">${tipus.descrip}</span>
+			               		</div>
+		               		</div>
+		               		<div th:if="${(prodInd.index > 0) and (producte.codi != cartaForm.lstProductesCarta[prodInd.index - 1].codi)}"
+		               			 th:class="'row w-100 producteCarta d-none tipusProd' + ${producte.varietatProd.familiaProd.subTipusProd.tipusProd.coditipus} + ' subTipusProd' + ${producte.varietatProd.familiaProd.subTipusProd.codisubtipus} + ' familiaProd' + ${producte.varietatProd.familiaProd.codifamilia}">
+			               		<div class="col-1 justify-content-end d-flex" >
+				               		<i th:class="'icon-tabCarta fas fa-angle-down js-grupProducte iconProducte' + ${producte.codi}" 
+			               			   th:data-codiprod="${producte.codi}"></i>
+		               			</div>
+			               		<div class="col-10 pl-1 pr-0" th:text="${producte.nomComplet}" >Producte</div>
+			               		<div class="col-1 px-0 text-center botonsProducte">
+							          <i class="fas fa-plus-circle btnSelectProducteCarta" style="font-size:24px;"
+							          	 th:data-codi="${producte.codi}"
+							          	 th:data-nomcomplet="${producte.nomComplet}"></i>
+			               		</div>
+		               		</div>
+
+	               		</div>
+	      </form>
+	</div>
+</div>
+</body>
+</html>

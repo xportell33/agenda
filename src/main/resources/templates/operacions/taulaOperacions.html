@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+      <div id="content-frame" class="container-fluid content-frame h-100">
+		<form id="operacionsForm" class="form-horizontal h-100" th:action="@{/operacions/cerca}" th:object="${operacionsForm}" >
+			<input type="hidden" id="accio" th:field="*{accio}" />
+			<input type="hidden" id="idCompteActual" th:field="*{idCompteActual}" />
+<!-- 			
+			<input type="hidden" id="dataIni" th:field="*{filtreOperacions.dataIni}" />
+			<input type="hidden" id="dataIniTxt" th:value="*{#dates.format(filtreOperacions.dataIni, 'dd MMM YYYY')}" />
+			<input type="hidden" id="dataFi" th:field="*{filtreOperacions.dataFi}" />
+			<input type="hidden" id="dataFiTxt" th:value="*{#dates.format(filtreOperacions.dataFi, 'dd MMM YYYY')}" />
+			<input type="hidden" id="cobrat" th:field="*{filtreOperacions.cobrat}" />
+ -->			
+			<input type="hidden" th:field="*{codiOpSelected}" />
+
+			<div class="row h-100">			
+				<div id="divComptesList" class="col-lg-2 px-0 h-100" style="overflow: auto;">	
+					<ul class="nav nav-pills nav-fill mb-1" id="pills-tab" role="tablist">
+					  <li class="nav-item">
+					    <a class="nav-link p-1 active" id="tabComptesAvui" data-toggle="pill" href="#divComptesAvui" role="tab" aria-controls="divComptesAvui" aria-selected="true">Avui</a>
+					  </li>
+					  <li class="nav-item">
+					    <a class="nav-link p-1" id="tabComptesDataFi" data-toggle="pill" href="#divComptesDataFi" role="tab" aria-controls="divComptesDataFi" aria-selected="false">Data Fi</a>
+					  </li>
+					</ul>
+					<div class="tab-content" id="pills-tabContent">
+						<div class="tab-pane fade show active p-0 h-100" id="divComptesAvui" role="tabpanel" aria-labelledby="tabComptesAvui"
+						 	 th:insert="operacions/llistaComptes" >
+		       			</div>
+						<div class="tab-pane fade" id="divComptesDataFi" role="tabpanel" aria-labelledby="tabComptesDataFi"
+							 th:insert="operacions/llistaComptes" >
+						</div>
+					</div>
+				</div>			       			
+				<div id="divTaulaOperacions" class="col-lg-10 p-0 h-100" style="overflow: auto;"
+					 th:with="saldo=${operacionsForm.saldoInicial}">
+				<table class="table taulaOperacions h-100">
+					<thead class="thead-dark">
+						<tr class="d-flex row-fluid align-items-center" >
+							<th class="text-center" style="width: 12%;">Data</th>
+							<th class="text-center" style="width: 13%;">Tipus</th>
+							<th style="width: 15%;">Lloc</th>
+							<th style="width: 40%;">Descrip</th>
+							<th class="text-center d-flex justify-content-between" style="width: 12%;">
+								<span id="btnTop" class="btn-icon btn-icon20" title="Top"><i class="icon20 mx-1 fas fa-angle-double-up"></i></span>
+								<span>Import</span>
+								<span id="btnBottom" class="btn-icon btn-icon20" title="Top"><i class="icon20 mx-1 fas fa-angle-double-down"></i></span>
+							</th>
+							<th class="text-center" style="width: 8%;">Saldo</th>
+						</tr>
+					</thead>
+					<tbody class="bodyTaulaOperacions">
+				<tr class="d-flex row-fluid align-items-center js-filaOperacio" th:each="opList, opInd : *{lstOperacions}" 
+    					th:with="diaActual=${#dates.format(opList.dia, 'dd-MMM-yyyy')},saldo=${saldo + opList.preu}"
+    					th:classappend="${opList.destiDescrip == 'Saldo'}? 'fila-saldo'"
+    					th:data-codiop="${opList.codiop}" >
+					<td class="justify-content-end" style="width: 12%;">
+						<span th:text="${#dates.format(opList.dia, 'EEE dd/MM/yy H:mm')}" th:if="${opInd.index} == 0">x</span>
+						<span th:text="${#dates.format(opList.dia, 'H:mm')}" th:if="${(opInd.index > 0) and (diaActual == #dates.format(operacionsForm.lstOperacions[opInd.index - 1].dia, 'dd-MMM-yyyy'))}">x</span>
+						<span th:text="${#dates.format(opList.dia, 'EEE dd/MM/yy H:mm')}" th:if="${(opInd.index > 0) and (diaActual != #dates.format(operacionsForm.lstOperacions[opInd.index - 1].dia, 'dd-MMM-yyyy'))}">x</span>
+					</td>
+					<td class="justify-content-between" th:style="'width: 13%; background: ' + ${opList.tipusColor} + '; color: ' + ${opList.tipusLletra}" 
+								 th:classappend="${opList.vist == 'N'} ? 'operacioNvist'">
+								<i th:class="'p-1 icon20 ' + ${opList.destiIcona}"
+									th:classappend="${opList.prestecSN == 'S'} ? ${opList.estatPrestec}" ></i>
+								<span th:text="${opList.destiDescrip}"></span>
+								<span></span>
+					</td>
+					<td class="text-left text-truncate" style="width: 15%;" th:classappend="${opList.vist == 'N'} ? 'operacioNvist'" th:text="${opList.llocDescrip}"></td>
+					<td class="d-flex justify-content-between" th:classappend="${opList.vist == 'N'} ? 'operacioNvist'" style="width: 40%;">
+						<span class="col text-truncate js-replaceBotons" th:text="${opList.descrip}"></span>
+							<div class="btnsOperacio d-none" th:data-codiop="${opList.codiop}">
+								<span class="btn-icon btn-icon16 js-btnEditarOperacio" title="Editar"><i class="icon16 mx-1 far fa-edit"></i></span>
+								<span class="btn-icon btn-icon16 js-btnCopiarOperacio" title="Copiar"><i class="icon16 mx-1 far fa-clone"></i></span>
+								<span class="btn-icon btn-icon16 js-btnCopiarTotOperacio" title="Copiar Tot"><i class="icon16 mx-1 fas fa-clone"></i></span>
+								<span class="btn-icon btn-icon16 js-btnEliminarOperacio" title="Eliminar"><i class="icon16 mx-1 far fa-trash-alt"></i></span>
+								<span class="btn-icon btn-icon20 js-btnVistOperacio" title="Vist" th:if="${opList.vist == 'N'}" >
+									<i class="icon20 text-success ml-1 fas fa-check-circle"></i>
+								</span>
+								<span class="btn-icon btn-icon20 js-btnVistOperacio" title="Vist" th:if="${opList.vist == 'S'}" >
+									<i class="icon20 text-danger ml-1 fas fa-times-circle"></i>
+								</span>
+								<span class="btn-icon btn-icon20 js-btnCobrarOperacio" title="Cobrat" th:if="${opList.cobrat == 'N'}" >
+									<i class="icon20 text-success ml-1 fas fa-check-circle"></i>
+								</span>
+								<span class="btn-icon btn-icon20 js-btnCobrarOperacio" title="Cobrat" th:if="${opList.cobrat == 'S'}" >
+									<i class="icon20 text-danger ml-1 fas fa-times-circle"></i>
+								</span>
+							</div>
+						<div class="col text-truncate divDetallsOp px-0 d-flex justify-content-end align-items-center">
+		           			<span th:if="${#lists.size(opList.personesOp) > 5}"
+		           				  class="inicialsPersona3 text-truncate badge-color0" 
+		           				  th:text="${#lists.size(opList.personesOp) + ' persones'}" >XP</span>
+		           			<span th:each="personaOp, perInd : ${opList.personesOp}" th:if="${#lists.size(opList.personesOp) < 6}"
+		           				  th:class="'inicialsPersona3 text-truncate badge-color' + ${perInd.index}" 
+		           				  th:text="${personaOp.persona.nick}" 
+		           				  th:title="${personaOp.persona.nomCognom}" >XP</span>
+		           			<span th:each="detallOp, detInd : ${opList.detallsOp}"
+		           				  th:class="'badge-detall tipus' + ${detallOp.tipusdetall}" 
+		           				  th:text="${#strings.substring(detallOp.texte,0,1)}"
+		           				  th:title="${detallOp.texte}" ></span>
+		           			<span th:if="${(opList.productesOp != null) and (#lists.size(opList.productesOp) > 0)}" ><i class="mx-1 fas fa-align-justify"></i></span>
+       				  	</div>
+					</td>
+					<td class="justify-content-end" th:classappend="${opList.preuMostrar > 0} ? 'ingres' + ${opList.cobrat} : 'despesa' + ${opList.cobrat}" style="width: 12%;">
+						<span class="mr-1" th:text="${#numbers.formatDecimal(opList.preuMostrar, 1, 'POINT', 2, 'COMMA')}"></span>
+						<img class="taulaOperacions-img" th:src="@{'/img/' + ${opList.origen.icona}}" src="img/logo.png" th:if="${(opList.origen.icona != '') and (opList.origen.icona != null)}" >
+					</td>
+					<td class="justify-content-between" th:classappend="${opList.cobrat == 'N'} ? 'operacioNvist'" style="width: 8%;">
+						<span class="mr-1 small" th:if="${(opList.factor == 1 or opList.factor == -1)}"></span>
+						<span class="mr-1 small" th:if="${(opList.factor != 1 and opList.factor != -1)}"
+												 th:text="'(' + ${#numbers.formatDecimal(opList.preuMostrar / opList.factor, 1, 'POINT', 2, 'COMMA')} + '€)'"></span>
+						<span class="pr-2 py-1" th:text="${#numbers.formatDecimal(opList.saldo, 1, 'POINT', 2, 'COMMA')}"></span>
+					</td>
+				</tr>
+					</tbody>
+				</table>
+<!-- 				
+				<div class="row fila-capcalera align-items-center">
+					<div class="col-3">
+						<div class="row">
+							<div class="col-6 text-center">Data</div>
+							<div class="col-6 text-center">Tipus</div>
+						</div>
+					</div>
+					<div class="col-2">Lloc</div>
+					<div class="col-5">Descrip</div>
+					<div class="col-1"></div>
+					<div class="col-1 text-center">Saldo</div>
+				</div>
+				<div class="bodyTaulaOperacions">				
+				<div class="row fila-op align-items-center js-filaOperacio" th:each="opList, opInd : *{lstOperacions}" 
+    					th:with="diaActual=${#dates.format(opList.dia, 'dd-MMM-yyyy')},saldo=${saldo + opList.preu}"
+    					th:classappend="${opList.destiDescrip == 'Saldo'}? 'fila-saldo' : (${opInd.odd}? 'fila-parell' : 'fila-imparell')"
+    					th:data-codiop="${opList.codiop}" >
+					<div class="col-3">
+						<div class="row">
+							<div class="col-6 text-right py-1" th:text="${#dates.format(opList.dia, 'EEE dd/MM/yy HH:mm')}" th:if="${opInd.index} == 0">x</div>
+							<div class="col-6 text-right py-1" th:text="${#dates.format(opList.dia, 'H:mm')}" th:if="${(opInd.index > 0) and (diaActual == #dates.format(operacionsForm.lstOperacions[opInd.index - 1].dia, 'dd-MMM-yyyy'))}">x</div>
+							<div class="col-6 text-right py-1" th:text="${#dates.format(opList.dia, 'EEE dd/MM/yy H:mm')}" th:if="${(opInd.index > 0) and (diaActual != #dates.format(operacionsForm.lstOperacions[opInd.index - 1].dia, 'dd-MMM-yyyy'))}">x</div>
+							<div class="col-6 d-flex justify-content-between py-1" th:style="'background: ' + ${opList.tipusColor} + '; color: ' + ${opList.tipusLletra}" 
+								 th:classappend="${opList.vist == 'N'} ? 'operacioNvist'">
+								<i th:class="'icon20 ' + ${opList.destiIcona}"></i>
+								<span th:text="${opList.destiDescrip}"></span>
+								<span></span>
+							</div>
+						</div>
+					</div>
+					<div class="col-2 text-left text-truncate py-1" th:classappend="${opList.vist == 'N'} ? 'operacioNvist'" ><span th:text="${opList.llocDescrip}"></span></div>
+					<div class="col-5 py-1 d-flex justify-content-between" th:classappend="${opList.vist == 'N'} ? 'operacioNvist'">
+						<span class="text-truncate" th:text="${opList.descrip}"></span>
+						<div class="col divDetallsOp px-0 d-flex justify-content-end align-items-center">
+		           			<span th:if="${#lists.size(opList.personesOp) > 5}"
+		           				  th:class="'inicialsPersona3 text-truncate badge-color0'}" 
+		           				  th:text="${#lists.size(opList.productesOp) + 'persones'}" >XP</span>
+		           			<span th:each="personaOp, perInd : ${opList.personesOp}" th:if="${#lists.size(opList.personesOp) < 6}"
+		           				  th:class="'inicialsPersona3 text-truncate badge-color' + ${perInd.index}" 
+		           				  th:text="${personaOp.persona.nick}" >XP</span>
+		           			<span th:each="detallOp, detInd : ${opList.detallsOp}"
+		           				  th:class="'badge-detall tipus' + ${detallOp.tipusdetall}" ></span>
+		           			<span th:if="${(opList.productesOp != null) and (#lists.size(opList.productesOp) > 0)}" ><i class="mx-1 fas fa-align-justify"></i></span>
+       				  	</div>
+							<div class="btnsOperacio d-none" th:data-codiop="${opList.codiop}">
+								<span class="btn-icon btn-icon16 js-btnEditarOperacio" title="Editar"><i class="icon16 mx-1 far fa-edit"></i></span>
+								<span class="btn-icon btn-icon16 js-btnCopiarOperacio" title="Copiar"><i class="icon16 mx-1 far fa-clone"></i></span>
+								<span class="btn-icon btn-icon16 js-btnCopiarTotOperacio" title="Copiar Tot"><i class="icon16 mx-1 fas fa-clone"></i></span>
+								<span class="btn-icon btn-icon16 js-btnEliminarOperacio" title="Eliminar"><i class="icon16 mx-1 far fa-trash-alt"></i></span>
+							</div>
+					</div>
+					<div class="col-1 text-right p-0" th:classappend="${opList.preuMostrar > 0} ? 'ingres' + ${opList.cobrat} : 'despesa' + ${opList.cobrat}">
+						<span class="mr-1" th:text="${#numbers.formatDecimal(opList.preuMostrar, 1, 'POINT', 2, 'COMMA')}"></span>
+						<img class="taulaOperacions-img" th:src="@{'/img/' + ${opList.origen.icona}}" src="img/logo.png" th:if="${(opList.origen.icona != '') and (opList.origen.icona != null)}" >
+					</div>
+					<div class="col-1 text-right p-0" th:classappend="${opList.cobrat == 'N'} ? 'operacioNvist'">
+						<span class="btn-icon btn-icon20 js-btnCobrarOperacio float-left d-none" title="Cobrat" th:if="${opList.cobrat == 'N'}" >
+							<i class="icon20 text-success mx-1 fas fa-check-circle"></i>
+						</span>
+						<span class="btn-icon btn-icon20 js-btnCobrarOperacio float-left d-none" title="Cobrat" th:if="${opList.cobrat == 'S'}" >
+							<i class="icon20 text-danger mx-1 fas fa-times-circle"></i>
+						</span>
+						<span class="pr-3" th:text="${#numbers.formatDecimal(opList.saldo, 1, 'POINT', 2, 'COMMA')}"></span>
+					</div>
+				</div>
+				</div>
+ -->
+			</div>
+			</div>
+    	</form>
+	  </div>
+</body>
+</html>

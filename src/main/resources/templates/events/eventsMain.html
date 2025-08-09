@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  layout:decorate="~{layout}"
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+    <div layout:fragment="custom-navbar" >
+		<div class="alert alert-success w-100 alert-filtreOperacions d-flex justify-content-between align-items-center py-0">
+			<div class="col-10" >
+				<div th:replace="operacions/filtreOperacions"></div>
+			</div>
+			<button type="button" id="btnAfegirEvent" class="btn boto d-flex justify-content-between align-items-center"
+					data-toggle="modal" data-target="#modalEditarEvent" >
+		    	<i class="icon24 fas fa-plus-circle" ></i>
+		    	<span class="">Nou Event</span>
+	    	</button>				
+		</div>
+	</div>
+	<div class="main h-100" layout:fragment="content" >
+	    <div id="content-frame" class="container-fluid content-frame h-100" th:replace="events/taulaEvents"></div>
+		<div id="modalEditarEvent" class="modal"></div>
+		<div id="modalEditarOperacio" class="modal"></div>
+		<form id="operacionsForm" th:action="@{/operacions/cerca}" th:object="${eventsForm}" >
+			<input type="hidden" id="accioOperacions" th:field="*{accio}" />
+			<input type="hidden" id="codiEventOperacions" th:field="*{codiEventSelected}" />
+			<input type="hidden" th:field="*{codiOpSelected}" />
+		</form>
+	</div>	
+
+	<script src="https://apis.google.com/js/platform.js" async defer></script>
+    <script src="../static/js/events.js" data-th-src="@{js/events.js}" layout:fragment="customJavascript"></script>
+
+</body>
+</html>

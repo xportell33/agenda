@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+<div >
+		<div class="w-100" id="divDadesItems">
+			<form id="mostrarProductesForm" class="w-100" th:action="@{/compres/editar}" th:object="${compresForm}" >
+				<input type="hidden" id="codiitemcompra" th:field="*{itemCompra.codiitemcompra}" />
+				<input type="hidden" id="codivarietatItem" th:field="*{itemCompra.varietat.codivarietat}" />
+
+        <div th:each="itemTipus : *{lstItemsTipus}" >
+        	<div class="alert px-2 py-1 m-0 tipusProd" >
+          	<span class="pl-3" th:text="${itemTipus.text}">${tipus.descrip}</span>
+	          <div class="alert px-2 py-0 m-0 subTipusProd" th:each="itemSubTipus : ${itemTipus.lstItems}" >
+	          	<span class="pl-3" th:text="${itemSubTipus.text}">${subTipus.descrip}</span>
+		          <div class="alert p-0 m-0 familiaProd" >
+            		<div class="row" th:each="itemFamilia : ${itemSubTipus.lstItems}" >			              		
+             			<div class="col-2 py-1 text-right" th:text="${itemFamilia.text}">${familia.descrip}</div>
+              		<div class="col-10 p-0 varietatProd">
+	               		<div class="" th:each="itemVarietat : ${itemFamilia.lstItems}" >
+		               		<div class="row row-producteOp itemCompra" th:each="item, indItem : ${compresForm.lstItemsCompra.?[varietat.codivarietat == __${itemVarietat.valor}__]}" 
+		               					th:data-codiitem="${item.codiitemcompra}" >
+		               			<div class="col-1 p-1 text-center">
+													<span class="btn-icon js-botonsItems btn-icon16 btnEliminarItem p-0 float-right d-none" title="Eliminar">
+														<i class="icon16 mx-1 far fa-trash-alt"></i>
+													</span>
+			               			<span class="p-0" th:text="${#numbers.formatInteger((item.quantitat), 1)}" th:if="${T(Math).floor(item.quantitat) == item.quantitat}"></span>
+			               			<span class="p-0" th:text="${#numbers.formatDecimal((item.quantitat), 1, 'POINT', 3, 'COMMA')}" th:if="${T(Math).floor(item.quantitat) != item.quantitat}"></span>
+		               			</div>
+		               			<div class="p-1 text-truncate" th:classappend="${item.codiprod == null} ? col-3 : col-5" 
+		               					 th:text="${item.nomComplet}" data-toggle="tooltip" >nomComplet
+		               			</div>
+		               			<div class="p-0" th:classappend="${item.codiprod == null} ? col-8 : col-6" >
+													<div class="card card-itemCompra" >
+												    <div class="card-header d-flex align-items-center p-0" th:classappend="${item.millorProdOp == null} ? header-old : header-ok"
+												    	 data-toggle="collapse" th:data-target="${'#collapseItem' + item.codiitemcompra}" aria-expanded="false" aria-controls="collapseOne"
+												    	 th:data-codiprod="${item.codiitemcompra}" >
+					               			<div class="col-3 py-1 pl-2 text-truncate" th:text="${item.productes[0].nomComplet}" th:if="${(item.millorProdOp == null) and (item.codiprod == null)}" 
+					               			 		 data-toggle="tooltip" ></div>
+						               		<div class="row px-2 d-flex justify-content-between align-items-center" th:classappend="${item.codiprod == null} ? col-9 : col-12" th:if="${item.millorProdOp == null}" >
+										         		<div class="col-2 text-center py-1 px-0" th:text="${#numbers.formatDecimal(item.productes[0].producte.productesOp[0].preu, 1, 'POINT', 2, 'COMMA') + ' €'}" >preu</div>
+										         		<div class="col-1 text-center text10 p-0" >-</div>
+						               			<div class="col-6 p-0 pl-2 text-truncate" th:text="${item.productes[0].producte.productesOp[0].operacio.lloc.nom}"
+						               					 data-toggle="tooltip" ></div>
+																<div class="col-3 text-right pl-0 pr-2" th:text="${#dates.format(item.productes[0].producte.productesOp[0].operacio.dia, 'EEE dd/MM/yy')}" >dia</div>
+													    </div>
+
+					               			<div class="col-3 py-1 pl-2 text-truncate" th:if="${(item.millorProdOp != null) and (item.codiprod == null)}"
+					               					 th:text="${item.productes.?[producte.codi == __${item.millorProdOp.producte.codi}__][0].nomComplet}" data-toggle="tooltip" ></div>
+						               		<div class="row px-2 d-flex justify-content-between align-items-center" th:classappend="${item.codiprod == null} ? col-9 : col-12" th:unless="${item.millorProdOp == null}" >
+										         		<div class="col-2 text-center py-1 px-0" th:text="${#numbers.formatDecimal(item.millorProdOp.preu, 1, 'POINT', 2, 'COMMA') + ' €'}" >preu</div>
+										         		<div class="col-1 text-center text10 p-0" th:text="${#numbers.formatDecimal(item.millorpreuunitat , 1, 'POINT', 2, 'COMMA') + ' €/' + item.productes[0].producte.varietatProd.unitat}" >preu</div>
+						               			<div class="col-6 text-truncate p-0 pl-2" th:text="${item.millorProdOp.operacio.lloc.nom}"
+						               					 data-toggle="tooltip" ></div>
+																<div class="col-3 text-right pl-0 pr-2" th:text="${#dates.format(item.millorProdOp.operacio.dia, 'EEE dd/MM/yy')}" >dia</div>
+													    </div>
+												    </div>
+												    <div th:id="${'collapseItem' + item.codiitemcompra}" class="collapse collapse-lloc" 
+												    	 aria-labelledby="headingOne" data-parent="#accordion">
+												    	<div class="card-body p-0">
+																<div th:id="${'accordionItem' + item.codiitemcompra}">
+																	<div class="card" th:each="itemProd : ${item.productes}" >
+																    <div class="card-header card-header-prodCompra align-items-center py-1 px-3 d-none" th:if="${#lists.size(item.productes) == 1}"
+																    	 data-toggle="collapse" th:data-target="${'#collapseProd' + itemProd.codiproductecompra}" aria-expanded="true" aria-controls="collapseOne"
+																    	 th:data-codiprod="${itemProd.codiproductecompra}" >
+																    </div>
+
+																    <div class="card-header card-header-prodCompra d-flex align-items-center py-1 px-3" th:if="${#lists.size(item.productes) > 1}"
+																    	 data-toggle="collapse" th:data-target="${'#collapseProd' + itemProd.codiproductecompra}" aria-expanded="false" aria-controls="collapseOne"
+																    	 th:data-codiprod="${itemProd.codiproductecompra}" >
+									               			<div class="col-3 p-0 text-left" th:text="${itemProd.nomComplet}" th:if="${#lists.size(item.productes) != 1}" ></div>
+													         		<div class="col-1 text-center p-0" th:unless="${itemProd.millorProdOp.preu == 0}" th:if="${#lists.size(itemProd.producte.productesOp) > 0}"
+														         			 th:text="${#numbers.formatDecimal(itemProd.millorProdOp.preu, 1, 'POINT', 2, 'COMMA') + ' €'}" >preu</div>
+													         		<div class="col-1 text-center text10 p-0" th:unless="${itemProd.millorProdOp.preu == 0 or itemProd.millorpreuunitat > 99999}" th:if="${#lists.size(itemProd.producte.productesOp) > 0}"
+														         			 th:text="${#numbers.formatDecimal(itemProd.millorpreuunitat, 1, 'POINT', 2, 'COMMA') + ' €'}" >preu</div>
+													         		<div class="col-1 text-center text10 p-0" th:if="${(itemProd.millorProdOp.preu == 0 or itemProd.millorpreuunitat > 99999) and #lists.size(itemProd.producte.productesOp) > 0 }" >-</div>
+
+
+									               			<div class="col-4 p-0 text-left" th:text="${itemProd.millorProdOp.operacio.lloc.nom}" th:if="${#lists.size(itemProd.producte.productesOp) > 0}" ></div>
+																			<div class="col-2 text-right pl-0 pr-2" th:text="${#dates.format(itemProd.millorProdOp.operacio.dia, 'EEE dd/MM/yy')}" th:if="${#lists.size(itemProd.producte.productesOp) > 0}">dia</div>
+																    </div>
+
+
+
+																    <div th:id="${'collapseProd' + itemProd.codiproductecompra}" class="collapse collapse-lloc"  th:classappend="${#lists.size(item.productes) == 1} ? show "
+																    	 aria-labelledby="headingOne" data-parent="#accordion">
+																    	<div class="card-body p-0">
+																				<div th:id="${'accordionProd' + itemProd.codiproductecompra}">
+																					<div class="card" th:each="llocProd, indProd : ${itemProd.lstLlocs}" >
+																				    <div class="card-header card-header-lloc d-flex align-items-center py-1" 
+																				    	 data-toggle="collapse" th:data-target="${'#collapse' + itemProd.codiproductecompra + llocProd.codilloc}" aria-expanded="false" aria-controls="collapseOne"
+																				    	 th:data-prodlloc="${llocProd.codilloc}" 
+																				    	 th:each='dadesOp, indOp : ${itemProd.producte.productesOp.?[operacio.lloc.codilloc == __${llocProd.codilloc}__]}' 
+																				    	 th:if="${indOp.index == 0}" >
+																	         		<div class="col-2" ></div>
+													               			<div class="col-5 p-0 text-left" th:text="${llocProd.nom}" ></div>
+																							<div class="col-3 text-right pl-0 pr-2" th:text="${#dates.format(dadesOp.operacio.dia, 'EEE dd/MM/yy')}">dia</div>
+																	         		<div class="col-2 text-right p-0" th:unless="${dadesOp.preu == 0}"
+																		         			 th:text="${#numbers.formatDecimal(dadesOp.preu, 1, 'POINT', 2, 'COMMA') + ' €'}" >preu</div>
+																		        </div>
+																				    <div th:id="${'collapse' + itemProd.codiproductecompra + llocProd.codilloc}" class="collapse collapse-lloc" 
+																				    	 aria-labelledby="headingOne" data-parent="#accordion">
+																				    	<div class="card-body py-0">
+																								<div th:id="${'accordionOperacions' +itemProd.codiproductecompra + llocProd.codilloc}">							
+																							  	<div class="col-12 row-producte d-flex align-items-center p-0" 
+																							   			 th:each='dadesOp, indOp : ${itemProd.producte.productesOp.?[operacio.lloc.codilloc == __${llocProd.codilloc}__]}' 
+																							   			 th:if="${indOp.index > 0}" >																	
+																				         		<div class="col-7" ></div>
+																										<div class="col-3 text-center pl-0 pr-2" th:text="${#dates.format(dadesOp.operacio.dia, 'EEE dd/MM/yy')}">dia</div>
+																				         		<div class="col-2 text-center p-0" th:unless="${dadesOp.preu == 0}"
+																					         			 th:text="${#numbers.formatDecimal(dadesOp.preu, 1, 'POINT', 2, 'COMMA') + ' €'}" >preu</div>
+																				    			</div>
+																			    			</div>				
+																			    		</div>				
+																			    	</div>				
+																			    </div>
+																		    </div>
+																    	</div>
+																    </div>
+																	</div>
+																</div>
+						               		</div>
+					               		</div>
+				               		</div>
+			               		</div>
+		               		</div>
+	               		</div>
+	              	</div>
+	             	</div>
+            	</div>
+           	</div>
+         	</div>
+      	</div>
+			</form>
+    </div>
+    </div>
+</body>
+</html>

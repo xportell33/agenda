@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+<div>
+	<form id="triaForm" class="form-horizontal h-100" th:action="@{/productes/cercar}" th:object="${productesForm}" >
+				<input type="hidden" id="tipusProdAct" th:field="*{filtre.tipusProdSel.coditipus}" />
+				<input type="hidden" id="tipusProdDesc" th:field="*{filtre.tipusProdSel.descrip}" />
+				<input type="hidden" id="subTipusProdAct" th:field="*{filtre.subTipusProdSel.codisubtipus}" />
+				<input type="hidden" id="subTipusProdDesc" th:field="*{filtre.subTipusProdSel.descrip}" />
+				<input type="hidden" id="familiaProdAct" th:field="*{filtre.familiaProdSel.codifamilia}" />
+				<input type="hidden" id="familiaProdDesc" th:field="*{filtre.familiaProdSel.descrip}" />
+				<input type="hidden" id="varietatProdAct" th:field="*{filtre.varietatProdSel.codivarietat}" />
+				<input type="hidden" id="envasAct" th:field="*{filtre.envasSel}" />
+				<input type="hidden" id="midaAct" th:field="*{filtre.midaSel}" />
+				<input type="hidden" id="marcaAct" th:field="*{filtre.marcaSel}" />
+				<input type="hidden" id="modelAct" th:field="*{filtre.modelSel}" />
+				<input type="hidden" id="codiSelected" th:field="*{codiSelected}" />
+				<input type="hidden" id="mostrarBotoEditar" th:field="*{mostrarBotoEditar}" />
+				<input type="hidden" id="mostrarBotoCopiar" th:field="*{mostrarBotoCopiar}" />
+				<input type="hidden" id="mostrarBotoCopiarTot" th:field="*{mostrarBotoCopiarTot}" />
+				<input type="hidden" id="mostrarBotoAfegir" th:field="*{mostrarBotoAfegir}" />
+				<input type="hidden" id="accioTria" th:field="*{accio}" />
+				<input type="hidden" id="origen" th:field="*{origen}" />
+
+      	<div id="divTriaEstad" class="p-0 h-100">
+				<div class="alert alert-success py-0 mx-3 alert-filtreOperacions d-flex">
+					<div id="divFiltre" class="col-12 p-0" >
+						<div class="row alert alert-success py-0 alert-filtreOperacions d-flex align-items-center">
+							<span class="pt-1 pr-1 text-center" style="display: grid;" >
+								<i class="icon30 fas fa-filter"></i>
+								Filtres
+							</span>
+							<div class="filtre-boto filtre-dies filtre-boto-selected" >
+								<span class="pt-1 text-center" style="display: grid;"><i class="filtre-icon icon24 fas fa-calendar"></i>Dies</span>
+								<input id="entraDiesEstadistiques" class="custom-select js-campProd" th:value="*{filtre.diesEstadistiques}">
+							</div>
+							<span id="btnSencerMacro" class="filtre-boto js-boto d-flex align-items-center" 
+								  data-filtre="filtreMacros" >
+								<span id="btnMacro" class="pt-1 text-center" style="display: grid;"><i class="filtre-icon icon24 fas fa-minus"></i>Macro</span>
+							</span>
+						</div>      						
+					</div>      	
+				</div>      	
+       			<div id="divFiltresProductes" class="row row-producteOp" >
+               		<div class="col-3 pl-0 pr-1" style="overflow: auto;" >
+               			<div class="row"><div class="col-9 head-lstProdOp justify-content-center">Marca</div><div class="col-3 head-lstProdOp">€/l.</div></div>
+               			<div class="llista">
+	               			<div class="col-12 eti-triaMarca row"
+             				  th:each="marca : *{lstEstadMarca}" >
+		               			<span class="col-9 eti-marca text-left"
+		               				  th:text="${marca.marca}" >
+		               			</span>
+		               			<div class="col-3 preu-marca" >
+			               			<span class="col-9 text-right"
+			               				  th:text="${#numbers.formatDecimal(marca.preuMig, 1, 'POINT', 2, 'COMMA')}" >
+			               			</span>		               			
+		               			</div>
+	               			</div>
+               			</div>
+	           		</div>
+               		<div class="col-3 pl-0 pr-1" >
+               			<span class="row head-lstProdOp justify-content-center">Model</span>
+               			<div class="row">
+	               			<span class="col-12 eti-model text-center"
+	               				  th:each="model : *{filtre.lstModels}"
+	       			   			  th:classappend="${productesForm.filtre.modelSel == model} ? 'eti-activa'"
+	               				  th:text="${model}" >
+	               			</span>
+               			</div>
+	           		</div>
+               		<div class="col-3 pl-0 pr-1" >
+               			<span class="row head-lstProdOp justify-content-center">Envàs</span>
+               			<div class="row">
+	               			<span class="col-12 eti-envas text-center"
+	               				  th:each="envas : *{filtre.lstEnvasos}"
+	       			   			  th:classappend="${productesForm.filtre.envasSel == envas} ? 'eti-activa'"
+	               				  th:text="${envas}" >
+	               			</span>
+               			</div>
+	           		</div>
+               		<div class="col-3 px-0" style="overflow: auto;" >
+               			<span class="row head-lstProdOp justify-content-center" th:if="*{filtre.varietatProdSel.unitat} == null">Mida</span>
+               			<span class="row head-lstProdOp justify-content-center" th:if="*{filtre.varietatProdSel.unitat} != null"
+               				  th:text="'Mida (' + *{filtre.varietatProdSel.unitat} + ')' ">Mida</span>
+               			<div class="row">
+	               			<span class="col-12 eti-mida text-center"
+	               				  th:each="mida : *{filtre.lstMides}"
+	       			   			  th:classappend="${productesForm.filtre.midaSel == mida} ? 'eti-activa'"
+	               				  th:text="${mida}" >
+	               			</span>
+               			</div>
+	           		</div>
+		   		</div>
+	           			
+		</div>
+	</form>
+</div> 		
+</body>
+</html>

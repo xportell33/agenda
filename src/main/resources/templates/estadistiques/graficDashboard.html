@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+	<div id="graficDiv" class="col px-0" >
+		<form id="graficsForm" class="form-horizontal h-100" th:action="@{/estadistiques}" th:object="${graficsForm}" >
+			<input type="hidden" th:field="*{macroOpSelected}" />
+			<input type="hidden" th:field="*{tipusOpSelected}" />
+			<input type="hidden" th:field="*{jsonItems}" />
+			
+			<div id="dashboard_div" class="row m-0 w-100 h-100">
+				<div id="divMacroTots" class="col-12" ></div>
+				<div id="divMacros" class="row col-12 d-flex justify-content-center" >
+					<div th:id="'divMacro'+ ${item.macrotipusop}" class="col-6 grafMacro" th:each="item : *{lstMacros}" ></div>
+				</div>
+				<div id="divTipus" class="row col-12 d-flex justify-content-center" th:classappend="*{lstTipus == null} ? d-none" >
+					<div th:id="'divTipus'+ ${item.tipusop}" class="col-4 grafTipus" th:each="item : *{lstTipus}"
+							 th:data-tipusop="${item.tipusop}" ></div>
+				</div>
+				<div id="divSubTipus" class="row col-12 d-flex justify-content-center" th:classappend="*{lstSubTipus == null} ? d-none" >
+					<div th:id="'divSubTipus'+ ${item.subtipusop}" class="col-4 grafSubTipus" th:each="item : *{lstSubTipus}"
+							 th:data-subtipusop="${item.subtipusop}" ></div>
+				</div>
+			</div>
+		</form>
+	</div>
+</body>
+</html>

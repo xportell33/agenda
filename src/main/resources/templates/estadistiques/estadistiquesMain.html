@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  layout:decorate="~{layout}"
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+    <div layout:fragment="custom-navbar" >
+        <div th:replace="estadistiques/filtresX"></div>
+    </div>
+    
+	<div class="main h-100" layout:fragment="content" >
+    	<div id="content-frame" class="container-fluid content-frame row px-1 h-100">
+			<div class=" col-1 p-0 d-flex align-items-start justify-content-right">
+		        <div th:replace="estadistiques/filtresY"></div>
+	      	</div>
+	      	<div id="centralDiv" class="col-11 px-0 h-100" style="overflow: auto;">
+		      	<div th:replace="estadistiques/graficDashboard"></div>
+		      	<div th:replace="estadistiques/cuadreEstadistiques"></div>
+		      	<div th:replace="estadistiques/comparaEstadistiques"></div>
+		      	<div th:replace="fragments/espera2"></div>
+			</div>
+		</div>
+		<div id="modalEditarOperacio" class="modal">	  
+		</div>
+	</div>	
+
+    <script src="../static/js/estadistiques.js" data-th-src="@{js/estadistiques.js}" layout:fragment="customJavascript"></script>
+
+</body>
+</html>

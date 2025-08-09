@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+    <div id="divFiltresX" class="col-12 p-0" >
+		<form id="filtreForm" class="w-100 d-flex" th:action="@{/estadistiques}" th:object="${estadisticaForm}" >
+			<div class="alert alert-success py-0 mx-3 alert-filtreOperacions d-flex">
+				<span class="filtre-boto ml-0 js-botoVista d-flex align-items-center" data-vista="Grafic">
+					<span id="btnGrafic" class="pt-2 text-center" style="display: grid;"><i class="filtre-icon icon30 far fa-chart-bar"></i>Gràfic</span>
+				</span>					
+				<span class="filtre-boto js-botoVista d-flex align-items-center filtre-boto-selected" data-vista="Cuadre" >
+					<span id="btnTaula" class="pt-2 text-center" style="display: grid;"><i class="filtre-icon icon30 fas fa-table"></i>Taula</span>
+				</span>					
+				<span class="filtre-boto js-botoVista d-flex align-items-center" data-vista="Compara" >
+					<span id="btnCompara" class="pt-2 text-center" style="display: grid;"><i class="filtre-icon icon30 fas fa-balance-scale"></i>Compara</span>
+				</span>		
+			</div>
+			<div id="divBotonsX" class="row">
+				<div class="alert alert-success py-0 mx-3 alert-filtreOperacions d-flex">
+				    <div class="col-12 p-0" >
+						<div class="row alert alert-success py-0 alert-filtreOperacions align-items-center">
+							<span class="pr-1 text-center" style="display: grid;font-size: 42px; font-weight: 700;" >X</span>
+							<span id="btnAnyXMes" class="filtre-boto js-botoXCuadre align-items-center" >
+								<span id="btnAnyX" class="pt-2 text-center" style="display: grid;"><i class="filtre-icon icon30 far fa-calendar"></i>Any</span>
+							</span>
+							<span id="btnSencerMes" class="filtre-boto js-botoXCuadre align-items-center filtre-boto-selected" >
+								<span id="btnMes" class="pt-2 text-center" style="display: grid;"><i class="filtre-icon icon30 far fa-calendar-alt"></i>Mes</span>
+								<select id="anyFiltreMes" class="custom-select mr-3" th:field="*{anyEscollit}">
+									<option th:each="item : *{lstAnys}" 
+							    		th:value="${item}"
+										th:utext="${item}">
+									</option>
+								</select>				
+							</span>	
+							<span id="btnComparaMes1" class="filtre-boto js-botoXCompara align-items-center filtre-boto-selected d-none" >
+								<span id="btnMes" class="pt-2 text-center" style="display: grid;"><i class="filtre-icon icon30 far fa-calendar-alt"></i>Mes 1</span>
+								<select id="comparaMes1" class="custom-select mr-3" th:field="*{comparaMes1}">
+									<option value="1">Gener</option>
+									<option value="2">Febrer</option>
+									<option value="3">Març</option>
+									<option value="4">Abril</option>
+									<option value="5">Maig</option>
+									<option value="6">Juny</option>
+									<option value="7">Juliol</option>
+									<option value="8">Agost</option>
+									<option value="9">Setembre</option>
+									<option value="10">Octubre</option>
+									<option value="11">Novembre</option>
+									<option value="12">Desembre</option>
+								</select>				
+								<select id="comparaAny1" class="custom-select mr-3" th:field="*{comparaAny1}">
+									<option th:each="item : *{lstAnys}" 
+							    		th:value="${item}"
+										th:utext="${item}">
+									</option>
+								</select>				
+							</span>	
+							<span id="btnComparaMes2" class="filtre-boto js-botoXCompara align-items-center filtre-boto-selected d-none" >
+								<span id="btnMes" class="pt-2 text-center" style="display: grid;"><i class="filtre-icon icon30 far fa-calendar-alt"></i>Mes 2</span>
+								<select id="comparaMes2" class="custom-select mr-3" th:field="*{comparaMes2}">
+									<option value="1">Gener</option>
+									<option value="2">Febrer</option>
+									<option value="3">Març</option>
+									<option value="4">Abril</option>
+									<option value="5">Maig</option>
+									<option value="6">Juny</option>
+									<option value="7">Juliol</option>
+									<option value="8">Agost</option>
+									<option value="9">Setembre</option>
+									<option value="10">Octubre</option>
+									<option value="11">Novembre</option>
+									<option value="12">Desembre</option>
+								</select>				
+								<select id="comparaAny2" class="custom-select mr-3" th:field="*{comparaAny2}">
+									<option th:each="item : *{lstAnys}" 
+							    		th:value="${item}"
+										th:utext="${item}">
+									</option>
+								</select>				
+							</span>	
+						</div>
+					</div>
+				</div>
+				<div class="alert alert-success py-0 mx-3 alert-filtreOperacions d-flex">
+				    <div th:replace="operacions/filtreOperacions"></div>
+				</div>
+			</div>
+		</form>
+    </div>
+</body>
+</html>

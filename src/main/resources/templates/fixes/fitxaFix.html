@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+<div>
+      <div id="divFitxa">
+		<form id="fitxaForm" class="form-horizontal h-100" th:action="@{/fixes/cerca}" th:object="${fixesForm}" >
+			<input type="hidden" id="accio" th:field="*{accio}" />
+			<input type="hidden" th:field="*{fix.codifix}" />
+			<input type="hidden" id="preu" th:field="*{fix.preu}" />
+			<input type="hidden" id="actiu" th:field="*{fix.actiu}" />
+
+			<div class="card" >
+			    <div class="card-header fons-actual row" style="min-height: 63px;" >
+                    <input type="text" class="col-md-10 form-control js-camp" th:field="*{fix.descrip}" autocomplete="off" th:unless="*{accio == 'inici'}" />
+					<div class="div-formulari col-md-2">
+						<div class="input-group" >
+			           		<div class="form-control mx-0" style="background: #e9ecef;">
+			           			Actiu
+			           		</div>
+							<div class="input-group-append">
+			                  	<div id="iconActiu" class="input-group-text" th:classappend="*{fix.actiu == 'S'} ? 'boto-ok'">
+								    <i class="icon24 fas fa-check" th:if="*{fix.actiu == 'S'}"></i>
+								    <i class="icon24 fas fa-times" th:if="*{fix.actiu == 'N'}"></i>
+							  	</div>
+						  	</div>
+						</div>
+					</div>
+			    </div>
+			    <div class="card-body p-0">
+			      <div class="form-group row m-2">
+				    <label for="ciutat" class="col-sm-1 label-formulari"></label>
+		  			<div class="div-formulari col-md-5">
+						<div class="input-group">
+							<div class="input-group-prepend">
+		                        <div class="input-group-text input-icon"><i class="icon24 fas fa-calendar-week"></i></div>
+		                    </div>
+							<select id="periode" th:class="'custom-select js-camp periode'+*{fix.periode}+' form-control'" 
+												 th:data-classe="'periode'+*{fix.periode}"
+												 th:field="*{fix.periode}" th:unless="*{accio == 'inici'}">
+								<option value="0">-- Escull --</option>
+								<option th:each="perio : *{lstPeriodes}" 
+									th:class="'periode'+${perio}"
+						    		th:value="${perio}" th:utext="${perio}">
+								</option>
+							</select>
+						</div>
+					</div>
+
+           			<div class="div-formulari col-md-6">
+						<div class="input-group">			      			      
+						  <div class="input-group-prepend">
+		                  	<div class="input-group-text input-icon">
+		                    	<i class="fas fa-chart-pie"></i>
+		                    </div>
+						  </div>
+							<select id="tipus" class="custom-select form-control js-camp" 
+									th:style="'background: ' + *{fix.tipusColor} + ' !important; color: ' + *{fix.tipusLletra}" 
+									th:field="*{fix.tipus.tipus}" th:unless="*{accio == 'inici'}" >
+								<option value="0">-- Escull --</option>
+								<option th:each="tipusObj : *{lstTipus}" 
+						    		th:value="${tipusObj.tipus}"
+									th:utext="${tipusObj.descrip}"
+									th:data-color="${tipusObj.color}" th:data-lletra="${tipusObj.lletra}"
+									th:style="'background: ' + ${tipusObj.color} + '; color: ' + ${tipusObj.lletra}" >
+								</option>
+							</select>
+						</div>	
+					</div>	
+				  </div>
+			      <div class="form-group row m-2">
+				    <label for="ciutat" class="col-sm-1 label-formulari"></label>			      
+					<div class="div-formulari col-md-5">
+						<div class="input-group">
+							<div class="input-group-prepend">
+		                        <div class="input-group-text input-icon"><i class="icon24 fas fa-money-check-alt"></i></div>
+		                    </div>
+							<select id="origen" class="custom-select form-control js-camp" th:field="*{fix.origen.subtipusop}" th:unless="*{accio == 'inici'}">
+									<option th:each="origen : *{lstOrigens}" 
+							    		th:value="${origen.subtipusop}"
+										th:utext="${origen.descrip}" >
+									</option>
+							</select>					
+						</div>
+					</div>
+					<div class="div-formulari col-md-6">
+						<div id="fixDestiGroup" class="input-group">
+							<div class="input-group-prepend">
+		                        <div class="input-group-text input-icon"><i th:class="'icon24 ' + *{tipusDestiSel.icona}"></i></div>
+		                    </div>
+							<select id="fixTipusDestiSel" class="custom-select form-control col-md-6" th:field="*{tipusDestiSel.tipusop}" th:unless="*{accio == 'inici'}">
+									<option value="0">-- Destí --</option>
+									<option th:each="tipDesti : *{lstTipusDestins}" 
+							    		th:value="${tipDesti.tipusop}"
+										th:utext="${tipDesti.descrip}" >
+									</option>
+							</select>
+							<select id="fixDesti" class="custom-select form-control js-camp col-md-6" th:field="*{fix.desti.subtipusop}" th:unless="*{accio == 'inici'}">
+									<option th:each="desti : *{lstDestins}" 
+							    		th:value="${desti.subtipusop}"
+										th:utext="${desti.descrip}" >
+									</option>
+							</select>					
+						</div>
+					</div>
+				  </div>
+			      <div class="form-group row m-2">
+				    <label for="ciutat" class="col-sm-1 label-formulari"></label>			      
+					<div class="div-formulari col-md-11">
+						<div id="fixLlocGroup" class="input-group">
+							<div class="input-group-prepend">
+		                        <div class="input-group-text input-icon"><i class="fas fa-map-marker-alt"></i></div>
+		                    </div>
+							<select id="fixCiutatLloc" class="custom-select form-control col-md-3" th:field="*{ciutatLlocSel}">
+								<option value="0">-- Ciutats --</option>
+								<option th:each="ciutatLloc : *{lstCiutatsLloc}" 
+						    		th:value="${ciutatLloc.codiciutat}"
+									th:utext="${ciutatLloc.ciutat}">
+								</option>
+							</select>
+							<select id="fixTipusLloc" class="custom-select form-control col-md-3" th:field="*{tipusLlocSel}">
+								<option value="0">-- Tipus --</option>
+								<option th:each="tipusLloc : *{lstTipusLloc}" 
+						    		th:value="${tipusLloc}"
+									th:utext="${tipusLloc}">
+								</option>
+							</select>
+							<select id="fixCodiLloc" class="custom-select form-control js-camp col-md-6" th:field="*{fix.lloc.codilloc}" >
+								<option value="0">-- Escull el lloc --</option>
+								<option th:each="lloc : *{lstLlocs}" 
+						    		th:value="${lloc.codilloc}" 
+									th:utext="${lloc.nom}">
+								</option>
+							</select>
+						</div>
+					</div>			      
+				  </div>
+			      <div class="form-group row m-2">
+				    <label for="ciutat" class="col-sm-1 label-formulari"></label>			      
+		  			<div class="div-formulari col-md-5">
+		                <div class="input-group date" id="datetimepicker1" data-target-input="nearest" >
+		                    <div class="input-group-prepend" >
+		                        <div class="input-group-text input-icon"><i class="fa fa-calendar-alt"></i></div>
+		                    </div>
+		                    <input type="text" class="form-control datetimepicker-input"  data-target="#datetimepicker1" data-toggle="datetimepicker" 
+		                    	   th:field="*{fix.dia_cobrar}" autocomplete="off" />
+			            </div>
+		            </div>
+           			<div class="div-formulari col-md-6">
+						<div class="input-group">
+						  <div class="input-group-prepend">
+		                  	<div id="iconFactor" class="input-group-text input-icon">
+		                    	<i class="icon24 far fa-plus-square" th:if="*{fix.preu > 0}"></i>
+		                    	<i class="icon24 far fa-minus-square" th:if="*{fix.preu < 0}"></i>
+		                    </div>
+						  </div>
+						  <input type="text" id="preuTxt" class="form-control js-camp text-right numPad"
+						  								   th:field="*{preuTxt}" placeholder="Import" />
+						  <div class="input-group-append">
+						    <span class="input-group-text">€</span>
+						  </div>			
+						</div>
+					</div>
+		            
+				  </div>
+				</div>
+				<div class="card-footer text-muted">
+					<div id="filaBotons">
+						<button type="button" id="btnGenerarFix" class="btn btn-success col-3 offset-2">
+					    	<i class="icon24 fas fa-check-circle" ></i>
+					    	<span class="">Generar</span>
+				    	</button>
+						<button type="button" id="btnDesarFix" class="btn btn-success col-3 offset-2 d-none">
+					    	<i class="icon24 fas fa-check-circle" ></i>
+					    	<span class="">Desar</span>
+				    	</button>
+						<button type="button" id="btnCancelFix" class="btn btn-danger col-3 d-none">
+					    	<i class="icon24 fas fa-times-circle" ></i>
+					    	<span class="">Cancel</span>
+				    	</button>
+						<button type="button" id="btnEliminarFix" class="btn btn-danger col-3 d-none">
+					    	<i class="icon24 fas fa-trash-alt" ></i>
+					    	<span class="">Eliminar</span>
+				    	</button>			    	
+				    </div>
+				</div>
+  			 </div>
+    	</form>
+	  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+	<form id="operacioForm" class="form-horizontal" th:action="@{/operacions/editar}" th:object="${operacioForm}" >
+		<span id="totalPrestecOp" th:text="*{#numbers.formatDecimal((totalPrestecOp), 1, 'POINT', 2, 'COMMA') + ' €'}"></span>	
+       		<div id="divDadesPrestec" class="col-12 p-0" >
+           		<div id="taulaTriaPrestecOp" class="row col-12 p-0 m-0 d-none" >
+					<input type="hidden" id="codiPrestec" th:field="*{codiPrestec}" />
+					<input type="hidden" id="lstOpsPrestec" th:field="*{lstOpsPrestec}" />
+					<table class="table taulaOperacions h-100">
+						<thead class="thead-dark">
+							<tr class="d-flex row-fluid align-items-center" >
+								<th class="text-center" style="width: 15%;">Data</th>
+								<th class="text-center" style="width: 13%;">Tipus</th>
+								<th style="width: 15%;">Lloc</th>
+								<th style="width: 45%;">Descrip</th>
+								<th class="text-center" style="width: 12%;">Import</th>
+							</tr>
+						</thead>
+						<tbody class="bodyTaulaOperacions">
+							<tr class="d-flex row-fluid align-items-center js-filaOperacio" th:each="opList, opInd : *{lstOperacionsPrestec}" 
+			    					th:with="diaActual=${#dates.format(opList.dia, 'dd-MMM-yyyy')}"
+			    					th:data-codiop="${opList.codiop}" >
+								<td class="justify-content-end" style="width: 15%;">
+									<span class="" th:text="${#dates.format(opList.dia, 'dd/MM/yy HH:mm')}" >Descrip operació</span>
+								</td>
+								<td class="justify-content-between" th:style="'width: 13%; background: ' + ${opList.tipusColor} + '; color: ' + ${opList.tipusLletra}" 
+											 th:classappend="${opList.vist == 'N'} ? 'operacioNvist'">
+											<i th:class="'p-1 icon20 ' + ${opList.destiIcona}"></i>
+											<span th:text="${opList.destiDescrip}"></span>
+											<span></span>
+								</td>
+								<td class="text-left text-truncate" style="width: 15%;" th:classappend="${opList.vist == 'N'} ? 'operacioNvist'" th:text="${opList.llocDescrip}"></td>
+								<td class="d-flex justify-content-between" th:classappend="${opList.vist == 'N'} ? 'operacioNvist'" style="width: 45%;">
+									<span class="col text-truncate js-replaceBotons" th:text="${opList.descrip}"></span>
+								</td>
+								<td class="justify-content-end" th:classappend="${opList.factor > 0} ? 'ingres' + ${opList.cobrat} : 'despesa' + ${opList.cobrat}" style="width: 12%;">
+									<span class="mr-1" th:text="${#numbers.formatDecimal(opList.preu, 1, 'POINT', 2, 'COMMA')}"></span>
+									<img class="taulaOperacions-img" th:src="@{'/img/' + ${opList.origen.icona}}" src="img/logo.png" th:if="${(opList.origen.icona != '') and (opList.origen.icona != null)}" >
+							    	<input type="checkbox" th:name="'tria'+${opList.codiop}" class="" th:value="${opList.codiop}" />
+								</td>
+							</tr>
+						</tbody>
+					</table>               		
+               	</div>
+       			<div id="filesPrestecOp" >	               		
+        			<div class="row row-mostrarDetall" th:each="prestecOp : *{lstPrestecsOp}" >
+						<div class="col-2 p-0">
+							<span th:text="${#dates.format(prestecOp.operaciodetall.dia, 'dd/MM/yy H:mm')}" >x</span>									
+			       		</div>	           
+						<div class="col-3 p-0">								
+							<span class="" th:text="${prestecOp.operaciodetall.llocDescrip}" >Descrip operació</span>
+			       		</div>	    
+						<div class="col-5 p-0">								
+							<span class="" th:text="${prestecOp.operaciodetall.descrip}" >Descrip operació</span>
+			       		</div>	    
+						<div class="col-1 p-0 text-right">
+							<span class="mr-1" th:text="${#numbers.formatDecimal(prestecOp.operaciodetall.preu / prestecOp.operaciodetall.factor, 1, 'POINT', 2, 'COMMA') + ' €'}"></span>
+			       		</div>	    
+						<div class="col-1 p-0 text-center">
+			           		<div class="px-0 text-center botonsSaldo">
+			           			<i id="btnEliminarPrestecOp" class="fas fa-trash-alt"
+           						   th:data-codiprestecop="${prestecOp.codiprestecop}"></i>
+			           		</div>
+			       		</div>	               			               			
+		      		</div>	               				           		
+	     		</div>
+    		</div>	               				           		
+   		</div>
+	</form>
+</body>
+</html>

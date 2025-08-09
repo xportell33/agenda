@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+<div>
+      <div id="divOperacions">
+		<form id="operacionsForm" class="form-horizontal h-100" th:action="@{/productes/cerca}" th:object="${productesForm}" >
+		   	<div class="row m-0" >
+	       		<div class="col-3 text-center head-lstProdOp">Dia</div>
+	       		<div class="col-6 text-left head-lstProdOp text-center">Lloc</div>
+	       		<div class="col-3 text-center head-lstProdOp text-center">Preu</div>
+  			</div>
+	   		<div class="row divLlistaProductesMain" >
+		   		<div class="col-12 row-producte d-flex align-items-center pr-0" 
+		   			 th:each="producteOp : *{lstOperacionsProd}" >
+					<div class="col-3 text-right pl-0 pr-3" th:text="${#dates.format(producteOp.operacio.dia, 'EEE dd/MM/yy HH:mm')}">dia</div>
+	         		<div class="col-6 text-left pl-0 pr-3" th:text="${producteOp.operacio.lloc.nom}" >nom</div>
+	         		<div class="col-3 text-right pl-0 pr-3" th:unless="${producteOp.preu == 0}"
+	         			 th:text="${#numbers.formatDecimal(producteOp.preu, 1, 'POINT', 2, 'COMMA') + ' €'}" >preu</div>
+    			</div>
+   			</div>
+    	</form>
+	  </div>
+</div>
+</body>
+</html>

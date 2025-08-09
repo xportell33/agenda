@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+	<title>Google Pie Chart using Spring</title>
+	<script type="text/javascript" src="https://www.google.com/jsapi"></script>
+    <script type="text/javascript" src="../static/js/grafics.js" th:src="@{js/grafics.js}"></script>
+
+</head>
+
+<body>
+	<div class="col px-0" >
+      <div id="cuadreDiv" class="col px-0" >
+			<form id="estadForm" class="form-horizontal h-100" th:action="@{/estadistiques}" th:object="${estadisticaForm}" >
+				<input type="hidden" th:field="*{vista}" />
+				<input type="hidden" th:field="*{opcio}" />
+				<input type="hidden" th:field="*{nivellY}" />
+				<input type="hidden" th:field="*{codiX}" />
+				<input type="hidden" th:field="*{codiY}" />
+				<input type="hidden" id="anyEscollitFiltre" th:field="*{anyEscollit}" />
+				<input type="hidden" th:field="*{codiOpSelected}" />
+				<input type="hidden" th:field="*{pieDataList}" />
+				<input type="hidden" th:field="*{jsonData}" />
+
+				<div class="row m-0 w-100 h-100">
+				    <div style="width: 600px;">
+				        <div id="chart_div"></div>
+				    </div>
+				</div>
+	
+			</form>
+		</div>
+	</div>
+</body>
+</html>

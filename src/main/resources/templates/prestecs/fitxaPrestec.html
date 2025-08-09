@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+  <div>
+	<div id="divFitxa">
+		<form id="fitxaForm" class="form-horizontal h-100" th:action="@{/prestecs/cerca}" th:object="${prestecsForm}" >
+			<input type="hidden" id="accio" th:field="*{accio}" />
+			<input type="hidden" th:field="*{codiSelected}" />
+			<input type="hidden" th:field="*{main.codiprestec}" />
+
+			<div class="card fitxa" >
+			    <div class="card-header" th:classappend="*{accio == 'inici'} ? 'fons-default' : 'fons-actual'" >
+			      <div class="form-group row d-flex align-items-center">
+					<div class="div-formulari col-md-2 px-2">
+						<div class="input-group" >
+		                    <div class="input-group-prepend">
+		                        <div class="input-group-text">Estat</div>
+		                    </div>
+							<select id="estatSel" class="custom-select" disabled th:if="*{accio == 'inici'}" >
+								<option value="0">--</option>
+							</select>		                    
+							<select id="estatSel" class="custom-select" th:field="*{main.estat}" th:if="*{accio != 'inici'}" >
+								<option value="Pendent" >Pendent</option>
+								<option value="Tancat" >Tancat</option>
+							</select>
+						</div>				
+					</div>				
+					<div class="div-formulari col-md-8 px-3">
+	                    <input type="text" class="form-control js-camp" disabled th:if="*{accio == 'inici'}" />
+	                    <input type="text" class="form-control js-camp" th:field="*{main.descrip}" autocomplete="off" th:if="*{accio != 'inici'}" />                    
+                	</div>
+					<div class="div-formulari col-md-2">
+						<span class="" th:text="'(' + *{main.codiprestec + ')'}" th:if="*{accio != 'inici'}">33</span>		
+                	</div>
+				  </div>				
+			    </div>
+			    <div class="card-body p-0 row">
+			      <div class="col-sm-2 fila-botons py-3 d-flex justify-content-between align-items-center">
+			      		<button type="button" id="btnEliminarMain" th:if="*{accio != 'inici'}"
+			      				class="btn btn-outline-danger boto d-flex justify-content-between align-items-center" th:disabled="*{teOperacions}">
+					    	<i class="icon24 far fa-trash-alt" ></i>
+				    	</button>
+						<button type="button" id="btnDesarMain" class="btn btn-outline-success boto justify-content-between align-items-center d-none">
+					    	<i class="icon24 fas fa-check-circle" ></i>
+				    	</button>
+						<button type="button" id="btnCancelMain" class="btn btn-outline-dark boto justify-content-between align-items-center d-none">
+					    	<i class="icon24 fas fa-times-circle" ></i>
+				    	</button>
+			      </div>
+			      <div class="col-sm-10">
+				      <div class="form-group row m-2">
+						<div class="div-formulari col-md-4 d-flex justify-content-center">
+			                <div class="input-group date col-10 datetimepicker" id="datetimepicker1" data-target-input="nearest" >
+			                    <div class="input-group-prepend" data-target="#datetimepicker1" data-toggle="datetimepicker">
+			                        <div class="input-group-text input-icon"><i class="fa fa-calendar-alt"></i></div>
+			                    </div>
+			                    <input type="text" class="form-control" disabled th:if="*{accio == 'inici'}" />
+			                    <input type="text" class="form-control datetimepicker-input"  data-target="#datetimepicker1" data-toggle="datetimepicker" th:data-valor="*{#dates.format(main.diaini, 'dd/MM/yyyy')}"
+			                    	   th:field="*{main.diaini}" autocomplete="off" th:if="*{accio != 'inici'}" />
+				            </div>
+			            </div>
+						<div class="div-formulari col-md-4 d-flex justify-content-center">
+			                <div class="input-group date col-10 datetimepicker" id="datetimepicker2" data-target-input="nearest" >
+			                    <div class="input-group-prepend" data-target="#datetimepicker2" data-toggle="datetimepicker">
+			                        <div class="input-group-text input-icon"><i class="fa fa-calendar-alt"></i></div>
+			                    </div>
+			                    <input type="text" class="form-control" disabled th:if="*{accio == 'inici'}" />
+			                    <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker2" data-toggle="datetimepicker" th:data-valor="*{#dates.format(main.diafi, 'dd/MM/yyyy')}"
+			                    	   th:field="*{main.diafi}" autocomplete="off" th:if="*{accio != 'inici'}" />
+				            </div>
+			            </div>
+						<div class="div-formulari col-md-4 d-flex justify-content-center">
+			                <div class="input-group col-10">
+			                    <div class="input-group-prepend">
+			                        <div class="input-group-text input-icon"><i class="fas fa-user-alt"></i></div>
+			                    </div>
+       							<select id="personaSel" class="custom-select" disabled th:if="*{accio == 'inici'}" >
+									<option value="0">--</option>
+								</select>		                    			                    
+								<select id="personaSel" class="custom-select" th:field="*{main.persona}" th:if="*{accio != 'inici'}">
+									<option value="0">-- Escull --</option>
+									<option th:each="persona : *{lstPersones}" 
+							    		th:value="${persona.codiperso}"
+										th:utext="${persona.nick}" >
+									</option>
+								</select>
+				            </div>
+			            </div>
+					</div>
+				</div>
+  			</div>
+	 	</div>
+    	</form>
+	</div>
+  </div>
+</body>
+</html>

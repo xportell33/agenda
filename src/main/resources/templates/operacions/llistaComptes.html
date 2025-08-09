@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+<body>
+
+<form class="form-horizontal" th:action="@{/operacions}" th:object="${operacionsForm}" >
+	<div class="js-divComptes" >
+	                	<div class="card bg-info tab-compte-mini" th:data-idcompte="0" th:classappend="*{idCompteActual == 0} ? tab-actiu" >
+	                		<div class="card-body p-0">
+		                        <h5 class="tab-compte-titol">Total</h5>
+			                    <div class="tab-compte-total" th:text="*{#numbers.formatDecimal(totalComptes, 0, 'POINT', 2, 'COMMA')} + ' €'">33,333.00 €</div>
+	                       	</div>
+	                    </div>
+	                    
+	    	            <div th:each="compte, comInd : *{lstComptes}" >
+	    	            	<div class="card head-compte-mini" th:if="${(comInd.index == 0) or ((comInd.index > 0) and (compte.subTipusOp.tipusop.tipusop != operacionsForm.lstComptes[comInd.index - 1].subTipusOp.tipusop.tipusop))}" >
+			                    <div class="card-body p-0">
+				                    <h6 class="tab-compte-titol" th:text="${compte.subTipusOp.tipusop.descrip}">Compte</h4>
+			                    </div>
+			    			</div>
+		    	            <div class="card tab-compte-mini" th:data-idcompte="${compte.subTipusOp.subtipusop}" th:classappend="${operacionsForm.idCompteActual == compte.subTipusOp.subtipusop} ? tab-actiu" >
+			                    <div class="card-body p-0">
+			                    <div class="row m-0">
+				                    <span class="col-10 tab-compte-titol" th:text="${compte.subTipusOp.descrip}">Compte</span>
+				                	<i class="col-2 pl-0 icon-afegir fas fa-plus-circle js-btnAfegirOperacio" th:data-idcompte="${compte.subTipusOp.subtipusop}" ></i>
+				                </div>
+			                    <div class="row m-0" th:if="${(compte.subTipusOp.icona != '') and (compte.subTipusOp.icona != null)}" >
+				                    <div class="col-4 d-flex justify-content-center">
+					                	<img class="tab-compte-img" th:src="@{'/img/' + ${compte.subTipusOp.icona}}" src="img/logo.png" >
+					                </div>
+				                	<div class="col-8">
+				                		<div class="col-12 tab-compte-import">
+						                    <span class="row col-12 justify-content-end" th:if="${compte.subTipusOp.factor != 1}"
+						                    	  th:text="${#numbers.formatDecimal(compte.total, 0, 'POINT', 2, 'COMMA')} ">33,333.00 €</span>
+						                </div>
+					                    <span class="row col-12 justify-content-end tab-compte-importEuros" th:text="${#numbers.formatDecimal(compte.totalEuros, 0, 'POINT', 2, 'COMMA')} + ' €'">33,333.00 €</span>
+					                </div>
+				                </div>
+			                    <div class="row m-0" th:if="${(compte.subTipusOp.icona == '') or (compte.subTipusOp.icona == null)}" >
+			                		<div class="col-12 tab-compte-import">
+					                    <span class="col-12" th:if="${compte.subTipusOp.factor != 1}"
+					                    	  th:text="${#numbers.formatDecimal(compte.total, 0, 'POINT', 2, 'COMMA')}">33,333.00 €</span>
+					                </div>
+				                    <span class="col-12 tab-compte-importEuros" th:text="${#numbers.formatDecimal(compte.totalEuros, 0, 'POINT', 2, 'COMMA')} + ' €'">33,333.00 €</span>
+				                </div>
+			                    </div>
+			    			</div>
+		    			</div>
+	</div>
+</form>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	  xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  layout:decorate="~{layout}"
+	  xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" >
+
+<body>
+    <div layout:fragment="custom-navbar" >
+		<div class="alert alert-success w-100 alert-filtreOperacions d-flex justify-content-between align-items-center py-0">
+			<div class="col-2 d-flex">
+				<span class="filtre-boto ml-0 js-botoVista d-flex align-items-center filtre-boto-selected" data-vista="Manteniment">
+					<span id="btnGrafic" class="pt-2 text-center" style="display: grid;"><i class="filtre-icon icon30 fa fa-edit"></i>Mant.</span>
+				</span>					
+				<span class="filtre-boto js-botoVista d-flex align-items-center" data-vista="Estadistiques" >
+					<span id="btnTaula" class="pt-2 text-center" style="display: grid;"><i class="filtre-icon icon30 far fa-chart-bar"></i>Estad.</span>
+				</span>		
+			</div>
+			<input type="hidden" id="vista" value="Manteniment" />			
+			<span class="col-8 header-titol" >Manteniment de Productes</span>
+			<div class="col-2">
+				<button type="button" id="btnAfegir" class="btn boto justify-content-between align-items-center">
+			    	<i class="icon24 fas fa-plus-circle" ></i>
+			    	<span class="">Nou Producte</span>
+		    	</button>				
+			</div>
+		</div>
+	</div>
+
+    <div class="main h-100" layout:fragment="content" >
+    	<div id="content-frame" class="container-fluid content-frame h-100">
+
+			<div class="row h-100">
+				<div id="divTriaMain" class="col-lg-5 p-1 h-100" 
+						   th:insert="productes/productesTria">
+				</div>
+				<div id="divDades" class="col-lg-7 p-1 h-100"
+					 th:insert="productes/detallProducte">
+				</div>
+				<div id="divTriaEstad" class="col-lg-7 p-1 h-100 d-none">
+					xdfgdfhdf ggfd gdfg fdgdfg dfgdfgfdgdfgrfgedrsg rg
+				</div>
+			</div>
+
+		</div>
+		<div id="modalEditarOperacio" class="modal">	  
+		</div>
+	</div>	
+
+    <script src="../static/js/productes.js" data-th-src="@{js/productes.js}" layout:fragment="customJavascript"></script>
+
+
+</body>
+</html>
