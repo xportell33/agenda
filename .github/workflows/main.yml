@@ -1,0 +1,39 @@
+name: Build i Push de Docker a Docker Hub
+
+# Aquest workflow s'executarà cada vegada que hi hagi un 'push' a la branca 'master'
+on:
+  push:
+    branches:
+      - master
+
+# Defineix un únic "job" anomenat 'build-and-push'
+jobs:
+  build-and-push:
+    # Aquest "job" s'executarà en un Ubuntu runner
+    runs-on: ubuntu-latest
+
+    # Els passos que el runner seguirà per completar el "job"
+    steps:
+      # Pas 1: Checkout del codi
+      # Aquesta acció descarrega el teu codi del repositori a l'entorn de treball
+      - name: Checkout del codi
+        uses: actions/checkout@v4
+
+      # Pas 2: Iniciar sessió a Docker Hub
+      # Utilitza les credencials emmagatzemades com a secrets del teu repositori per iniciar sessió
+      - name: Iniciar sessió a Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          password: ${{ secrets.DOCKER_HUB_TOKEN }}
+
+      # Pas 3: Construir la imatge de Docker
+      # Utilitza el Dockerfile del teu repositori per construir la imatge.
+      # L'etiqueta (tag) de la imatge pot ser 'latest' o una versió
+      - name: Construir la imatge de Docker
+        run: docker build . --file Dockerfile --tag ${{ secrets.DOCKER_HUB_USERNAME }}/agenda-docker:latest
+
+      # Pas 4: Pujar la imatge a Docker Hub
+      # La imatge construïda en el pas anterior es puja a Docker Hub
+      - name: Pujar la imatge a Docker Hub
+        run: docker push ${{ secrets.DOCKER_HUB_USERNAME }}/<el-nom-de-la-teva-imatge>:latest
