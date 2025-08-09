@@ -6,7 +6,7 @@ WORKDIR /app
 
 # Copia el fitxer .war a l'interior del contenidor
 # Assegura't de reemplaçar "el-teu-arxiu.war" pel nom real del teu fitxer
-COPY xavi.war /app/xavi.war
+COPY target/xavi.war /app/xavi.war
 
 # Exposa el port que utilitza l'aplicació (per defecte, Tomcat sol ser el 8080)
 EXPOSE 8080
